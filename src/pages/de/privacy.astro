@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PrivacyPage from "../../views/PrivacyPage.astro";
+import { getUi } from "../../i18n/ui";
+
+const lang = "de";
+const meta = getUi(lang).meta.privacy;
+---
+<BaseLayout lang={lang} route="privacy" title={meta.title} description={meta.desc}>
+  <PrivacyPage lang={lang} />
+</BaseLayout>

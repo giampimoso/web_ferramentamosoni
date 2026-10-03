@@ -1,0 +1,37 @@
+---
+import { getUi, type Lang } from "../i18n/ui";
+import { CONTACT } from "../data/site";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = getUi(lang).privacyPage;
+
+/* I bodyHtml in ui.ts usano placeholder — riempiti con i dati reali di site.ts */
+const fill = (html: string) =>
+  html
+    .replaceAll("{NAME}", CONTACT.name)
+    .replaceAll("{ADDRESS}", CONTACT.address)
+    .replaceAll("{PIVA}", CONTACT.piva)
+    .replaceAll("{EMAIL}", CONTACT.email)
+    .replaceAll("{PHONE_DISPLAY}", CONTACT.phoneDisplay);
+---
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow" style="color:#9cccec">{p.eyebrow}</span>
+    <h1>{p.title}</h1>
+    <p>{p.lead}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container legal">
+    <p class="legal-updated">{p.updated}</p>
+    {p.sections.map((sec) => (
+      <section class="legal-block">
+        <h2>{sec.title}</h2>
+        <Fragment set:html={fill(sec.bodyHtml)} />
+      </section>
+    ))}
+  </div>
+</section>
