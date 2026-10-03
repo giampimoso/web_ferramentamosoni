@@ -1,6 +1,21 @@
 {
   "products": [
     {
+      "oldPrice": 200,
+      "img": "https://www.nationalgeographic.it/upload/ngi-image/img-12519-img-12520-2.jpeg",
+      "price": 100,
+      "name": "Prova",
+      "featured": true,
+      "desc": {
+        "it": "animale",
+        "de": "animalen",
+        "en": "animals"
+      },
+      "cat": "pittura",
+      "tag": "bestseller",
+      "id": "prova"
+    },
+    {
       "oldPrice": 1550,
       "img": "/images/brands/ambrogio-twenty.webp",
       "price": 1099,
