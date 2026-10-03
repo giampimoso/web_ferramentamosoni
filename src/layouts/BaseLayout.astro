@@ -30,6 +30,18 @@ const { lang, route, title, description } = Astro.props;
   <Header lang={lang} route={route} />
   <slot />
   <Footer lang={lang} />
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <script is:inline>
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on("init", (user) => {
+        if (!user) {
+          window.netlifyIdentity.on("login", () => {
+            document.location.href = "/admin/";
+          });
+        }
+      });
+    }
+  </script>
   <script src="/assets/js/main.js" is:inline></script>
 </body>
 </html>

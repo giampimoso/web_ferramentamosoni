@@ -9,7 +9,8 @@ import { z } from "astro/zod";
  */
 const products = defineCollection({
   loader: file("src/data/products.json", {
-    parser: (text) => (JSON.parse(text) as { products: unknown[] }).products,
+    parser: (text) =>
+      (JSON.parse(text) as { products: Record<string, unknown>[] }).products,
   }),
   schema: z.object({
     id: z.string(),
