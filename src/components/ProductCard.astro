@@ -1,6 +1,8 @@
 ---
 import { getUi, type Lang } from "../i18n/ui";
+import { href } from "../i18n/utils";
 import type { CollectionEntry } from "astro:content";
+import Icon from "./Icon.astro";
 
 interface Props {
   product: CollectionEntry<"products">;
@@ -16,8 +18,8 @@ const pct = p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : null;
 const tagLabel = p.tag ? s.tags[p.tag] : null;
 const desc = p.desc ? (p.desc[lang as keyof typeof p.desc] ?? p.desc.it) : "";
 ---
-<article class="product-card reveal" data-cat={p.cat}>
-  <div class="product-media" style={`--img:url('${p.img}')`}>
+<article class="product-card reveal" data-cat={p.cat} id={`prodotto-${product.id}`}>
+  <div class="product-media" style={`--img:url('${p.img}')`} role="img" aria-label={p.name}>
     <div class="product-badges">
       {pct && <span class="badge badge-discount">-{pct}%</span>}
       {tagLabel && <span class={`badge badge-tag${p.tag === "new" ? " new" : ""}`}>{tagLabel}</span>}
@@ -32,5 +34,9 @@ const desc = p.desc ? (p.desc[lang as keyof typeof p.desc] ?? p.desc.it) : "";
       {p.oldPrice && <span class="price-old">{fmt(p.oldPrice)}</span>}
     </div>
     {p.cat === "giardino" && <div class="product-note">{s.offersPage.installNote}</div>}
+    <a class="btn btn-outline product-cta" href={`${href(lang, "contatti")}?prodotto=${product.id}#contact-form`}>
+      {s.offersPage.productCta}
+      <Icon name="arrow" size={16} />
+    </a>
   </div>
 </article>

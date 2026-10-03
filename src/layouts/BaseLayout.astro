@@ -1,8 +1,9 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import type { Lang } from "../i18n/ui";
-import type { Route } from "../i18n/utils";
+import { languages, defaultLang, type Lang } from "../i18n/ui";
+import { href, type Route } from "../i18n/utils";
+import { CONTACT, GEO, HOURS } from "../data/site";
 
 interface Props {
   lang: Lang;
@@ -11,6 +12,54 @@ interface Props {
   description: string;
 }
 const { lang, route, title, description } = Astro.props;
+
+/* ---------- SEO: canonical, hreflang, Open Graph ---------- */
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString();
+const ogImage = new URL("/images/negozio.jpg", Astro.site ?? Astro.url).toString();
+const ogLocale = { it: "it_IT", de: "de_DE", en: "en_GB" } satisfies Record<Lang, string>;
+const altLinks = Object.keys(languages).map((code) => ({
+  code: code as Lang,
+  url: new URL(href(code as Lang, route), Astro.site ?? Astro.url).toString(),
+}));
+
+/* ---------- SEO: dati strutturati LocalBusiness ---------- */
+const DAYS = [
+  "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday",
+];
+const localBusiness = {
+  "@context": "https://schema.org",
+  "@type": "HardwareStore",
+  "@id": canonical,
+  name: CONTACT.name,
+  url: Astro.site?.toString() ?? Astro.url.origin,
+  telephone: CONTACT.phone,
+  email: CONTACT.email,
+  priceRange: "€",
+  foundingDate: "1917",
+  image: ogImage,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Via Romita 20",
+    postalCode: "28845",
+    addressLocality: "Domodossola",
+    addressRegion: "VB",
+    addressCountry: "IT",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: GEO.lat,
+    longitude: GEO.lng,
+  },
+  openingHoursSpecification: HOURS.filter((d) => d.intervals.length).flatMap((d) =>
+    d.intervals.map(([opens, closes]) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: `https://schema.org/${DAYS[d.jsDay]}`,
+      opens,
+      closes,
+    }))
+  ),
+  sameAs: [CONTACT.facebook],
+};
 ---
 <!DOCTYPE html>
 <html lang={lang}>
@@ -19,6 +68,36 @@ const { lang, route, title, description } = Astro.props;
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
   <meta name="description" content={description} />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0f2330" />
+  <link rel="canonical" href={canonical} />
+
+  {/* hreflang: versioni alternative della pagina (x-default = italiano) */}
+  {altLinks.map((l) => (
+    <link rel="alternate" hreflang={l.code} href={l.url} />
+  ))}
+  <link rel="alternate" hreflang="x-default" href={new URL(href(defaultLang, route), Astro.site ?? Astro.url).toString()} />
+
+  {/* Open Graph + Twitter Card */}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={CONTACT.name} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:alt" content={CONTACT.name} />
+  <meta property="og:locale" content={ogLocale[lang]} />
+  {altLinks.filter((l) => l.code !== lang).map((l) => (
+    <meta property="og:locale:alternate" content={ogLocale[l.code]} />
+  ))}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+
+  {/* Dati strutturati: attività locale (nome, indirizzo, orari) */}
+  <script type="application/ld+json" set:html={JSON.stringify(localBusiness)} />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />

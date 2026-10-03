@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import { getUi, type Lang } from "../i18n/ui";
+import { href } from "../i18n/utils";
 import Icon from "../components/Icon.astro";
 import ProductCard from "../components/ProductCard.astro";
 import CtaBanner from "../components/CtaBanner.astro";
@@ -11,7 +12,34 @@ const s = getUi(lang);
 
 const products = await getCollection("products");
 const cats = ["tutte", ...new Set(products.map((p) => p.data.cat))] as const;
+
+/* SEO: elenco prodotti in offerta come dati strutturati (ItemList di Offer). */
+const offersBase = new URL(href(lang, "offerte"), Astro.site ?? Astro.url).toString();
+const offersSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  itemListElement: products.map((p, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    item: {
+      "@type": "Product",
+      name: p.data.name,
+      url: `${offersBase}#prodotto-${p.id}`,
+      ...(p.data.img.startsWith("http")
+        ? { image: p.data.img }
+        : { image: new URL(p.data.img, Astro.site ?? Astro.url).toString() }),
+      offers: {
+        "@type": "Offer",
+        price: p.data.price,
+        priceCurrency: "EUR",
+        availability: "https://schema.org/LimitedAvailability",
+      },
+    },
+  })),
+};
 ---
+
+<script type="application/ld+json" set:html={JSON.stringify(offersSchema)} />
 
 <section class="page-hero">
   <div class="container">

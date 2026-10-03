@@ -15,6 +15,9 @@ export const CONTACT = {
   formspreeEndpoint: "https://formspree.io/f/xwlpgzwz",
 };
 
+/* Coordinate del negozio (usate da JSON-LD e dai link mappa). */
+export const GEO = { lat: 46.118554, lng: 8.286626 };
+
 /* Orari di apertura (jsDay: 0 = domenica … 6 = sabato).*/
 export const HOURS: { jsDay: number; intervals: [string, string][] }[] = [
   { jsDay: 0, intervals: [] },

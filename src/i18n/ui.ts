@@ -142,6 +142,9 @@ export const ui = {
         { title: "Kit Birra Ferrari", desc: "Voglia di birra fatta in casa? Kit di fermentazione e accessori per produrre la tua birra artigianale.", linkLabel: "Guarda il video", link: "https://youtu.be/EFhNJZJAMSQ" },
       ],
       installNote: "Installazione e assistenza in negozio",
+      productCta: "Chiedi informazioni",
+      // {url} viene sostituito con il link al prodotto quando si compila il form contatti
+      productMsg: "Buongiorno, vorrei maggiori informazioni su questo prodotto: {url}",
     },
     catalogsPage: {
       eyebrow: "Prodotti e marchi",
@@ -361,6 +364,8 @@ export const ui = {
         { title: "Birra Ferrari Brauset", desc: "Lust auf selbst gebrautes Bier? Gärsets und Zubehör für Ihr eigenes Craft-Bier.", linkLabel: "Video ansehen", link: "https://youtu.be/EFhNJZJAMSQ" },
       ],
       installNote: "Installation und Service im Laden",
+      productCta: "Informationen anfragen",
+      productMsg: "Guten Tag, ich hätte gerne weitere Informationen zu diesem Produkt: {url}",
     },
     catalogsPage: {
       eyebrow: "Produkte und Marken",
@@ -580,6 +585,8 @@ export const ui = {
         { title: "Birra Ferrari Brewing Kit", desc: "Fancy homemade beer? Fermentation kits and accessories for your own craft beer.", linkLabel: "Watch the video", link: "https://youtu.be/EFhNJZJAMSQ" },
       ],
       installNote: "In-store installation and service",
+      productCta: "Ask for info",
+      productMsg: "Hello, I'd like more information about this product: {url}",
     },
     catalogsPage: {
       eyebrow: "Products and brands",

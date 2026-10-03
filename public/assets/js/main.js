@@ -119,6 +119,20 @@ function initContactForm() {
   const form = document.getElementById("contact-form");
   if (!form) return;
 
+  // Precompila il messaggio quando si arriva dal bottone "Chiedi informazioni"
+  // di una scheda prodotto: /contatti?prodotto=<id>#contact-form
+  const productId = new URLSearchParams(window.location.search).get("prodotto");
+  if (productId && /^[a-z0-9-]+$/i.test(productId)) {
+    const productUrl = `${window.location.origin}${form.dataset.offersPath}#prodotto-${productId}`;
+    const template = form.dataset.productMsg;
+    const textarea = form.querySelector("#cf-message");
+    if (textarea && template) {
+      textarea.value = template.replace("{url}", productUrl);
+    }
+    const topic = form.querySelector("#cf-topic");
+    if (topic) topic.selectedIndex = 0; // "Informazioni su un prodotto"
+  }
+
   const endpoint = form.dataset.endpoint;
   const mailto = form.dataset.mailto;
   const subjectLabel = form.dataset.subject || "Website message";
