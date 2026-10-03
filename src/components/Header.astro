@@ -25,6 +25,10 @@ const links: { route: Route; label: string }[] = [
       {links.map((l) => (
         <a href={href(lang, l.route)} class={route === l.route ? "active" : ""}>{l.label}</a>
       ))}
+      <a class="btn btn-whatsapp nav-whatsapp" href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>
+        {s.nav.whatsapp}
+      </a>
     </nav>
     <div class="header-right">
       <div class="lang-switch">

@@ -123,6 +123,7 @@ h3 { font-size: 1.25rem; }
   .main-nav.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
   .main-nav a { padding: 0.8rem 1rem; }
   .header-cta { display: none; }
+  .nav-whatsapp { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 0.6rem; }
 }
 
 /* ---------- Hero ---------- */
@@ -494,7 +495,8 @@ h3 { font-size: 1.25rem; }
 .lang-switch a img { width: 19px; height: auto; border-radius: 3px; display: block; }
 .lang-switch a:hover { color: var(--brand-2); }
 .lang-switch a.current { background: var(--ink); color: #fff; }
-@media (max-width: 880px) { .lang-switch { display: none; } }
+.nav-whatsapp { display: none; }
+@media (max-width: 880px) { .lang-switch { display: flex; } .nav-whatsapp svg { width: 18px; height: 18px; } }
 
 /* hours note inside dark card */
 .hours-note { margin-top: 1.2rem; font-size: 0.82rem; color: rgba(255,255,255,0.5); }

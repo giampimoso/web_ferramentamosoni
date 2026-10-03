@@ -26,7 +26,7 @@ export const ui = {
     },
     hero: {
       badge: "Domodossola · Val d'Ossola · Dal 1917",
-      titleHtml: "La ferramenta di <em>famiglia</em> per casa, lavoro e giardino",
+      titleHtml: "La ferramenta <em>storica</em> per casa, lavoro e giardino",
       lead: "Ferramenta e utensileria, stufe a legna e pellet delle migliori marche, elettrodomestici e tutto per la casa. Da quattro generazioni al servizio della Val d'Ossola.",
       ctaOffers: "Scopri le offerte",
       ctaContact: "Contattaci",
@@ -245,7 +245,7 @@ export const ui = {
     },
     hero: {
       badge: "Domodossola · Ossolatal · Seit 1917",
-      titleHtml: "Die <em>Familien</em>-Eisenwarenhandlung für Haus, Arbeit und Garten",
+      titleHtml: "Die <em>traditionsreiche</em> Eisenwarenhandlung für Haus, Arbeit und Garten",
       lead: "Eisenwaren und Werkzeuge, Holz- und Pelletöfen der besten Marken, Haushaltsgeräte und alles für das Zuhause. Seit vier Generationen im Dienst des Ossolatals.",
       ctaOffers: "Angebote entdecken",
       ctaContact: "Kontakt",
@@ -464,7 +464,7 @@ export const ui = {
     },
     hero: {
       badge: "Domodossola · Ossola Valley · Since 1917",
-      titleHtml: "The <em>family</em> hardware store for home, work and garden",
+      titleHtml: "The <em>historic</em> hardware store for home, work and garden",
       lead: "Hardware and tools, wood and pellet stoves from top brands, home appliances and everything for the home. Serving the Ossola Valley for four generations.",
       ctaOffers: "Discover offers",
       ctaContact: "Contact us",
