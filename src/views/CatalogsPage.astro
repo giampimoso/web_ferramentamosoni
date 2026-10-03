@@ -1,0 +1,97 @@
+---
+import { getUi, type Lang } from "../i18n/ui";
+import { href } from "../i18n/utils";
+import Icon from "../components/Icon.astro";
+import { CAT_GROUPS } from "../data/catalogs";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = getUi(lang);
+---
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow" style="color:#9cccec">{s.catalogsPage.eyebrow}</span>
+    <h1>{s.catalogsPage.title}</h1>
+    <p>{s.catalogsPage.lead}</p>
+  </div>
+</section>
+
+<!-- ============ CATALOGHI PER CATEGORIA ============ -->
+{CAT_GROUPS.map((g, gi) => (
+  <section class={`section${gi % 2 === 1 ? " section-alt" : ""}`}>
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>{g.title[lang]}</h2>
+      </div>
+
+      {g.banner && (
+        <a class="cat-banner reveal" href={g.banner.url} target="_blank" rel="noopener">
+          {g.banner.img && <img src={g.banner.img} alt={g.banner.label[lang]} loading="lazy" />}
+          <strong>{g.banner.label[lang]}</strong>
+          <Icon name="external" size={18} />
+        </a>
+      )}
+
+      <div class="cat-groups">
+        {g.brands.map((b, bi) => (
+          b.links.length === 0 ? (
+            <div class="cat-single reveal">
+              {b.logo ? <img class="cg-logo" src={b.logo} alt={b.name} loading="lazy" /> : <span class="cg-dot"></span>}
+              <span class="cg-name">{b.name}</span>
+            </div>
+          ) : (b.links.length > 1 || b.products) ? (
+            <details class="cat-group reveal" open={g.openFirst && bi === 0}>
+              <summary>
+                {b.logo ? <img class="cg-logo" src={b.logo} alt={b.name} loading="lazy" /> : <span class="cg-dot"></span>}
+                <span class="cg-name">{b.name}</span>
+                <Icon name="chevronL" size={18} />
+              </summary>
+              <div class="cg-body">
+                {b.products && (
+                  <div class="cat-products">
+                    {b.products.map((p) => (
+                      <a class="cat-prod" href={p.url} target="_blank" rel="noopener">
+                        <img src={p.img} alt={p.name} loading="lazy" />
+                        <strong>{p.name}</strong>
+                      </a>
+                    ))}
+                  </div>
+                )}
+                <div class="cat-links">
+                  {b.links.map((l) => (
+                    <a class="cat-link" href={l.url} target="_blank" rel="noopener">
+                      {l.img && <img src={l.img} alt="" loading="lazy" />}
+                      <span>{l.label[lang]}</span>
+                      <Icon name="external" size={16} />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </details>
+          ) : (
+            <a class="cat-single reveal" href={b.links[0].url} target="_blank" rel="noopener">
+              {b.logo ? <img class="cg-logo" src={b.logo} alt={b.name} loading="lazy" /> : <span class="cg-dot"></span>}
+              <span class="cg-name">{b.name}</span>
+              <span class="cs-label">{b.links[0].label[lang]}</span>
+              <Icon name="external" size={18} />
+            </a>
+          )
+        ))}
+      </div>
+    </div>
+  </section>
+))}
+
+<!-- ============ ALTRI MARCHI (CTA) ============ -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <p class="lead" style="margin-inline:auto">
+        {s.catalogsPage.moreBrands}{" "}
+        <a href={href(lang, "contatti")} style="color:var(--brand-2); font-weight:600">{s.catalogsPage.moreBrandsCta}</a>{" "}
+        {s.catalogsPage.moreBrandsSuffix}
+      </p>
+    </div>
+  </div>
+</section>

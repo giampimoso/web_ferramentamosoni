@@ -1,0 +1,66 @@
+---
+import { getCollection } from "astro:content";
+import { getUi, type Lang } from "../i18n/ui";
+import Icon from "../components/Icon.astro";
+import ProductCard from "../components/ProductCard.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = getUi(lang);
+
+const products = await getCollection("products");
+const cats = ["tutte", ...new Set(products.map((p) => p.data.cat))] as const;
+---
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow" style="color:#9cccec">{s.offersPage.eyebrow}</span>
+    <h1>{s.offersPage.title}</h1>
+    <p>{s.offersPage.lead}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="filters" id="filters">
+      {cats.map((c, i) => (
+        <button class={`filter-btn${i === 0 ? " active" : ""}`} data-cat={c}>{s.cats[c]}</button>
+      ))}
+    </div>
+    <div class="grid grid-4" id="products-grid">
+      {products.map((p) => <ProductCard product={p} lang={lang} />)}
+    </div>
+  </div>
+</section>
+
+<!-- ============ SELEZIONI SPECIALI ============ -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{s.offersPage.specialsEyebrow}</span>
+      <h2>{s.offersPage.specialsTitle}</h2>
+    </div>
+    <div class="grid grid-2">
+      {s.offersPage.specials.map((sp) => (
+        <div class="card reveal">
+          <h3>{sp.title}</h3>
+          <p>{sp.desc}</p>
+          {sp.extra && <p style="margin-top:0.6rem"><strong>{sp.extra}</strong></p>}
+          {sp.link && (
+            <a class="brand-link" style="margin-top:0.8rem" href={sp.link} target="_blank" rel="noopener">
+              {sp.linkLabel}
+              <Icon name="external" size={14} />
+            </a>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <CtaBanner lang={lang} variant="offers" />
+  </div>
+</section>

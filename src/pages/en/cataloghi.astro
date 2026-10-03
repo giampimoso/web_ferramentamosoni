@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CatalogsPage from "../../views/CatalogsPage.astro";
+import { getUi } from "../../i18n/ui";
+
+const lang = "en";
+const meta = getUi(lang).meta.cataloghi;
+---
+<BaseLayout lang={lang} route="cataloghi" title={meta.title} description={meta.desc}>
+  <CatalogsPage lang={lang} />
+</BaseLayout>

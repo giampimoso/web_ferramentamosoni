@@ -1,0 +1,179 @@
+---
+import { getCollection } from "astro:content";
+import { getUi, type Lang } from "../i18n/ui";
+import { href } from "../i18n/utils";
+import { CONTACT } from "../data/site";
+import { BRAND_STRIP } from "../data/catalogs";
+import Icon from "../components/Icon.astro";
+import ProductCard from "../components/ProductCard.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = getUi(lang);
+
+const products = await getCollection("products");
+const featured = products.filter((p) => p.data.featured);
+
+const catImgs = [
+  "/images/elettroutensili.jpg",
+  "/images/stufa-rizzoli.jpg",
+  "/images/asciugatrici.jpg",
+  "/images/negozio-3.jpg",
+];
+const chipIcons = ["flame", "wrench", "key", "check"];
+---
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="container hero-content">
+    <span class="hero-badge">{s.hero.badge}</span>
+    <h1 set:html={s.hero.titleHtml}></h1>
+    <p>{s.hero.lead}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href={href(lang, "offerte")}>
+        {s.hero.ctaOffers}
+        <Icon name="arrow" size={18} />
+      </a>
+      <a class="btn btn-ghost" href={href(lang, "contatti")}>{s.hero.ctaContact}</a>
+    </div>
+    <div class="hero-chips">
+      {s.hero.chips.map((c, i) => (
+        <span class="chip"><Icon name={chipIcons[i]} size={15} />{c}</span>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ============ STRIP MARCHI ============ -->
+<div class="logo-strip">
+  <div class="logo-track">
+    {BRAND_STRIP.map((b) => (
+      <a href={href(lang, "cataloghi")} title={b.name}><img src={b.logo} alt={b.name} loading="lazy" /></a>
+    ))}
+    {BRAND_STRIP.map((b) => (
+      <a href={href(lang, "cataloghi")} title={b.name} aria-hidden="true" tabindex="-1"><img src={b.logo} alt="" loading="lazy" /></a>
+    ))}
+  </div>
+</div>
+
+<!-- ============ SERVIZI ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{s.services.eyebrow}</span>
+      <h2>{s.services.title}</h2>
+      <p class="lead">{s.services.lead}</p>
+    </div>
+    <div class="grid grid-3">
+      {s.services.items.map((item) => (
+        <div class="card card-img reveal">
+          <img class="svc-img" src={item.img} alt={item.title} loading="lazy" />
+          <div class="svc-body">
+            <div class="card-icon"><Icon name={item.icon} /></div>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATEGORIE ============ -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{s.categories.eyebrow}</span>
+      <h2>{s.categories.title}</h2>
+      <p class="lead">{s.categories.lead}</p>
+    </div>
+    <div class="grid grid-4">
+      {s.categories.items.map((c, i) => (
+        <a class="cat-card reveal" href={href(lang, "cataloghi")} style={`--img:url('${catImgs[i]}')`}>
+          <div><h3>{c.title}</h3><span>{c.sub}</span></div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSTALLAZIONI (anteprima) ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{s.gallery.eyebrow}</span>
+      <h2>{s.gallery.title}</h2>
+      <p class="lead">{s.gallery.lead}</p>
+    </div>
+    <div class="photo-strip">
+      <img class="reveal" src="/images/gallery-01.jpg" alt="Installazione stufa" loading="lazy" />
+      <img class="reveal" src="/images/gallery-04.jpg" alt="Installazione stufa" loading="lazy" />
+      <img class="reveal" src="/images/gallery-07.jpg" alt="Installazione stufa" loading="lazy" />
+    </div>
+    <div style="text-align:center; margin-top:2rem" class="reveal">
+      <a class="btn btn-outline" href={href(lang, "installazioni")}>
+        {s.gallery.cta}
+        <Icon name="arrow" size={18} />
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OFFERTE IN EVIDENZA ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{s.featured.eyebrow}</span>
+      <h2>{s.featured.title}</h2>
+      <p class="lead">{s.featured.lead}</p>
+    </div>
+    <div class="grid grid-4">
+      {featured.map((p) => <ProductCard product={p} lang={lang} />)}
+    </div>
+    <div style="text-align:center; margin-top:2.5rem" class="reveal">
+      <a class="btn btn-outline" href={href(lang, "offerte")}>
+        {s.featured.cta}
+        <Icon name="arrow" size={18} />
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STORIA ============ -->
+<section class="section section-alt">
+  <div class="container split">
+    <div class="split-media reveal" style="--img:url('/images/story-1950.jpg')">
+      <div class="year-badge"><b>{s.story.badgeTop}</b><small>{s.story.badgeSub}</small></div>
+    </div>
+    <div class="split-body reveal">
+      <span class="eyebrow">{s.story.eyebrow}</span>
+      <h2>{s.story.title}</h2>
+      <p>{s.story.p1}</p>
+      <p>{s.story.p2}</p>
+      <ul class="check-list">
+        {s.story.checks.map((c) => (
+          <li><Icon name="check" size={20} />{c}</li>
+        ))}
+      </ul>
+      <a class="btn btn-primary" href={href(lang, "chi-siamo")}>{s.story.cta}</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="section section-dark">
+  <div class="container stats">
+    {s.stats.map((st) => (
+      <div class="stat reveal"><b>{st.value}</b><span>{st.label}</span></div>
+    ))}
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section">
+  <div class="container">
+    <CtaBanner lang={lang} />
+  </div>
+</section>

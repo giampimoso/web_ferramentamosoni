@@ -1,0 +1,41 @@
+---
+import { getUi, type Lang } from "../i18n/ui";
+import { HOURS } from "../data/site";
+import Icon from "./Icon.astro";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = getUi(lang);
+
+/* Ordina: lunedì → domenica */
+const ordered = [1, 2, 3, 4, 5, 6, 0].map((d) => HOURS.find((h) => h.jsDay === d)!);
+const label = (h: (typeof HOURS)[number]) =>
+  h.intervals.length ? h.intervals.map(([a, b]) => `${a} – ${b}`).join(" · ") : s.hours.closedDay;
+---
+<div class="hours-card reveal">
+  <h3>
+    <Icon name="clock" size={22} />
+    {s.hours.title}
+    <span
+      class="status-pill"
+      id="status-pill"
+      data-open={s.hours.open}
+      data-closed={s.hours.closed}
+      data-intervals={JSON.stringify(HOURS)}
+    >…</span>
+  </h3>
+  <table class="hours-table">
+    <tbody>
+      {ordered.map((h) => (
+        <tr data-jsday={h.jsDay}>
+          <td>
+            {s.hours.days[h.jsDay]}
+            <span class="today-suffix" hidden>· {s.hours.todaySuffix}</span>
+          </td>
+          <td>{label(h)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="hours-note">{s.hours.note}</p>
+</div>

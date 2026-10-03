@@ -1,0 +1,279 @@
+/* ============================================================
+   Ferramenta Mosoni — client-side JS
+   - header shadow on scroll + mobile nav
+   - reveal-on-scroll animations
+   - "aperto ora" pill + evidenziazione giorno corrente
+     (i dati orari arrivano dal markup generato da Astro)
+   - filtro categorie prodotti (offerte)
+   - form contatti (Formspree se configurato, altrimenti mailto)
+   - lightbox galleria installazioni
+   - timeline storia: anteprima foto su hover/focus/scroll
+   - smooth scroll (Lenis, disattivato con prefers-reduced-motion)
+   ============================================================ */
+
+"use strict";
+
+document.addEventListener("DOMContentLoaded", () => {
+  initHeader();
+  initReveal();
+  initHours();
+  initFilters();
+  initContactForm();
+  initLightbox();
+  initTimeline();
+  initSmoothScroll();
+
+  const yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+});
+
+/* ---------- Header / mobile nav ---------- */
+function initHeader() {
+  const header = document.querySelector(".site-header");
+  const onScroll = () => header && header.classList.toggle("scrolled", window.scrollY > 10);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  const toggle = document.querySelector(".nav-toggle");
+  const nav = document.querySelector(".main-nav");
+  if (toggle && nav) {
+    toggle.addEventListener("click", () => nav.classList.toggle("open"));
+    nav.addEventListener("click", (e) => {
+      if (e.target.tagName === "A") nav.classList.remove("open");
+    });
+  }
+}
+
+/* ---------- Reveal on scroll ---------- */
+function initReveal() {
+  const els = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    els.forEach((el) => el.classList.add("visible"));
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("visible");
+          io.unobserve(e.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  els.forEach((el) => io.observe(el));
+}
+
+/* ---------- Orari: badge aperto/chiuso + riga "oggi" ---------- */
+function initHours() {
+  const pill = document.getElementById("status-pill");
+  const rows = document.querySelectorAll(".hours-table tr[data-jsday]");
+  if (!pill || !rows.length) return;
+
+  const intervals = JSON.parse(pill.dataset.intervals || "[]");
+  const now = new Date();
+  const today = now.getDay();
+  const mins = now.getHours() * 60 + now.getMinutes();
+
+  // evidenzia la riga di oggi
+  rows.forEach((row) => {
+    if (Number(row.dataset.jsday) === today) {
+      row.classList.add("today");
+      const suffix = row.querySelector(".today-suffix");
+      if (suffix) suffix.hidden = false;
+    }
+  });
+
+  const day = intervals.find((h) => h.jsDay === today);
+  const open = !!day && day.intervals.some(([a, b]) => {
+    const [ah, am] = a.split(":").map(Number);
+    const [bh, bm] = b.split(":").map(Number);
+    return mins >= ah * 60 + am && mins < bh * 60 + bm;
+  });
+
+  pill.textContent = open ? pill.dataset.open : pill.dataset.closed;
+  pill.classList.add(open ? "open" : "closed");
+}
+
+/* ---------- Filtro prodotti ---------- */
+function initFilters() {
+  const bar = document.getElementById("filters");
+  const grid = document.getElementById("products-grid");
+  if (!bar || !grid) return;
+
+  bar.addEventListener("click", (e) => {
+    const btn = e.target.closest(".filter-btn");
+    if (!btn) return;
+    bar.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    const cat = btn.dataset.cat;
+    grid.querySelectorAll(".product-card").forEach((card) => {
+      card.style.display = cat === "tutte" || card.dataset.cat === cat ? "" : "none";
+    });
+  });
+}
+
+/* ---------- Form contatti ---------- */
+function initContactForm() {
+  const form = document.getElementById("contact-form");
+  if (!form) return;
+
+  const endpoint = form.dataset.endpoint;
+  const mailto = form.dataset.mailto;
+  const subjectLabel = form.dataset.subject || "Website message";
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+
+    if (endpoint) {
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          body: data,
+          headers: { Accept: "application/json" },
+        });
+        if (res.ok) {
+          showSuccess(form);
+          return;
+        }
+      } catch (_) { /* fallback mailto sotto */ }
+    }
+
+    // Fallback: apre il client mail dell'utente
+    const subject = encodeURIComponent(`${subjectLabel} — ${data.get("name")}`);
+    const body = encodeURIComponent(
+      `Nome: ${data.get("name")}\nEmail: ${data.get("email")}\nTelefono: ${data.get("phone") || "-"}\nArgomento: ${data.get("topic")}\n\n${data.get("message")}`
+    );
+    window.location.href = `mailto:${mailto}?subject=${subject}&body=${body}`;
+    showSuccess(form);
+  });
+}
+
+function showSuccess(form) {
+  const box = form.querySelector(".form-success");
+  if (box) box.classList.add("show");
+  form.reset();
+}
+
+/* ---------- Lightbox galleria ---------- */
+function initLightbox() {
+  const links = Array.from(document.querySelectorAll("[data-lightbox]"));
+  if (!links.length) return;
+
+  const lb = document.createElement("div");
+  lb.className = "lightbox";
+  lb.setAttribute("role", "dialog");
+  lb.setAttribute("aria-modal", "true");
+  lb.innerHTML =
+    '<img alt="">' +
+    '<button class="lb-close" type="button" aria-label="Chiudi">&times;</button>' +
+    '<button class="lb-prev" type="button" aria-label="Precedente">&lsaquo;</button>' +
+    '<button class="lb-next" type="button" aria-label="Successiva">&rsaquo;</button>' +
+    '<span class="lb-count"></span>';
+  document.body.appendChild(lb);
+
+  const img = lb.querySelector("img");
+  const count = lb.querySelector(".lb-count");
+  const srcs = links.map((a) => a.getAttribute("href"));
+  let i = 0;
+
+  const render = () => {
+    img.src = srcs[i];
+    img.alt = links[i].querySelector("img")?.alt || "";
+    count.textContent = `${i + 1} / ${srcs.length}`;
+  };
+  const open = (idx) => {
+    i = idx;
+    render();
+    lb.classList.add("open");
+    document.body.style.overflow = "hidden";
+    window.__lenis && window.__lenis.stop();
+  };
+  const close = () => {
+    lb.classList.remove("open");
+    document.body.style.overflow = "";
+    window.__lenis && window.__lenis.start();
+  };
+  const go = (d) => { i = (i + d + srcs.length) % srcs.length; render(); };
+
+  links.forEach((a, idx) =>
+    a.addEventListener("click", (e) => { e.preventDefault(); open(idx); })
+  );
+  lb.querySelector(".lb-close").addEventListener("click", close);
+  lb.querySelector(".lb-prev").addEventListener("click", () => go(-1));
+  lb.querySelector(".lb-next").addEventListener("click", () => go(1));
+  lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
+  document.addEventListener("keydown", (e) => {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") go(-1);
+    if (e.key === "ArrowRight") go(1);
+  });
+}
+
+/* ---------- Timeline storia: foto sincronizzata ---------- */
+function initTimeline() {
+  const wrap = document.querySelector("[data-timeline]");
+  const img = document.getElementById("tl-img");
+  const yearEl = document.getElementById("tl-year");
+  if (!wrap || !img) return;
+
+  const items = Array.from(wrap.querySelectorAll(".tl-item"));
+  let cur = -1;
+
+  const show = (i) => {
+    if (i === cur) return;
+    cur = i;
+    items.forEach((it, j) => it.classList.toggle("active", j === i));
+    const src = items[i].dataset.tlImg;
+    if (src && img.dataset.cur !== src) {
+      const pre = new Image();
+      pre.onload = () => { img.src = src; img.style.opacity = "1"; };
+      pre.src = src;
+      img.style.opacity = "0";
+      img.dataset.cur = src;
+    }
+    if (yearEl) yearEl.textContent = items[i].dataset.tlYear || "";
+  };
+
+  items.forEach((it, i) => {
+    it.addEventListener("mouseenter", () => show(i));
+    it.addEventListener("focus", () => show(i));
+  });
+
+  // sincronizza mentre si scorre (mobile e desktop)
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        if (e.isIntersecting) show(items.indexOf(e.target));
+      }),
+      { rootMargin: "-45% 0px -45% 0px" }
+    );
+    items.forEach((it) => io.observe(it));
+  }
+
+  items[0].classList.add("active");
+  // preload delle foto per transizioni istantanee
+  items.forEach((it) => { const p = new Image(); p.src = it.dataset.tlImg; });
+}
+
+/* ---------- Smooth scroll (Lenis) ---------- */
+function initSmoothScroll() {
+  if (typeof Lenis !== "function") return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 1 });
+  window.__lenis = lenis; // usato dalla lightbox per fermare/riprendere lo scroll
+  const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+  requestAnimationFrame(raf);
+
+  // anchor interni: delega a lenis
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    a.addEventListener("click", (e) => {
+      const el = document.querySelector(a.getAttribute("href"));
+      if (el) { e.preventDefault(); lenis.scrollTo(el); }
+    });
+  });
+}

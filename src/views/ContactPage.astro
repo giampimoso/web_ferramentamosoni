@@ -1,0 +1,124 @@
+---
+import { getUi, type Lang } from "../i18n/ui";
+import { CONTACT } from "../data/site";
+import Icon from "../components/Icon.astro";
+import HoursTable from "../components/HoursTable.astro";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = getUi(lang);
+---
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow" style="color:#9cccec">{s.contact.eyebrow}</span>
+    <h1>{s.contact.title}</h1>
+    <p>{s.contact.lead}</p>
+  </div>
+</section>
+
+<!-- ============ INFO + FORM ============ -->
+<section class="section">
+  <div class="container contact-grid">
+    <div>
+      <div class="grid" style="grid-template-columns:1fr; gap:1rem; margin-bottom:2rem">
+        <div class="card info-card reveal">
+          <div class="card-icon"><Icon name="phone" size={22} /></div>
+          <div>
+            <h3>{s.contact.cards.phone.title}</h3>
+            <a href={`tel:${CONTACT.phone}`}><strong>{CONTACT.phoneDisplay}</strong></a>
+            <p>{s.contact.cards.phone.sub}</p>
+          </div>
+        </div>
+        <div class="card info-card reveal">
+          <div class="card-icon"><Icon name="mail" size={22} /></div>
+          <div>
+            <h3>{s.contact.cards.email.title}</h3>
+            <a href={`mailto:${CONTACT.email}`}><strong>{CONTACT.email}</strong></a>
+            <p>{s.contact.cards.email.sub}</p>
+          </div>
+        </div>
+        <div class="card info-card reveal">
+          <div class="card-icon"><Icon name="pin" size={22} /></div>
+          <div>
+            <h3>{s.contact.cards.address.title}</h3>
+            <a href={CONTACT.mapsUrl} target="_blank" rel="noopener"><strong>{CONTACT.address}</strong></a>
+            <p>{s.contact.cards.address.sub}</p>
+          </div>
+        </div>
+        <div class="card info-card reveal">
+          <div class="card-icon"><Icon name="facebook" size={22} /></div>
+          <div>
+            <h3>{s.contact.cards.social.title}</h3>
+            <a href={CONTACT.facebook} target="_blank" rel="noopener"><strong>Facebook</strong></a>
+            <p>{s.contact.cards.social.sub}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-frame reveal">
+        <iframe
+          title={`Mappa — ${CONTACT.name}, ${CONTACT.address}`}
+          src={`https://www.google.com/maps?q=${CONTACT.mapsQuery}&hl=${lang}&z=16&output=embed`}
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+
+    <div>
+      <div class="form-card reveal">
+        <h2 style="margin-bottom:0.4rem">{s.contact.form.title}</h2>
+        <p class="lead" style="margin-bottom:1.6rem; font-size:0.98rem">{s.contact.form.lead}</p>
+        <div class="form-success">{s.contact.form.success}</div>
+        <form
+          id="contact-form"
+          data-mailto={CONTACT.email}
+          data-subject={s.contact.form.mailSubject}
+          data-endpoint={CONTACT.formspreeEndpoint}
+        >
+          <div class="form-row">
+            <div class="field">
+              <label for="cf-name">{s.contact.form.name}</label>
+              <input id="cf-name" name="name" type="text" required autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="cf-email">{s.contact.form.email}</label>
+              <input id="cf-email" name="email" type="email" required autocomplete="email" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="cf-phone">{s.contact.form.phone}</label>
+              <input id="cf-phone" name="phone" type="tel" autocomplete="tel" />
+            </div>
+            <div class="field">
+              <label for="cf-topic">{s.contact.form.topic}</label>
+              <select id="cf-topic" name="topic">
+                {s.contact.form.topics.map((t) => <option>{t}</option>)}
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="cf-message">{s.contact.form.message}</label>
+            <textarea id="cf-message" name="message" required placeholder={s.contact.form.messagePlaceholder}></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center">
+            {s.contact.form.submit}
+            <Icon name="send" size={18} />
+          </button>
+          <p class="form-note">{s.contact.form.note}</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ORARI ============ -->
+<section class="section section-alt">
+  <div class="container" style="max-width:760px">
+    <div class="section-head center reveal">
+      <span class="eyebrow">{s.contact.hoursEyebrow}</span>
+      <h2>{s.contact.hoursTitle}</h2>
+    </div>
+    <HoursTable lang={lang} />
+  </div>
+</section>

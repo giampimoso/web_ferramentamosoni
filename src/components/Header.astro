@@ -1,0 +1,44 @@
+---
+import { getUi, languages, langFlags, langNames, type Lang } from "../i18n/ui";
+import { href, type Route } from "../i18n/utils";
+import { CONTACT } from "../data/site";
+
+interface Props { lang: Lang; route: Route }
+const { lang, route } = Astro.props;
+const s = getUi(lang);
+
+const links: { route: Route; label: string }[] = [
+  { route: "", label: s.nav.home },
+  { route: "offerte", label: s.nav.offerte },
+  { route: "cataloghi", label: s.nav.cataloghi },
+  { route: "installazioni", label: s.nav.installazioni },
+  { route: "chi-siamo", label: s.nav.storia },
+  { route: "contatti", label: s.nav.contatti },
+];
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a href={href(lang, "")} class="brand">
+      <img src="/images/logo.png" alt="Ferramenta Mosoni" class="brand-img" width="161" height="46" loading="eager" />
+    </a>
+    <nav class="main-nav">
+      {links.map((l) => (
+        <a href={href(lang, l.route)} class={route === l.route ? "active" : ""}>{l.label}</a>
+      ))}
+    </nav>
+    <div class="header-right">
+      <div class="lang-switch">
+        {Object.keys(languages).map((code) => (
+          <a href={href(code as Lang, route)} class={code === lang ? "current" : ""} hreflang={code} title={langNames[code as Lang]} aria-label={langNames[code as Lang]}>
+            <img src={`/images/flags/${langFlags[code as Lang]}.svg`} alt="" width="20" height="15" loading="eager" />
+          </a>
+        ))}
+      </div>
+      <a class="btn btn-whatsapp header-cta" href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>
+        {s.nav.whatsapp}
+      </a>
+      <button class="nav-toggle" aria-label={s.nav.menu}><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>

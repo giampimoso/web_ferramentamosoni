@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import OffersPage from "../views/OffersPage.astro";
+import { getUi } from "../i18n/ui";
+
+const lang = "it";
+const meta = getUi(lang).meta.offerte;
+---
+<BaseLayout lang={lang} route="offerte" title={meta.title} description={meta.desc}>
+  <OffersPage lang={lang} />
+</BaseLayout>

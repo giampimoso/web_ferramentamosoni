@@ -1,0 +1,33 @@
+import { defineCollection } from "astro:content";
+import { file } from "astro/loaders";
+import { z } from "astro/zod";
+
+/**
+ * Catalogo prodotti: src/data/products.json ({ "products": [...] }),
+ * validato a build time. I colleghi lo modificano da /admin (Decap CMS)
+ * oppure a mano aggiungendo una voce con `id` univoco.
+ */
+const products = defineCollection({
+  loader: file("src/data/products.json", {
+    parser: (text) => (JSON.parse(text) as { products: unknown[] }).products,
+  }),
+  schema: z.object({
+    id: z.string(),
+    name: z.string(),
+    cat: z.enum(["giardino", "utensileria", "lavoro", "casalinghi", "pittura"]),
+    price: z.number(),
+    oldPrice: z.number().optional(),
+    tag: z.enum(["bestseller", "new"]).optional(),
+    featured: z.boolean().optional(),
+    img: z.string(),
+    desc: z
+      .object({
+        it: z.string(),
+        de: z.string().optional(),
+        en: z.string().optional(),
+      })
+      .optional(),
+  }),
+});
+
+export const collections = { products };

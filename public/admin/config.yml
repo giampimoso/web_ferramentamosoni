@@ -1,0 +1,58 @@
+# Decap CMS - Gestione prodotti in offerta
+# In sviluppo locale: npx decap-server  (poi aprire http://localhost:4321/admin)
+# In produzione (Netlify): abilitare Identity + Git Gateway dal pannello Netlify.
+
+local_backend: true
+
+backend:
+  name: git-gateway
+  branch: main
+
+# Dove vengono salvate le immagini caricate dall'interfaccia admin
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "offerte"
+    label: "Prodotti in offerta"
+    files:
+      - name: "products"
+        label: "Lista prodotti"
+        file: "src/data/products.json"
+        fields:
+          - name: "products"
+            label: "Prodotti"
+            label_singular: "Prodotto"
+            widget: "list"
+            add_to_top: true
+            summary: "{{fields.name}} — €{{fields.price}}"
+            fields:
+              - { name: "id", label: "ID (slug, senza spazi)", widget: "string", hint: "Esempio: karcher-k3. Deve essere unico." }
+              - { name: "name", label: "Nome prodotto", widget: "string" }
+              - name: "cat"
+                label: "Categoria"
+                widget: "select"
+                options:
+                  - { label: "Giardino", value: "giardino" }
+                  - { label: "Utensileria", value: "utensileria" }
+                  - { label: "Abbigliamento da lavoro", value: "lavoro" }
+                  - { label: "Casalinghi", value: "casalinghi" }
+                  - { label: "Pittura", value: "pittura" }
+              - { name: "price", label: "Prezzo in offerta (€)", widget: "number", value_type: "float" }
+              - { name: "oldPrice", label: "Prezzo originale (€)", widget: "number", value_type: "float", required: false }
+              - name: "tag"
+                label: "Etichetta"
+                widget: "select"
+                required: false
+                options:
+                  - { label: "Bestseller", value: "bestseller" }
+                  - { label: "Novità", value: "new" }
+              - { name: "featured", label: "In evidenza sulla home", widget: "boolean", default: false, required: false }
+              - { name: "img", label: "Immagine", widget: "image" }
+              - name: "desc"
+                label: "Descrizione"
+                widget: "object"
+                fields:
+                  - { name: "it", label: "Italiano", widget: "string" }
+                  - { name: "de", label: "Tedesco", widget: "string", required: false }
+                  - { name: "en", label: "Inglese", widget: "string", required: false }

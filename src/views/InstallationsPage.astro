@@ -1,0 +1,40 @@
+---
+import { getUi, type Lang } from "../i18n/ui";
+import { href } from "../i18n/utils";
+import Icon from "../components/Icon.astro";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = getUi(lang);
+
+/* Foto delle installazioni scaricate dal sito originale, in public/images/ */
+const imgs = Array.from({ length: 10 }, (_, i) => `/images/gallery-${String(i + 1).padStart(2, "0")}.jpg`);
+---
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow" style="color:#9cccec">{s.gallery.eyebrow}</span>
+    <h1>{s.gallery.title}</h1>
+    <p>{s.gallery.lead}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="gallery-grid">
+      {imgs.map((src, i) => (
+        <a class="g-item reveal" href={src} data-lightbox aria-label={`${s.gallery.title} — ${i + 1}`}>
+          <img src={src} alt={`${s.gallery.title} — ${i + 1}`} loading="lazy" />
+          <span class="g-zoom"><Icon name="zoom" size={18} /></span>
+        </a>
+      ))}
+    </div>
+    <div class="reveal" style="margin-top:2.5rem; text-align:center">
+      <p class="lead" style="margin-inline:auto">
+        {s.catalogsPage.moreBrands}{" "}
+        <a href={href(lang, "contatti")} style="color:var(--brand-2); font-weight:600">{s.catalogsPage.moreBrandsCta}</a>{" "}
+        {s.catalogsPage.moreBrandsSuffix}
+      </p>
+    </div>
+  </div>
+</section>

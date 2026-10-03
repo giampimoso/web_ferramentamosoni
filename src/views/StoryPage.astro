@@ -1,0 +1,130 @@
+---
+import { getUi, type Lang } from "../i18n/ui";
+import { TEAM } from "../data/team";
+import Icon from "../components/Icon.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = getUi(lang);
+const sp = s.storiaPage;
+
+const initials = (name: string) =>
+  name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+
+/* Foto reali dal sito originale (pagina "Chi siamo"): una per punto della timeline */
+const tlImgs = [
+  "/images/story-1917.jpg",
+  "/images/story-1950.jpg",
+  "/images/story-1990.jpg",
+  "/images/story-oggi.jpg",
+];
+---
+
+<section class="page-hero" style="--img:url('/images/negozio-2.jpg')">
+  <div class="container">
+    <span class="eyebrow" style="color:#9cccec">{sp.eyebrow}</span>
+    <h1>{sp.title}</h1>
+    <p>{sp.lead}</p>
+  </div>
+</section>
+
+<!-- ============ TIMELINE + FOTO STORICA ============ -->
+<section class="section">
+  <div class="container split">
+    <div class="split-body reveal">
+      <span class="eyebrow">{sp.timelineEyebrow}</span>
+      <h2>{sp.timelineTitle}</h2>
+      <div class="timeline" data-timeline>
+        {sp.timeline.map((t, i) => (
+          <div class="tl-item" data-tl-img={tlImgs[i]} data-tl-year={t.year} tabindex="0">
+            <span class="tl-year">{t.year}</span>
+            <h3>{t.title}</h3>
+            <p>{t.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="tl-preview" id="tl-preview">
+      <img id="tl-img" src={tlImgs[0]} alt={sp.timelineTitle} />
+      <div class="year-badge"><b id="tl-year">{sp.timeline[0].year}</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOTO NEGOZIO ============ -->
+<section class="section section-alt">
+  <div class="container photo-strip">
+    <img class="reveal" src="/images/gallery-02.jpg" alt="Ferramenta Mosoni — installazione" loading="lazy" />
+    <img class="reveal" src="/images/negozio-3.jpg" alt="Ferramenta Mosoni — reparto stufe" loading="lazy" />
+    <img class="reveal" src="/images/stufa-rizzoli.jpg" alt="Stufa a legna Rizzoli" loading="lazy" />
+  </div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{sp.teamEyebrow}</span>
+      <h2>{sp.teamTitle}</h2>
+      <p class="lead">{sp.teamLead}</p>
+    </div>
+    <div class="grid grid-4">
+      {TEAM.map((m) => (
+        <div class="card member-card reveal">
+          {m.img ? (
+            <img class="member-photo" src={m.img} alt={m.name} loading="lazy" />
+          ) : (
+            <span class="member-avatar">{initials(m.name)}</span>
+          )}
+          <h3>{m.name}</h3>
+          <p>{m.role[lang] ?? m.role.it}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ============ VALORI ============ -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{sp.valuesEyebrow}</span>
+    </div>
+    <div class="grid grid-3">
+      {sp.values.map((v) => (
+        <div class="card reveal">
+          <div class="card-icon"><Icon name={v.icon} /></div>
+          <h3>{v.title}</h3>
+          <p>{v.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ============ RECENSIONI ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{sp.reviewsEyebrow}</span>
+      <h2>{sp.reviewsTitle}</h2>
+      <p class="lead">{sp.reviewsSource}</p>
+    </div>
+    <div class="grid grid-3">
+      {sp.reviews.map((r) => (
+        <blockquote class="card review-card reveal">
+          <p>&ldquo;{r.text}&rdquo;</p>
+          <cite>— {r.name}</cite>
+        </blockquote>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section">
+  <div class="container">
+    <CtaBanner lang={lang} />
+  </div>
+</section>

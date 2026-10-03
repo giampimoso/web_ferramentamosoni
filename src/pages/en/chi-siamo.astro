@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import StoryPage from "../../views/StoryPage.astro";
+import { getUi } from "../../i18n/ui";
+
+const lang = "en";
+const meta = getUi(lang).meta.storia;
+---
+<BaseLayout lang={lang} route="chi-siamo" title={meta.title} description={meta.desc}>
+  <StoryPage lang={lang} />
+</BaseLayout>

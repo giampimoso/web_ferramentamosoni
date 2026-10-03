@@ -1,0 +1,218 @@
+{
+  "products": [
+    {
+      "oldPrice": 1550,
+      "img": "/images/brands/ambrogio-twenty.webp",
+      "price": 1099,
+      "name": "Ambrogio Twenty ZR EVO",
+      "featured": true,
+      "desc": {
+        "it": "Robot tagliaerba compatto per giardini fino a 700 m².",
+        "de": "Kompakter Mähroboter für Gärten bis 700 m².",
+        "en": "Compact robotic lawn mower for gardens up to 700 m²."
+      },
+      "cat": "giardino",
+      "tag": "bestseller",
+      "id": "ambrogio-twenty-zr-evo"
+    },
+    {
+      "oldPrice": 1299,
+      "img": "/images/brands/ambrogio-zeta.webp",
+      "price": 1050,
+      "name": "Ambrogio Zeta R Vision",
+      "featured": true,
+      "desc": {
+        "it": "Robot tagliaerba con navigazione a visione artificiale.",
+        "de": "Mähroboter mit KI-gestützter Vision-Navigation.",
+        "en": "Robotic lawn mower with AI-powered vision navigation."
+      },
+      "cat": "giardino",
+      "tag": "new",
+      "id": "ambrogio-zeta-r-vision"
+    },
+    {
+      "id": "ambrogio-l60-elite",
+      "name": "Ambrogio L60 Elite",
+      "cat": "giardino",
+      "price": 950,
+      "oldPrice": 1199,
+      "img": "/images/brands/ambrogio-l60.webp",
+      "desc": {
+        "it": "Robot tagliaerba senza filo perimetrale, ideale per piccoli giardini.",
+        "de": "Mähroboter ohne Begrenzungsdraht, ideal für kleine Gärten.",
+        "en": "Boundary-wire-free robotic mower, ideal for small gardens."
+      }
+    },
+    {
+      "id": "ambrogio-l60-elite-s-plus",
+      "name": "Ambrogio L60 Elite S+",
+      "cat": "giardino",
+      "price": 1050,
+      "oldPrice": 1299,
+      "featured": true,
+      "img": "/images/brands/ambrogio-l60s.webp",
+      "desc": {
+        "it": "Versione potenziata dell'L60, superfici fino a 400 m².",
+        "de": "Verstärkte Version des L60, für Flächen bis 400 m².",
+        "en": "Boosted version of the L60, for areas up to 400 m²."
+      }
+    },
+    {
+      "id": "karcher-k3",
+      "name": "Idropulitrice Kärcher K3",
+      "cat": "utensileria",
+      "price": 99.9,
+      "oldPrice": 145,
+      "featured": true,
+      "img": "/images/karcher-k3.jpg",
+      "desc": {
+        "it": "Idropulitrice ad alta pressione per casa, auto e giardino.",
+        "de": "Hochdruckreiniger für Haus, Auto und Garten.",
+        "en": "High-pressure washer for home, car and garden."
+      }
+    },
+    {
+      "id": "giacca-delta-plus-nera",
+      "name": "Giacca Delta Plus Nera",
+      "cat": "lavoro",
+      "price": 39,
+      "oldPrice": 54,
+      "img": "/images/giacca-delta-nera.jpeg",
+      "desc": {
+        "it": "Giacca da lavoro resistente e confortevole.",
+        "de": "Robuste und bequeme Arbeitsjacke.",
+        "en": "Durable and comfortable work jacket."
+      }
+    },
+    {
+      "id": "giacca-delta-plus-nera-gialla",
+      "name": "Giacca Delta Plus Nera-Gialla",
+      "cat": "lavoro",
+      "price": 49,
+      "oldPrice": 70,
+      "img": "/images/giacca-delta-gialla.jpeg",
+      "desc": {
+        "it": "Giacca da lavoro bicolore ad alta visibilità parziale.",
+        "de": "Zweifarbige Arbeitsjacke mit teilweiser Warnwirkung.",
+        "en": "Two-tone work jacket with partial high visibility."
+      }
+    },
+    {
+      "id": "giacca-delta-plus-catarifrangente",
+      "name": "Giacca Delta Plus Catarifrangente",
+      "cat": "lavoro",
+      "price": 75,
+      "oldPrice": 89,
+      "img": "/images/giacca-delta-catarifrangente.jpeg",
+      "desc": {
+        "it": "Alta visibilità certificata per lavoro in sicurezza.",
+        "de": "Zertifizierte Warnjacke für sicheres Arbeiten.",
+        "en": "Certified high-visibility jacket for safe working."
+      }
+    },
+    {
+      "id": "scarpa-vega",
+      "name": "Scarpa Vega",
+      "cat": "lavoro",
+      "price": 25,
+      "oldPrice": 42,
+      "img": "/images/scarpa-vega.jpeg",
+      "desc": {
+        "it": "Scarpa antinfortunistica leggera e traspirante.",
+        "de": "Leichter, atmungsaktiver Sicherheitsschuh.",
+        "en": "Lightweight, breathable safety shoe."
+      }
+    },
+    {
+      "id": "set-padelle-mirtillo",
+      "name": "Set 2 padelle Mirtillo",
+      "cat": "casalinghi",
+      "price": 39.9,
+      "oldPrice": 59,
+      "img": "/images/padelle-mirtillo.jpeg",
+      "desc": {
+        "it": "Coppia di padelle antiaderenti di qualità professionale.",
+        "de": "Zwei antihaftbeschichtete Pfannen in Profiqualität.",
+        "en": "A pair of professional-quality non-stick pans."
+      }
+    },
+    {
+      "id": "novecento-paint-pavimenti",
+      "name": "Novecento Paint Pavimenti",
+      "cat": "pittura",
+      "price": 15,
+      "oldPrice": 18.9,
+      "img": "/images/novecento-paint.jpg",
+      "desc": {
+        "it": "Smalto per pavimenti e rivestimenti, alta resistenza.",
+        "de": "Hochbelastbarer Lack für Böden und Flächen.",
+        "en": "High-resistance paint for floors and surfaces."
+      }
+    },
+    {
+      "id": "guanti-lavoro-6-paia",
+      "name": "Pacco 6 paia guanti",
+      "cat": "lavoro",
+      "price": 6,
+      "oldPrice": 12,
+      "img": "/images/guanti-lavoro.jpeg",
+      "desc": {
+        "it": "Guanti da lavoro multiuso, confezione convenienza.",
+        "de": "Mehrzweck-Arbeitshandschuhe im Vorteilspack.",
+        "en": "Multipurpose work gloves, value pack."
+      }
+    },
+    {
+      "id": "vaso-fiocco-1000",
+      "name": "Vaso Fiocco 1000ml (6 pz)",
+      "cat": "casalinghi",
+      "price": 7,
+      "oldPrice": 11.3,
+      "img": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=900&q=80",
+      "desc": {
+        "it": "Confezione da 6 vasi in vetro per conserve.",
+        "de": "6er-Pack Glaseinmachgläser für Konfitüren und Konserven.",
+        "en": "Pack of 6 glass jars for preserves."
+      }
+    },
+    {
+      "id": "vaso-fiocco-500",
+      "name": "Vaso Fiocco 500ml (6 pz)",
+      "cat": "casalinghi",
+      "price": 5,
+      "oldPrice": 7.9,
+      "img": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=901&q=80",
+      "desc": {
+        "it": "Confezione da 6 vasi in vetro per conserve.",
+        "de": "6er-Pack Glaseinmachgläser für Konfitüren und Konserven.",
+        "en": "Pack of 6 glass jars for preserves."
+      }
+    },
+    {
+      "id": "vaso-orcio-580",
+      "name": "Vaso Orcio 580ml",
+      "cat": "casalinghi",
+      "price": 0.9,
+      "oldPrice": 1.25,
+      "img": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=902&q=80",
+      "desc": {
+        "it": "Classico vaso orcio per conserve e marmellate.",
+        "de": "Klassisches Orcio-Glas für Konserven und Marmeladen.",
+        "en": "Classic orcio jar for preserves and jams."
+      }
+    },
+    {
+      "id": "guanti-wileda-sensitive",
+      "name": "12 Guanti piatti Wileda Sensitive",
+      "cat": "casalinghi",
+      "price": 19.2,
+      "oldPrice": 38.4,
+      "img": "/images/guanti-wileda.jpeg",
+      "desc": {
+        "it": "Confezione da 12 paia di guanti per piatti.",
+        "de": "12 Paar Spülhandschuhe im Multipack.",
+        "en": "12 pairs of dishwashing gloves, multipack."
+      }
+    }
+  ]
+}

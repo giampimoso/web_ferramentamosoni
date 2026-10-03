@@ -1,0 +1,19 @@
+import { defaultLang, type Lang } from "./ui";
+
+export type Route = "" | "offerte" | "cataloghi" | "installazioni" | "chi-siamo" | "contatti";
+
+/** Build a localized path. it → "/offerte/", de → "/de/offerte/" */
+export function href(lang: Lang, route: Route): string {
+  const prefix = lang === defaultLang ? "" : `/${lang}`;
+  return route === "" ? `${prefix}/` : `${prefix}/${route}/`;
+}
+
+/** Extract the current route key from a URL pathname ("/de/offerte/" → "offerte"). */
+export function routeFromPath(pathname: string): Route {
+  const seg = pathname.replace(/^\//, "").split("/")[0];
+  const maybeLang = seg in { it: 1, de: 1, en: 1 } ? pathname.split("/")[2] : seg;
+  const r = (maybeLang ?? "").replace(/\/$/, "");
+  return (["offerte", "cataloghi", "installazioni", "chi-siamo", "contatti"] as const).includes(r as Route)
+    ? (r as Route)
+    : "";
+}

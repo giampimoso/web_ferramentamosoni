@@ -1,0 +1,987 @@
+
+<!DOCTYPE html>
+<html class="side-header-hamburguer-sidebar side-header-hamburguer-sidebar-right side-header-hamburguer-sidebar-push side-header-hide side-header-right-no-reverse" dir="ltr" lang="it-IT">
+	<head>
+        <!--<meta name="robots" content="index, follow">-->
+        <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1.0, shrink-to-fit=no">
+        <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+        <title>Viglietta Guido | Ferramenta Ingrosso</title>
+        <meta name="robots" content="index,follow">
+        <meta name="Description" content="Ferramenta Ingrosso" />
+        <meta name="Keywords" content="Viglietta Guido" />
+        <meta name="Author" content="Viglietta Guido" />
+        <link rel="alternate" hreflang="it-IT" href="https://vigliettaguido.com" />
+        <meta property="og:locale" content="it_IT" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Viglietta Guido | Ferramenta Ingrosso" />
+        <meta property="og:description" content="Ferramenta Ingrosso" />
+        <meta property="og:site_name" content="vigliettaguido.com" />
+        <meta property="og:image" content="https://vigliettaguido.com/img_viglietta/vigliettaguido.jpg">
+        <meta name="image" content="https://vigliettaguido.com/img_viglietta/vigliettaguido.jpg">
+        <!-- Schema.org for Google -->
+        <meta itemprop="name" content="Viglietta Guido | Ferramenta Ingrosso">
+        <meta itemprop="description" content="Ferramenta Ingrosso">
+        <meta itemprop="image" content="https://vigliettaguido.com/img_viglietta/vigliettaguido.jpg">
+        <!-- Vendor CSS -->
+
+        <link rel="stylesheet" href="/vendor/bootstrap/css/fem-bootstrap-5.3.1.css">
+
+        <!-- FONT-->
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;400;500;600;700;800&display=swap');
+        </style>
+
+        <!-- Custom CSS -->
+        <link rel="stylesheet" href="/css/custom-global.css?v=1.7">
+        <link rel="stylesheet" href="/css/style.css?v=1.2">
+        <link rel="stylesheet" href="/css/media-query.css">
+        <link rel="stylesheet" href="/css/font-icon/style.css">
+
+        <link rel="stylesheet" href="/css/skins/select2.css">
+        <link rel="stylesheet" href="/vendor/select2/css/select2.min.css">
+
+        <link rel="stylesheet" href="/vendor/owlCarousel2/owlcarousel/assets/owl.carousel.min.css">
+
+       <!--<link rel="stylesheet" href="/vendor/owlCarousel2/owlcarousel/assets/owl.carousel.min.css">-->
+
+
+        <link rel="apple-touch-icon" sizes="57x57" href="/img_viglietta/favicon/apple-icon-57x57.png">
+        <link rel="apple-touch-icon" sizes="60x60" href="/img_viglietta/favicon/apple-icon-60x60.png">
+        <link rel="apple-touch-icon" sizes="72x72" href="/img_viglietta/favicon/apple-icon-72x72.png">
+        <link rel="apple-touch-icon" sizes="76x76" href="/img_viglietta/favicon/apple-icon-76x76.png">
+        <link rel="apple-touch-icon" sizes="114x114" href="/img_viglietta/favicon/apple-icon-114x114.png">
+
+        <link rel="apple-touch-icon" sizes="120x120" href="/img_viglietta/favicon/apple-icon-120x120.png">
+
+        <link rel="apple-touch-icon" sizes="144x144" href="/img_viglietta/favicon/apple-icon-144x144.png">
+        <link rel="apple-touch-icon" sizes="152x152" href="/img_viglietta/favicon/apple-icon-152x152.png">
+        <link rel="apple-touch-icon" sizes="180x180" href="/img_viglietta/favicon/apple-icon-180x180.png">
+        <link rel="icon" type="image/png" sizes="192x192"  href="/img_viglietta/favicon/android-icon-192x192.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="/img_viglietta/favicon/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="96x96" href="/img_viglietta/favicon/favicon-96x96.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="/img_viglietta/favicon/favicon-16x16.png">
+        <meta name="msapplication-TileColor" content="#ffffff">
+        <meta name="msapplication-TileImage" content="/img_viglietta/favicon/ms-icon-144x144.png">
+        <meta name="theme-color" content="#ffffff">
+
+    </head>
+
+<body onkeyup="tastiFunzione()">
+<div class="toast-container position-absolute p-3" id="toastPlacement">
+    <div class="position-fixed top-0 end-0 p-3" style="z-index: 11">
+        <div id="toast-success" class="toast align-items-center bg-success-subtle" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body">
+                    Hello, world! This is a toast message.
+                </div>
+                <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+    <div class="position-fixed top-0 end-0 p-3" style="z-index: 11">
+        <div id="toast-error" class="toast align-items-center bg-danger-subtle" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body">
+                    Hello, world! This is a toast message.
+                </div>
+                <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<header>
+    <nav class="navbar navbar-expand-lg fixed-top special-font justify-content-center px-3 nav-text darker-text-color bg-white">
+        <div class="container-fluid d-flex justify-content-center flex-nowrap menulgpersonaliz">
+            <div class="d-flex flex-sm-column justify-content-between justify-content-xl-center ">
+                <div class="d-flex flex-row justify-content-between align-items-center">
+                    <button class="navbar-toggler border-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu" aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <a class="navbar-brand logo-mobile d-lg-none d-flex justify-content-center" href="/">
+                        <picture>
+                            <source srcset="/img/logo/logo-vg@2x.webp" type="image/webp">
+                            <source srcset="/img/logo/logo-vg@2x.png" type="image/png" >
+                            <img class="logo-nav" src="/img/logo/logo-vg@2x.png">
+                        </picture>
+                    </a>
+
+                    <div class="d-flex gap-4">
+                        <a class="nav-link fs-5 " id="iconacercamobile">
+                            <i class="icon-search manina" > </i>
+                        </a>
+                        <div class="togglesearch mt-4" id="togglecercamobile">
+                            <div class="col-12 mx-auto p-4 gap-3 d-flex flex-column justify-content-center">
+                                    <h3 class="text-dark fs-5 fw-bold text-uppercase"> Cosa stai cercando? </h3>
+                                    <form action="/include/ajax/ajax_ricerche.php?act=cercaTutto" method="post">
+                                        <input class="mb-4 border border-primary-blue border-1 rounded-5 w-100 px-5 mt-2 input-searchbar" name="cerca" id="TxtCercaMobile" type="text" placeholder="Cerca.." onkeyup="ricerca(this.value,'mobile');"/>
+                                    </form>
+                                    <!-- Risultati di ricerca mobile-->
+                                <!-- Risultato di ricerca -->
+                                <div id="togglecerca_result_mobile">
+
+
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <a href="/login" class="nav-link fs-5"><i class="icon-user"></i></a>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+        <div>
+            <div class="navbar-collapse collapse" id="navbarMenu">
+                <a href="/" class="d-lg-flex d-none">
+                    <picture>
+                        <source srcset="/img/logo/logo-vg@2x.webp" type="image/webp">
+                        <source srcset="/img/logo/logo-vg@2x.png" type="image/png" >
+                        <img class="logo-nav" src="/img/logo/logo-vg@2x.png">
+                    </picture>
+                </a>
+
+                <ul class="navbar-nav align-items-center justify-content-center w-100 gap-2 gap-xl-5  my-5 my-xl-0 p-0 px-3">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="/"> HOME</a>
+                    </li>
+                    <li class="nav-item active">
+                        <a class="nav-link" href="/azienda"> L'AZIENDA</a>
+                    </li>
+                    <li class="nav-item active">
+                        <a class="nav-link" href="/eventi"> EVENTI </a>
+                    </li>
+                    <li class="nav-item dropdown d-none d-lg-block">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"> PRODOTTI </a>
+
+                        <ul class="dropdown-menu p-4 multi-column columns-3" style="width: 800px; margin-left: -170px;">
+                            <li class="my-2"> <h5 class="fw-semibold fs-3"> Categorie </h5> </li>
+                            <li class="mb-4"> <hr class="dropdown-divider"> </li>
+                            <div class="row">
+                                                                <div class="col-sm-6">
+                                    <ul class="multi-column-dropdown px-0" style="list-style: none;">
+                                        <li class="my-2" style="border-left: 4px solid; border-color: #D8E5F4;"> <a class="dropdown-item" href="/prodotti-ferramenta"> Vedi Tutte </a></li>
+                                                                                <li class="my-2 chiavi"> <a class="dropdown-item" href="/prodotti/chiavi"> Chiavi </a></li>
+                                                                                <li class="my-2 casa"> <a class="dropdown-item" href="/prodotti/casa"> Casa </a></li>
+                                                                                <li class="my-2 elettrico"> <a class="dropdown-item" href="/prodotti/elettrico"> Elettrico </a></li>
+                                                                                <li class="my-2 riscaldamento"> <a class="dropdown-item" href="/prodotti/riscaldamento"> Riscaldamento </a></li>
+                                                                                <li class="my-2 giardinaggio"> <a class="dropdown-item" href="/prodotti/giardinaggio"> Giardinaggio </a></li>
+                                                                                <li class="my-2 edilizia"> <a class="dropdown-item" href="/prodotti/edilizia"> Edilizia </a></li>
+                                                                                <li class="my-2 antinfortunistica"> <a class="dropdown-item" href="/prodotti/antinfortunistica"> Antinfortunistica </a></li>
+                                                                            </ul>
+                                </div>
+                                <div class="col-sm-4">
+                                    <ul class="multi-column-dropdown px-0" style="list-style: none;">
+                                                                                    <li class="my-2 catene"> <a class="dropdown-item" href="/prodotti/catene"> Catene </a></li>
+                                                                                        <li class="my-2 caricabatterie"> <a class="dropdown-item" href="/prodotti/caricabatterie"> Caricabatterie </a></li>
+                                                                                        <li class="my-2 smalti"> <a class="dropdown-item" href="/prodotti/smalti"> Smalti/Pitture </a></li>
+                                                                                        <li class="my-2 collanti"> <a class="dropdown-item" href="/prodotti/collanti"> Collanti </a></li>
+                                                                                        <li class="my-2 viti"> <a class="dropdown-item" href="/prodotti/viti"> Viti/Bulloni </a></li>
+                                                                                        <li class="my-2 punte"> <a class="dropdown-item" href="/prodotti/punte"> Punte/Frese </a></li>
+                                                                                        <li class="my-2 utensili-a-mano"> <a class="dropdown-item" href="/prodotti/utensili-a-mano"> Utensili a mano </a></li>
+                                                                                        <li class="my-2 utensili-elettrici"> <a class="dropdown-item" href="/prodotti/utensili-elettrici"> Utensili Elettrici </a></li>
+                                                                                </ul>
+                                </div>
+                            </div>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item d-block d-lg-none">
+                        <a class="nav-link" href="/prodotti-ferramenta"> PRODOTTI </a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <!-- href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"-->
+                        <!--href="/novita-ferramenta" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"-->
+                        <a class="nav-link" href="/novita-ferramenta"> NOVIT&Agrave; </a>
+                        
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/marchi-ferramenta"> MARCHI </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/contatti"> CONTATTI </a>
+                    </li>
+
+                    <li class="d-none nav-item">
+                        <a class="nav-link" href="/lavora-con-noi"> LAVORA CON NOI </a>
+                    </li>
+                    <li class="searchbar manina">
+                        <a class="nav-link d-none d-lg-flex fs-5" id="iconacerca">
+                            <i class="icon-search"> </i>
+
+                        </a>
+                        <div class="togglesearch" id="togglecerca">
+                            <div class="col-11 mx-auto p-5 gap-3 d-flex flex-column justify-content-center">
+                                <h3 class="text-dark fw-bold text-uppercase"> Cosa stai cercando? </h3>
+                                <form action="/include/ajax/ajax_ricerche.php?act=cercaTutto" method="post">
+                                    <input class="mb-4 border border-primary-blue border-1 rounded-5 w-100 px-5 mt-2 input-searchbar" id="TxtCerca" name="cerca" type="text" placeholder="Cerca.." onkeyup="ricerca(this.value,'pc');"/>
+                                </form>
+                                <!-- Risultato di ricerca -->
+                                <div id="togglecerca_result">
+
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+                    <div class="d-lg-block d-none flex-nowrap gap-4 align-items-center menupersonaliz">
+                <a href="/login"><div class="btn btn-primary text-uppercase fw-medium px-4"> Area Cliente </div></a>
+            </div>
+        
+        <!-- menu solo per utenti loggati desktop -->
+        <li class="nav-item dropdown d-none d-none ">
+                    </li>
+
+
+            <div class="mx-4 d-none  ">
+                <a href="/carrello" class="position-relative">
+                    <img src="/img/icons/-cart-blue.svg" style="width: 20px;">
+                    <span id="IconaCarrello" class="position-absolute top-0 start-100 fw-medium translate-middle badge rounded-pill bg-danger" style="margin-left: 15px; font-size: small;">
+                            0
+                    </span>
+                </a>
+                <!--<img src="/img/icons/-cart-blue.svg" style="width: 20px;">-->
+            </div>
+
+
+    </nav>
+</header>
+<!--<header>
+    <nav class="navbar navbar-expand-lg py-2 px-4">
+        <div class="container-fluid">
+            <a class="d-none d-lg-block navbar-brand" href="#"> <img class="logo-nav" src="/img/logo/logo-vg@2x.png" alt="Logo Viglietta"> </a>
+            <a class="d-block d-lg-none navbar-brand" href="#"> <img class="logo-nav" src="/img/logo/logo-vg@2x.png" alt="Logo Viglietta"> </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="navbar-collapse collapse" id="navbarSupportedContent">
+
+                <ul class="navbar-nav mx-4 mx-lg-auto text-white my-5 my-lg-0 gap-5">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="/azienda"> HOME</a>
+                    </li>
+                    <li class="nav-item active">
+                        <a class="nav-link" href="/azienda"> L'AZIENDA</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/prodotti"> PRODOTTI </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/ricettario"> NOVIT&Agrave; </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/ricettario"> MARCHI </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/contatti"> CONTATTI </a>
+                    </li>
+
+                    <li class="d-none nav-item">
+                        <a class="nav-link" href="/blog"> LAVORA CON NOI </a>
+                    </li>
+                    <li>
+                        <a class="nav-link fs-5"><i class="icon-search"></i></a>
+                    </li>
+                </ul>
+
+                <div class="btn btn-primary text-uppercase fw-medium px-4"> Area Cliente </div>
+            </div>
+        </div>
+    </nav>
+
+</header>-->
+
+
+
+<div class="half-section p-3 p-md-5">
+    <div class="col-12 col-xl-6 my-5 header-slim">
+        <div class="d-flex justify-content-start align-items-center gap-2">
+            <img src="/img/icons/-tools.svg" alt="icona attrezzi">
+            <p class="bianco sottotitolohome mb-0">Viglietta Guido</p>
+        </div>
+
+        <h1 class="title-home text-white">Categorie Prodotto</h1>
+    </div>
+</div>
+
+<!-- Breadcrumb -->
+<div class="row mx-xl-5 mx-3 mt-3 gap-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/" class="opacity-75 darker-text-color text-decoration-none"> Homepage </a></li>
+            <li class="breadcrumb-item"><a class="manina primary-text-color text-decoration-none fw-semibold" href="/categorie"> Categorie Prodotto </a></li>
+        </ol>
+    </nav>
+</div>
+
+<div class="row mx-xl-5 mx-3 mt-3 gap-5" style="display: none;">
+    <div class="col-12 col-md col-lg-4">
+        <h5 class="primary-text-color fw-semibold"> Ricerca </h5>
+        <p class="darker-text-color filter-text"> Cerca per codice prodotto, descrizione o per marchio! </p>
+    </div>
+
+    <div class="col-12 col-md col-lg-4">
+        <h5 class="primary-text-color fw-semibold"> Filtri </h5>
+        <p class="darker-text-color filter-text"> Cerca per Categoria Prodotto </p>
+    </div>
+</div>
+
+<div class="row mx-xl-5 mx-3 my-3 gap-4 mt-4 d-flex justify-content-between">
+    <a href="/prodotti/chiavi" class="manina">
+        <div class="col-md col-12">
+            <img class="w-100 mb-0 pb-0" src="/img/categorie/categoria-chiavi.jpg" alt="img categoria chiavi">
+            <div class="p-2 border border-black d-flex" style="margin-top: -3px !important;">
+                <span class="my-2 me-2 px-2 chiavi"> <a class="dropdown-item" href="/prodotti/chiavi"> Chiavi </a></span>
+            </div>
+        </div>
+    </a>
+
+
+    <div class="col-md col-12">
+        <a href="/prodotti/casa" class="manina">
+            <img class="w-100 mb-0 pb-0" src="/img/categorie/categoria-casa.jpg" alt="img categoria casa">
+            <div class="p-2 border border-black d-flex" style="margin-top: -3px !important;">
+                <span class="my-2 me-2 px-2 casa" > <a class="dropdown-item" href="/prodotti/casa"> Casa </a></span>
+            </div>
+        </a>
+    </div>
+
+
+    <div class="col-md col-12">
+        <a href="/prodotti/elettrico" class="manina">
+            <img class="w-100 mb-0 pb-0" src="/img/categorie/categoria-elettrico.jpg" alt="img categoria elettrico">
+            <div class="p-2 border border-black d-flex" style="margin-top: -3px !important;">
+                <span class="my-2 me-2 px-2 elettrico"> <a class="dropdown-item" href="/prodotti/elettrico"> Elettrico </a></span>
+            </div>
+        </a>
+    </div>
+</div>
+
+<div class="row mx-xl-5 mx-3 my-3 gap-4 mt-4 d-flex justify-content-between">
+    <div class="col-md col-12">
+        <a href="/prodotti/riscaldamento" class="manina">
+            <img class="w-100 mb-0 pb-0" src="/img/categorie/categoria-riscaldamento.jpg" alt="img categoria riscaldamento">
+            <div class="p-2 border border-black d-flex" style="margin-top: -3px !important;">
+                <span class="my-2 me-2 px-2 riscaldamento"> <a class="dropdown-item" href="/prodotti/riscaldamento"> Riscaldamento </a></span>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md col-12">
+        <a href="/prodotti/giardinaggio" class="manina">
+            <img class="w-100 mb-0 pb-0" src="/img/categorie/categoria-giardinaggio.jpg" alt="img categoria giardinaggio">
+            <div class="p-2 border border-black d-flex" style="margin-top: -3px !important;">
+                <span class="my-2 me-2 px-2 giardinaggio" > <a class="dropdown-item" href="/prodotti/giardinaggio"> Giardinaggio </a></span>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md col-12">
+        <a href="/prodotti/edilizia" class="manina">
+            <img class="w-100 mb-0 pb-0" src="/img/categorie/categoria-edilizia.jpg" alt="img categoria Edilizia">
+            <div class="p-2 border border-black d-flex" style="margin-top: -3px !important;">
+                <span class="my-2 me-2 px-2 edilizia"> <a class="dropdown-item" href="/prodotti/edilizia"> Edilizia </a></span>
+            </div>
+        </a>
+    </div>
+</div>
+
+<div class="row mx-xl-5 mx-3 my-3 gap-4 mt-4 d-flex justify-content-between">
+    <div class="col-md col-12">
+        <a href="/prodotti/antinfortunistica" class="manina">
+            <img class="w-100 mb-0 pb-0" src="/img/categorie/categoria-antinfortunistica.jpg" alt="img categoria Antinfortunistica">
+            <div class="p-2 border border-black d-flex" style="margin-top: -3px !important;">
+                <span class="my-2 me-2 px-2 antinfortunistica" > <a class="dropdown-item" href="/prodotti/antinfortunistica"> Antinfortunistica </a></span>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md col-12">
+        <a href="/prodotti/catene" class="manina">
+            <img class="w-100 mb-0 pb-0" src="/img/categorie/categoria-catene.jpg" alt="img categoria catene">
+            <div class="p-2 border border-black d-flex" style="margin-top: -3px !important;">
+                <span class="my-2 me-2 px-2 catene"> <a class="dropdown-item" href="/prodotti/catene"> Catene </a></span>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md col-12">
+        <a href="/prodotti/caricabatterie" class="manina">
+            <img class="w-100 mb-0 pb-0" src="/img/categorie/categoria-caricabatterie.jpg" alt="img caricabatterie ">
+            <div class="p-2 border border-black d-flex" style="margin-top: -3px !important;">
+                <span class="my-2 me-2 px-2 caricabatterie"> <a class="dropdown-item" href="/prodotti/caricabatterie"> Caricabatterie </a></span>
+            </div>
+        </a>
+    </div>
+</div>
+
+<div class="row mx-xl-5 mx-3 my-3 gap-4 mt-4 d-flex justify-content-between">
+    <div class="col-md col-12">
+        <a href="/prodotti/smalti" class="manina">
+            <img class="w-100 mb-0 pb-0" src="/img/categorie/categoria-pittura.jpg" alt="img categoria pittura">
+            <div class="p-2 border border-black d-flex" style="margin-top: -3px !important;">
+                <span class="my-2 me-2 px-2 smalti"> <a class="dropdown-item" href="/prodotti/smalti"> Smalti/Pitture </a></span>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md col-12">
+        <a href="/prodotti/collanti" class="manina">
+            <img class="w-100 mb-0 pb-0" src="/img/categorie/categoria-collanti.jpg" alt="img categoria collanti">
+            <div class="p-2 border border-black d-flex" style="margin-top: -3px !important;">
+                <span class="my-2 me-2 px-2 collanti"> <a class="dropdown-item" href="/prodotti/collanti"> Collanti </a></span>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md col-12">
+        <a href="/prodotti/viti" class="manina">
+            <img class="w-100 mb-0 pb-0" src="/img/categorie/categoria-viti.jpg" alt="img viti ">
+            <div class="p-2 border border-black d-flex" style="margin-top: -3px !important;">
+                <span class="my-2 me-2 px-2 viti"> <a class="dropdown-item" href="/prodotti/viti"> Viti/Bulloni </a></span>
+            </div>
+        </a>
+    </div>
+</div>
+
+<div class="row mx-xl-5 mx-3 my-3 gap-4 mt-4 d-flex justify-content-between">
+    <div class="col-md col-12">
+        <a href="/prodotti/punte" class="manina">
+            <img class="w-100 mb-0 pb-0" src="/img/categorie/categoria-punte-frese.jpg" alt="img categoria punte e frese">
+            <div class="p-2 border border-black d-flex" style="margin-top: -3px !important;">
+                <span class="my-2 me-2 px-2 punte"> <a class="dropdown-item" href="/prodotti/punte"> Punte e frese </a></span>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md col-12">
+        <a href="/prodotti/utensili-a-mano" class="manina">
+            <img class="w-100 mb-0 pb-0" src="/img/categorie/categoria-utensili.jpg" alt="img categoria Utensili a mano ">
+            <div class="p-2 border border-black d-flex" style="margin-top: -3px !important;">
+                <span class="my-2 me-2 px-2 utensili-a-mano"> <a class="dropdown-item" href="/prodotti/utensili-a-mano"> Utensili a mano </a></span>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md col-12">
+        <a href="/prodotti/utensili-elettrici" class="manina">
+            <img class="w-100 mb-0 pb-0" src="/img/categorie/categoria-utensili-elettrici.jpg" alt="img Utensili elettrici ">
+            <div class="p-2 border border-black d-flex" style="margin-top: -3px !important;">
+                <span class="my-2 me-2 px-2 utensili-elettrici"> <a class="dropdown-item" href="/prodotti/utensili-elettrici"> Utensili elettrici  </a></span>
+            </div>
+        </a>
+    </div>
+</div><footer class="bg-dark py-4">
+    <div class="row d-flex flex-column">
+        <a class="navbar-brand d-flex justify-content-center" href="/">
+            <img class="logo-nav mx-0" src="/img/logo/logo-vg@2x.png" alt="Logo Viglietta">
+        </a>
+
+        <p class="text-white text-center"> Viglietta Guido & C s.a.s <br> Ferramenta Ingrosso </p>
+    </div>
+
+    <div class="row boxed mt-5">
+        <div class="col-md col-12 gap-2">
+           <p class="fw-bold text-center text-uppercase text-white"> Contatti  </p>
+           <p class="text-center text-white"> +39 0172653711 </p>
+           <p class="text-center text-white"> info@vigliettaguido.com </p>
+           <p class="text-center text-white"> vigliettaguido.com </p>
+        </div>
+
+        <div class="col-md col-12 gap-2 mt-4 mt-md-0">
+            <p class="fw-bold text-center text-uppercase text-white"> Link utili  </p>
+
+            <a href="/cookie-privacy-policy" class="text-decoration-none"> <p class="text-center text-white"> Privacy Policy </p></a>
+            <a href="/cookie-privacy-policy" class="text-decoration-none"> <p class="text-center text-white"> Cookie Policy </p></a>
+            <a href="/candidati" class="text-decoration-none"> <p class="text-center text-white"> Lavora con noi </p> </a>
+            <!--<a href="/whistleblowing" class="text-decoration-none"> <p class="text-center text-white"> Whistleblowing </p> </a>-->
+        </div>
+
+        <div class="col-md col-12 mt-4 mt-md-0 justify-content-center">
+            <p class="fw-bold text-center text-uppercase text-white"> Whistleblowing </p>
+            <a href="/whistleblowing/Whistleblowing.pdf" class="text-decoration-none" target="_blank"> <p class="text-center text-white"> Procedura </p> </a>
+            <br/>
+            <p class="fw-bold text-center text-uppercase text-white"> Seguici su  </p>
+            <div class="d-flex flex-row justify-content-center gap-4">
+                <a href="https://www.facebook.com/vigliettaguido" target="_blank"> <img src="/img/icons/-facebook-white.svg" alt="facebook icon" style="width: 25px;"> </a>
+                <a href="https://www.youtube.com/channel/UC8FLgyP74MUwc1eytPamdsQ/videos" target="_blank"> <img src="/img/icons/-youtube.svg" alt="youtube icon" style="width: 30px;"> </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row justify-content-center mt-5">
+        <p class="text-white text-center fw-lighter"> &#169 2023 Viglietta Guido & C. s.a.s. </br> C.F./P.I. 00067860049 Strada del Santuario, 60 - 12045 Fossano (CN) </p>
+    </div>
+
+    <div class="d-flex align-items-center justify-content-center my-3">
+        <p class="text-white text-center mb-0 mt-3 fw-light" style="font-size: 14px;"> Realizzato da </p>
+        <a href="https://impresa-solutions.com/" target="_blank"> <img class="mx-3 mt-3" src="/img/logo/Logo-impresa-solutions.png" alt="logo Impresa solutions" style="width: 100px;"></a>
+    </div>
+
+
+</footer>
+
+<!-- Modal qrcode/barcode -->
+<div class="modal modal " id="MdlQrBarcode" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title primary-text-color fw-bold" id="staticBackdropLabel"> Cerca qrcode/barcode </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="html5QrcodeScanner.clear();"></button>
+            </div>
+            <div class="modal-body">
+                <form id="FrmRicercaQrCode" enctype="multipart/form-data" name="frmRicercaQrCode" method="post" onsubmit="visDettArticoloQrCode()">
+                    <div class="form-outlin has-validation">
+                        <label class="form-label" for="typeText">Cerca</label>
+                        <input type="text" id="QrcodeDefault" name="qrcodeDefault" onclick="this.select();" class="form-control is-required" value="" placeholder="" />
+
+                        <div id="divErrQrcode" class="alert alert-danger mt-3" style="display:none" role="alert">
+                            <img src="/img/icons/-info.svg" class="me-2" style="width: 18px;" alt="alert">
+                            Barcode non trovato!
+                        </div>
+
+                        <div class="invalid-feedback">
+                            Inserisci un qrcode/barcode
+                        </div>
+                        <div id="qr-reader" style="width:100%" class="mt-5"></div>
+                        <div id="qr-reader-results" class="mt-5"></div>
+                    </div>
+                </form>
+                <div id="ModalContentQrCode" class="">
+
+
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="row mx-2 mx-lg-5 d-flex justify-content-end">
+                    <button type="button" class="btn btn-primary text-uppercase" onclick="visDettArticoloQrCode();"> Cerca </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+<script src="/vendor/jquery/jquery-3.7.1.min.js"></script>
+
+<script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+<script src="/vendor/qrcodeScanner/qrcodeScanner.js?v2"></script>
+
+<script src="/vendor/select2/js/select2.full.min.js"></script>
+
+<script src="/vendor/lightbox/lightbox.min.js"></script>
+<!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script> -->
+
+<script src="/vendor/owlCarousel2/owlcarousel/owl.carousel.js"></script>
+
+
+
+<script>
+
+    /**************************
+     * Lettore codici a barre
+     **************************/
+
+    var resultContainer = document.getElementById('qr-reader-results');
+    var lastResult, countResults = 0;
+
+    function onScanSuccess(decodedText, decodedResult) {
+        if (decodedText !== lastResult) {
+            ++countResults;
+            lastResult = decodedText;
+            // Handle on success condition with the decoded message.
+            //console.log(`Scan result ${decodedText}`, decodedResult);
+
+            //html5QrcodeScanner.clear();
+
+            document.getElementById("QrcodeDefault").value=decodedResult.decodedText;
+            ricerca=document.getElementById("QrcodeDefault").value;
+            if (ricerca.trim()!="")
+                visDettArticoloQrCode();
+        }
+    }
+
+
+    const formatsToSupport = [
+        Html5QrcodeSupportedFormats.QR_CODE,
+        Html5QrcodeSupportedFormats.EAN_13,
+        Html5QrcodeSupportedFormats.EAN_8,
+        Html5QrcodeSupportedFormats.UPC_EAN_EXTENSION,
+        Html5QrcodeSupportedFormats.CODE_39,
+        Html5QrcodeSupportedFormats.CODE_93,
+        Html5QrcodeSupportedFormats.CODE_128
+    ];
+
+    var html5QrcodeScanner = new Html5QrcodeScanner
+    (
+        "qr-reader",
+        {
+            fps: 10,
+            qrbox: 250,
+            formatsToSupport: formatsToSupport,
+            disableFlip: false,
+            focusMode: "continuous",
+            advanced: [{ zoom: 2.0 }],
+            rememberLastUsedCamera: true,
+            experimentalFeatures: {
+                useBarCodeDetectorIfSupported: true,
+            },
+            willReadFrequently: true,
+            supportedScanTypes: [
+                // Html5QrcodeScanType.SCAN_TYPE_FILE,
+                Html5QrcodeScanType.SCAN_TYPE_CAMERA,
+            ]
+
+            /*
+            useBarCodeDetectorIfSupported: true,
+            rememberLastUsedCamera: true,
+            aspectRatio: 4/3,
+            showTorchButtonIfSupported: true,
+            showZoomSliderIfSupported: true,
+            defaultZoomValueIfSupported: 2
+
+             */
+        }
+    );
+    //html5QrcodeScanner.render(onScanSuccess);
+
+    function accettacookie()
+    {
+        document.getElementById("mdlCookieBannerFooter").style.display = "none";
+
+        //invio
+        $.ajax({
+            type: "POST",
+            url: "/include/ajax/ajax_utente.php?act=cookie",
+            data: "",
+            dataType: "html",
+            success: function(msg)
+            {
+                //document.location.href="/carrello";
+            },
+
+            error: function()
+            {
+                alert("Chiamata fallita, si prega di riprovare...");
+            }
+
+        });//ajax
+    }
+
+    function apriFotocamera()
+    {
+        document.getElementById("divErrQrcode").style.display="none";
+        document.getElementById('QrcodeDefault').focus();
+        html5QrcodeScanner.render(onScanSuccess);
+
+    }
+
+
+    function scrollmenu(id){
+        document.getElementById(id).scrollIntoView({behavior:'smooth', block:'center'})
+    }
+
+
+
+    $(document).ready(function() {
+
+        $("#iconacerca").click(function()
+        {
+            $("#togglecerca").toggle();
+            document.getElementById("TxtCerca").focus();
+            ricerca("","pc");
+        });
+    });
+
+
+
+
+
+    $(document).ready(function() {
+
+        $("#iconacercamobile").click(function()
+        {
+            $("#togglecercamobile").toggle();
+            document.getElementById("TxtCercaMobile").focus();
+            ricerca("","mobile");
+        });
+    });
+
+
+    function ricerca(valore,display)
+    {
+        $.ajax({
+            type: "POST",
+            url: "/include/ajax/ajax_ricerche.php",
+            data:{
+                "act": "cercaProdotti",
+                "valore": valore
+            },
+
+
+            dataType: "html",
+            success: function(msg)
+            {
+
+                // devo fare il calcolo dell'obiettivo (che mi torner� dalla funzione addPromoInCorso
+               // $("#divObiettivo").html(msg);
+
+                if (display=="pc")
+                {
+                    document.getElementById("togglecerca_result").innerHTML = msg;
+
+                }
+                else
+                {
+                    document.getElementById("togglecerca_result_mobile").innerHTML = msg;
+
+                }
+
+
+               //console.log(msg);
+
+            },
+
+            error: function()
+            {
+                //alert("Chiamata fallita, si prega di riprovare...");
+
+            }
+
+        });//ajax
+
+    }
+
+
+    function aggiornaCarrello()
+    {
+        //invio
+
+        $.ajax({
+            type: "POST",
+            url: "/include/ajax/ajax_carrello.php?act=aggiornaContatore",
+            data: "",
+            dataType: "html",
+            success: function(msg)
+            {
+
+                contatore=msg;
+                document.getElementById("IconaCarrello").innerHTML=msg;
+                //COMMENTATO CHIA
+                if (document.getElementById("IconaCarrelloMobile"))
+                    document.getElementById("IconaCarrelloMobile").innerHTML=msg;
+                //$("#top-cart").html(msg);
+                
+                // devo lanciare la funziona che aggiorna l'icone del carrello nell'header
+
+            },
+
+            error: function()
+            {
+                alert("Chiamata fallita, si prega di riprovare...");
+
+            }
+
+        });//ajax
+
+    }
+
+    aggiornaCarrello();
+
+
+    /** ===== GESTIONE DEI TOAST GLOBALI ==== **/
+    const toastSuccess = new bootstrap.Toast($("#toast-success"), {});
+    const toastError = new bootstrap.Toast($("#toast-error"), {delay: 7500});
+
+    function showToastSuccess(htmlBody)
+    {
+        $("#toast-success > .d-flex > .toast-body").html(htmlBody);
+        toastSuccess.show();
+    }
+    function showToastError(htmlBody){
+        $("#toast-error > .d-flex > .toast-body").html(htmlBody);
+        toastError.show();
+    }
+
+
+    function aggiungiPreferiti(articolo)
+    {
+        $.ajax({
+            type: "POST",
+            url: "/include/ajax/ajax_carrello.php?act=aggiungiPreferito",
+            data: "idArticolo="+articolo,
+            dataType: "html",
+            success: function(msg)
+            {
+                // devo fare il calcolo dell'obiettivo (che mi torner� dalla funzione addPromoInCorso
+                $("#divPreferiti").html(msg);
+
+            },
+
+            error: function()
+            {
+                alert("Chiamata fallita, si prega di riprovare...");
+
+            }
+
+        });//ajax
+    }
+
+
+    function aggiungiPreferitoVeloce(idProdotto,qta,id,idRiga,conf)
+    {
+
+
+        if (qta<=0)
+        {
+            document.getElementById(id).value="";
+            document.getElementById("QtaTotP"+idRiga).value="";
+
+        }
+
+        qta=Math.round(qta);
+        document.getElementById("QtaP"+idRiga).value=qta;
+
+        if (qta>0) {
+            document.getElementById("QtaTotP" + idRiga).value = parseFloat(qta) * parseFloat(conf);
+        }
+
+    }
+
+    function aggiungiPreferitoVeloce2(idProdotto,qta,id,idRiga,conf)
+    {
+        //invio
+        document.getElementById("QtaP"+idRiga).value="0";
+
+        if (qta<=0)
+        {
+            document.getElementById(id).value="";
+            document.getElementById("QtaP"+idRiga).value="";
+        }
+
+    }
+
+    function salvaPreferiti()
+    {
+        var dati = $("#FrmPreferiti").serialize();
+
+        err=0;
+
+        if (document.getElementById("ListaPreferiti").value=="")
+        {
+
+            document.getElementById("ListaPreferiti").classList.add("is-invalid");
+            err=1;
+        }
+        else
+        {
+            document.getElementById("ListaPreferiti").classList.remove("is-invalid");
+            document.getElementById("ListaPreferiti").classList.add("is-valid");
+        }
+
+
+        if (err==0)
+        {
+            $.ajax({
+                type: "POST",
+                url: "/include/ajax/ajax_carrello.php?act=salvaPreferito",
+                data: dati,
+                dataType: "html",
+                success: function (msg) {
+
+                    // aprire un toast per dire aggiunto ai preferiti!
+                    // devo fare il calcolo dell'obiettivo (che mi torner� dalla funzione addPromoInCorso
+                    document.getElementById("btnChiudiPreferiti").click();
+
+                    showToastSuccess("Articoli aggiunti alla lista!");
+
+                },
+
+                error: function () {
+                    alert("Chiamata fallita, si prega di riprovare...");
+
+                }
+
+            });//ajax
+
+        }
+    }
+
+    function visDettArticoloQrCode()
+    {
+        // document.getElementById("ShowModalQrCode").click();
+
+
+
+        if (document.getElementById("QrcodeDefault").value!="")
+        {
+            //document.getElementById("ModalContentQrCode").innerHTML = "<p class='text-center'><img src='images/preloader.gif'></p>";
+
+            var dati = $("#FrmRicercaQrCode").serialize();
+
+
+            //document.getElementById("TitleModalQrCode").className="modal-dialog modal-lg";
+            //invio
+            $.ajax({
+                type: "POST",
+                url: "/include/ajax/ajax_prodotti.php",
+                data: dati,
+                dataType: "html",
+                success: function (msg) {
+
+
+                    //console.log(msg);
+                    document.getElementById("divErrQrcode").style.display="none";
+                    if (msg.trim()=="0")
+                        document.getElementById("divErrQrcode").style.display="block";
+                    else
+                        $("#ModalContentQrCode").html(msg);
+
+                    //document.location.href="/carrello";
+                },
+
+                error: function () {
+                    alert("Chiamata fallita, si prega di riprovare...");
+                }
+
+            });//ajax
+        }
+
+    }
+
+    function tastiFunzione()
+    {
+        pagina="categorie";
+
+        if (pagina=="profilo_utente_home")
+        {
+            var tasto = window.event.keyCode;
+            if (tasto == 113) //f3
+            {
+                document.getElementById("Articolo").focus();
+                document.getElementById("Articolo").select();
+            }
+        }
+
+    }
+</script>
+
+</body>
+</html>
