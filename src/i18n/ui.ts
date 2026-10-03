@@ -224,6 +224,7 @@ export const ui = {
       services: ["Assistenza tecnica", "Duplicazione chiavi", "Affilatura", "Installazione stufe"],
       facebook: "Seguici su Facebook",
       navItems: ["Home", "Area offerte", "Cataloghi prodotti", "Installazioni", "Chi siamo", "Contatti & orari"],
+      privacy: "Privacy & Cookie Policy",
     },
     meta: {
       home: { title: "Ferramenta Mosoni — Ferramenta e utensileria a Domodossola dal 1917", desc: "Ferramenta Mosoni Remigio srl: ferramenta, utensileria, stufe a legna e pellet, elettrodomestici e articoli per casa e giardino a Domodossola. Dal 1917." },
@@ -232,6 +233,22 @@ export const ui = {
       installazioni: { title: "Installazioni — Ferramenta Mosoni", desc: "Stufe a legna e a pellet installate dal team Ferramenta Mosoni in tutta la Val d'Ossola: installazione e collaudo certificato." },
       storia: { title: "Chi siamo — Ferramenta Mosoni", desc: "La storia della Ferramenta Mosoni: dal 1917 a oggi, quattro generazioni a Domodossola. Il team e i valori del negozio." },
       contatti: { title: "Contatti & Orari — Ferramenta Mosoni", desc: "Contatta Ferramenta Mosoni: telefono, WhatsApp, email, indirizzo e orari di apertura. Via Romita 20, Domodossola (VB)." },
+      privacy: { title: "Privacy & Cookie Policy — Ferramenta Mosoni", desc: "Informativa privacy e cookie del sito Ferramenta Mosoni: dati raccolti, cookie tecnici, servizi di terze parti e diritti dell'interessato." },
+    },
+    privacyPage: {
+      eyebrow: "Informazioni legali",
+      title: "Privacy & Cookie Policy",
+      lead: "Come raccogliamo, utilizziamo e proteggiamo i tuoi dati quando visiti questo sito.",
+      updated: "Ultimo aggiornamento: ottobre 2026",
+      sections: [
+        { title: "Titolare del trattamento", bodyHtml: `<p>Il titolare del trattamento dei dati personali è <strong>{NAME}</strong>, con sede in {ADDRESS} — P.IVA {PIVA}.<br />Email: <a href="mailto:{EMAIL}">{EMAIL}</a> · Tel: {PHONE_DISPLAY}</p>` },
+        { title: "Dati raccolti e finalità", bodyHtml: `<p>Questo sito raccoglie due tipi di dati:</p><ul><li><strong>Log tecnici del server.</strong> Quando visiti il sito, l'infrastruttura di hosting (Netlify) registra automaticamente indirizzo IP, browser, pagine visitate e orario di accesso. Questi dati servono a garantire sicurezza e funzionamento del sito e a produrre statistiche di traffico aggregate (base giuridica: legittimo interesse, art. 6.1.f GDPR). Non vengono usati per identificarti.</li><li><strong>Dati che ci invii volontariamente.</strong> Se ci contatti tramite il modulo, email, telefono o WhatsApp, trattiamo i dati forniti (nome, contatti, contenuto del messaggio) solo per rispondere alla tua richiesta (art. 6.1.b GDPR).</li></ul>` },
+        { title: "Cookie", bodyHtml: `<p>Questo sito <strong>non utilizza cookie di profilazione né strumenti di analisi di terze parti</strong> che richiedano il consenso preventivo.</p><ul><li>L'unico cookie tecnico che può essere installato è <code>nf_jwt</code> di Netlify Identity, usato esclusivamente per l'accesso all'area riservata di amministrazione: non riguarda i visitatori e non richiede consenso.</li><li>La scelta della lingua è gestita tramite l'indirizzo della pagina (es. /de/, /en/), senza cookie.</li></ul><p>Se in futuro verranno aggiunti strumenti di analisi o marketing, verrà mostrato un banner di consenso e questa pagina sarà aggiornata.</p>` },
+        { title: "Servizi di terze parti", bodyHtml: `<ul><li><strong>Netlify</strong> (Netlify, Inc., USA) — hosting e CDN. I dati tecnici possono essere trattati su server fuori dall'UE sulla base delle Clausole Contrattuali Standard. <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener">Privacy Netlify</a></li><li><strong>Formspree</strong> — gestisce l'invio del modulo contatti: i dati inseriti transitano sui suoi server. <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener">Privacy Formspree</a></li><li><strong>Google Maps e Facebook</strong> — il sito contiene solo <em>link esterni</em>: nessun dato viene trasmesso finché non clicchi sul link.</li><li><strong>Font</strong> — i caratteri tipografici sono ospitati su questo sito: nessuna connessione a Google Fonts.</li></ul>` },
+        { title: "Conservazione dei dati", bodyHtml: `<p>I log tecnici sono conservati per il tempo previsto dall'infrastruttura di hosting (in genere pochi giorni o settimane); i dati inviati tramite il modulo sono conservati per il tempo necessario a gestire la richiesta, salvo obblighi di legge.</p>` },
+        { title: "I tuoi diritti", bodyHtml: `<p>In qualità di interessato puoi esercitare i diritti previsti dagli artt. 15–22 GDPR (accesso, rettifica, cancellazione, limitazione, opposizione, portabilità) scrivendo a <a href="mailto:{EMAIL}">{EMAIL}</a>. Hai inoltre diritto di reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>` },
+        { title: "Modifiche a questa informativa", bodyHtml: `<p>Questa informativa può essere aggiornata periodicamente. La versione in vigore è quella pubblicata su questa pagina.</p>` },
+      ],
     },
   },
 
@@ -445,6 +462,7 @@ export const ui = {
       services: ["Technischer Kundendienst", "Schlüsselduplikation", "Schärfen", "Ofeninstallation"],
       facebook: "Folgen Sie uns auf Facebook",
       navItems: ["Start", "Angebote", "Produktkataloge", "Installationen", "Über uns", "Kontakt & Zeiten"],
+      privacy: "Datenschutz & Cookies",
     },
     meta: {
       home: { title: "Ferramenta Mosoni — Eisenwaren und Werkzeuge in Domodossola seit 1917", desc: "Ferramenta Mosoni Remigio srl: Eisenwaren, Werkzeuge, Holz- und Pelletöfen, Haushaltsgeräte und Artikel für Haus und Garten in Domodossola. Seit 1917." },
@@ -453,6 +471,22 @@ export const ui = {
       installazioni: { title: "Installationen — Ferramenta Mosoni", desc: "Holz- und Pelletöfen, vom Ferramenta-Mosoni-Team im ganzen Ossolatal installiert — zertifizierte Installation und Abnahme." },
       storia: { title: "Über uns — Ferramenta Mosoni", desc: "Die Geschichte der Ferramenta Mosoni: seit 1917, vier Generationen in Domodossola. Team und Werte des Geschäfts." },
       contatti: { title: "Kontakt & Zeiten — Ferramenta Mosoni", desc: "Kontaktieren Sie Ferramenta Mosoni: Telefon, WhatsApp, E-Mail, Adresse und Öffnungszeiten. Via Romita 20, Domodossola (VB)." },
+      privacy: { title: "Datenschutz & Cookies — Ferramenta Mosoni", desc: "Datenschutzerklärung und Cookie-Informationen der Website Ferramenta Mosoni: erhobene Daten, technische Cookies, Dienste von Drittanbietern und Ihre Rechte." },
+    },
+    privacyPage: {
+      eyebrow: "Rechtliches",
+      title: "Datenschutz & Cookies",
+      lead: "Wie wir Ihre Daten erheben, verwenden und schützen, wenn Sie diese Website besuchen.",
+      updated: "Letzte Aktualisierung: Oktober 2026",
+      sections: [
+        { title: "Verantwortlicher", bodyHtml: `<p>Verantwortlicher für die Datenverarbeitung ist <strong>{NAME}</strong>, {ADDRESS} — USt-IdNr. {PIVA}.<br />E-Mail: <a href="mailto:{EMAIL}">{EMAIL}</a> · Tel: {PHONE_DISPLAY}</p>` },
+        { title: "Erhobene Daten und Zwecke", bodyHtml: `<p>Diese Website erhebt zwei Arten von Daten:</p><ul><li><strong>Technische Server-Logs.</strong> Beim Besuch der Website registriert die Hosting-Infrastruktur (Netlify) automatisch IP-Adresse, Browser, besuchte Seiten und Zugriffszeit. Diese Daten dienen der Sicherheit und dem Betrieb der Website sowie aggregierten Zugriffsstatistiken (Rechtsgrundlage: berechtigtes Interesse, Art. 6 Abs. 1 lit. f DSGVO). Sie werden nicht zu Ihrer Identifizierung verwendet.</li><li><strong>Daten, die Sie freiwillig übermitteln.</strong> Wenn Sie uns über das Kontaktformular, per E-Mail, Telefon oder WhatsApp kontaktieren, verarbeiten wir die angegebenen Daten (Name, Kontaktdaten, Inhalt der Nachricht) ausschließlich zur Beantwortung Ihrer Anfrage (Art. 6 Abs. 1 lit. b DSGVO).</li></ul>` },
+        { title: "Cookies", bodyHtml: `<p>Diese Website <strong>verwendet keine Profiling-Cookies und keine Analyse-Tools von Drittanbietern</strong>, die eine vorherige Einwilligung erfordern.</p><ul><li>Das einzige technische Cookie, das gesetzt werden kann, ist <code>nf_jwt</code> von Netlify Identity, das ausschließlich für den Zugang zum geschützten Verwaltungsbereich verwendet wird — es betrifft keine Besucher und erfordert keine Einwilligung.</li><li>Die Sprachauswahl erfolgt über die Seitenadresse (z. B. /de/, /en/), ohne Cookies.</li></ul><p>Sollten künftig Analyse- oder Marketing-Tools hinzugefügt werden, wird ein Einwilligungsbanner angezeigt und diese Seite aktualisiert.</p>` },
+        { title: "Dienste von Drittanbietern", bodyHtml: `<ul><li><strong>Netlify</strong> (Netlify, Inc., USA) — Hosting und CDN. Technische Daten können auf Servern außerhalb der EU auf Grundlage von Standardvertragsklauseln verarbeitet werden. <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener">Netlify-Datenschutz</a></li><li><strong>Formspree</strong> — verarbeitet die Übermittlung des Kontaktformulars; die eingegebenen Daten laufen über dessen Server. <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener">Formspree-Datenschutz</a></li><li><strong>Google Maps und Facebook</strong> — die Website enthält nur <em>externe Links</em>: Es werden keine Daten übertragen, solange Sie nicht auf den Link klicken.</li><li><strong>Schriftarten</strong> — die Schriftarten werden auf dieser Website gehostet: keine Verbindung zu Google Fonts.</li></ul>` },
+        { title: "Speicherdauer", bodyHtml: `<p>Technische Logs werden für die von der Hosting-Infrastruktur vorgesehene Zeit gespeichert (in der Regel wenige Tage oder Wochen); über das Formular gesendete Daten werden so lange aufbewahrt, wie es zur Bearbeitung der Anfrage erforderlich ist, vorbehaltlich gesetzlicher Pflichten.</p>` },
+        { title: "Ihre Rechte", bodyHtml: `<p>Als betroffene Person können Sie die Rechte nach Art. 15–22 DSGVO (Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch, Datenübertragbarkeit) ausüben, indem Sie an <a href="mailto:{EMAIL}">{EMAIL}</a> schreiben. Sie haben außerdem das Recht, sich bei der zuständigen Aufsichtsbehörde zu beschweren (für Italien: <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>).</p>` },
+        { title: "Änderungen dieser Erklärung", bodyHtml: `<p>Diese Datenschutzerklärung kann regelmäßig aktualisiert werden. Maßgeblich ist die auf dieser Seite veröffentlichte Version.</p>` },
+      ],
     },
   },
 
@@ -666,6 +700,7 @@ export const ui = {
       services: ["Technical service", "Key duplication", "Sharpening", "Stove installation"],
       facebook: "Follow us on Facebook",
       navItems: ["Home", "Offers", "Catalogues", "Installations", "About us", "Contact & hours"],
+      privacy: "Privacy & Cookie Policy",
     },
     meta: {
       home: { title: "Ferramenta Mosoni — Hardware and tools in Domodossola since 1917", desc: "Ferramenta Mosoni Remigio srl: hardware, tools, wood and pellet stoves, home appliances and items for home and garden in Domodossola. Since 1917." },
@@ -674,6 +709,22 @@ export const ui = {
       installazioni: { title: "Installations — Ferramenta Mosoni", desc: "Wood and pellet stoves installed by the Ferramenta Mosoni team across the Ossola Valley — certified installation and commissioning." },
       storia: { title: "About us — Ferramenta Mosoni", desc: "The story of Ferramenta Mosoni: since 1917, four generations in Domodossola. The team and values of the store." },
       contatti: { title: "Contact & Hours — Ferramenta Mosoni", desc: "Contact Ferramenta Mosoni: phone, WhatsApp, email, address and opening hours. Via Romita 20, Domodossola (VB)." },
+      privacy: { title: "Privacy & Cookie Policy — Ferramenta Mosoni", desc: "Privacy and cookie policy of the Ferramenta Mosoni website: data collected, technical cookies, third-party services and your rights." },
+    },
+    privacyPage: {
+      eyebrow: "Legal information",
+      title: "Privacy & Cookie Policy",
+      lead: "How we collect, use and protect your data when you visit this website.",
+      updated: "Last updated: October 2026",
+      sections: [
+        { title: "Data controller", bodyHtml: `<p>The data controller is <strong>{NAME}</strong>, based at {ADDRESS} — VAT {PIVA}.<br />Email: <a href="mailto:{EMAIL}">{EMAIL}</a> · Tel: {PHONE_DISPLAY}</p>` },
+        { title: "Data collected and purposes", bodyHtml: `<p>This website collects two types of data:</p><ul><li><strong>Technical server logs.</strong> When you visit the site, the hosting infrastructure (Netlify) automatically records IP address, browser, pages visited and access time. This data is used to keep the site secure and running and to produce aggregate traffic statistics (legal basis: legitimate interest, Art. 6(1)(f) GDPR). It is not used to identify you.</li><li><strong>Data you send us voluntarily.</strong> If you contact us via the form, email, phone or WhatsApp, we process the data you provide (name, contact details, message content) only to answer your request (Art. 6(1)(b) GDPR).</li></ul>` },
+        { title: "Cookies", bodyHtml: `<p>This website <strong>does not use profiling cookies or third-party analytics tools</strong> requiring prior consent.</p><ul><li>The only technical cookie that may be set is <code>nf_jwt</code> by Netlify Identity, used exclusively to access the site's restricted admin area — it does not affect visitors and does not require consent.</li><li>Language selection is handled via the page address (e.g. /de/, /en/), without cookies.</li></ul><p>If analytics or marketing tools are added in the future, a consent banner will be shown and this page will be updated.</p>` },
+        { title: "Third-party services", bodyHtml: `<ul><li><strong>Netlify</strong> (Netlify, Inc., USA) — hosting and CDN. Technical data may be processed on servers outside the EU under Standard Contractual Clauses. <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener">Netlify Privacy</a></li><li><strong>Formspree</strong> — handles the contact form submission; the data you enter passes through its servers. <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener">Formspree Privacy</a></li><li><strong>Google Maps and Facebook</strong> — the site only contains <em>external links</em>: no data is transmitted until you click the link.</li><li><strong>Fonts</strong> — the typefaces are hosted on this website: no connection to Google Fonts.</li></ul>` },
+        { title: "Data retention", bodyHtml: `<p>Technical logs are kept for the period defined by the hosting infrastructure (usually a few days or weeks); data sent via the form is kept for as long as needed to handle your request, unless legal obligations require otherwise.</p>` },
+        { title: "Your rights", bodyHtml: `<p>As a data subject you can exercise the rights under Articles 15–22 GDPR (access, rectification, erasure, restriction, objection, portability) by writing to <a href="mailto:{EMAIL}">{EMAIL}</a>. You also have the right to lodge a complaint with the supervisory authority (for Italy: <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>).</p>` },
+        { title: "Changes to this policy", bodyHtml: `<p>This policy may be updated from time to time. The version in force is the one published on this page.</p>` },
+      ],
     },
   },
 };

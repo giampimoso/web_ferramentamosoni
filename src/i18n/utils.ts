@@ -1,6 +1,6 @@
 import { defaultLang, type Lang } from "./ui";
 
-export type Route = "" | "offerte" | "cataloghi" | "installazioni" | "chi-siamo" | "contatti";
+export type Route = "" | "offerte" | "cataloghi" | "installazioni" | "chi-siamo" | "contatti" | "privacy";
 
 /** Build a localized path. it → "/offerte/", de → "/de/offerte/" */
 export function href(lang: Lang, route: Route): string {
@@ -13,7 +13,7 @@ export function routeFromPath(pathname: string): Route {
   const seg = pathname.replace(/^\//, "").split("/")[0];
   const maybeLang = seg in { it: 1, de: 1, en: 1 } ? pathname.split("/")[2] : seg;
   const r = (maybeLang ?? "").replace(/\/$/, "");
-  return (["offerte", "cataloghi", "installazioni", "chi-siamo", "contatti"] as const).includes(r as Route)
+  return (["offerte", "cataloghi", "installazioni", "chi-siamo", "contatti", "privacy"] as const).includes(r as Route)
     ? (r as Route)
     : "";
 }
