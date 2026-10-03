@@ -303,7 +303,6 @@ export const BRAND_STRIP: { name: string; logo: string }[] = [
   { name: "Bialetti", logo: "/images/brands/bialetti.png" },
   { name: "Alessi", logo: "/images/brands/alessi.png" },
   { name: "Lagostina", logo: "/images/brands/lagostina.png" },
-  { name: "Ballarini", logo: "/images/brands/ballarini.png" },
   { name: "Makita", logo: "/images/brands/makita.png" },
   { name: "Ryobi", logo: "/images/brands/ryobi.jpg" },
   { name: "Bosch", logo: "/images/brands/bosch-diy.png" },
