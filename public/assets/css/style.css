@@ -240,6 +240,16 @@ h3 { font-size: 1.25rem; }
 .svc-bubble .card-icon { width: 46px; height: 46px; margin-bottom: 0.9rem; box-shadow: var(--shadow); }
 .svc-bubble h3 { margin-bottom: 0.4rem; font-size: 1.15rem; }
 .svc-bubble p { color: var(--ink-2); font-size: 0.92rem; margin: 0; }
+/* Desktop: tessera a tutta larghezza, altezza proporzionale alla pagina */
+@media (min-width: 641px) {
+  .svc-slide {
+    flex-basis: 100%;
+    height: auto;
+    min-height: 480px;
+    aspect-ratio: 21 / 9;
+    max-height: 640px;
+  }
+}
 @media (max-width: 640px) {
   .svc-slide { height: 420px; }
   .svc-nav { justify-content: flex-start; }
