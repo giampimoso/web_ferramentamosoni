@@ -147,7 +147,8 @@ h3 { font-size: 1.25rem; }
   font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
   margin-bottom: 1.4rem;
 }
-.hero h1 { margin-bottom: 1.2rem; }
+/* ~8% più piccolo del clamp globale: evita overflow di parole lunghe (es. "Eisenwarenhandlung") su mobile */
+.hero h1 { margin-bottom: 1.2rem; font-size: clamp(2.15rem, 4.7vw, 3.65rem); overflow-wrap: break-word; }
 .hero h1 em { font-style: italic; color: #9cccec; }
 .hero p { font-size: 1.15rem; color: rgba(255,255,255,0.82); max-width: 56ch; margin-bottom: 2rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
@@ -335,10 +336,16 @@ h3 { font-size: 1.25rem; }
 }
 .logo-track { display: flex; gap: 3.6rem; width: max-content; animation: logoScroll 46s linear infinite; }
 .logo-strip:hover .logo-track, .logo-strip:focus-within .logo-track { animation-play-state: paused; }
-.logo-track a { display: flex; align-items: center; height: 46px; flex: none; }
+/* Cella fissa: ogni logo occupa sempre lo stesso spazio, indipendentemente dalle sue proporzioni */
+.logo-track a { display: flex; align-items: center; justify-content: center; width: 150px; height: 46px; flex: none; }
 .logo-track img {
-  max-height: 46px; width: auto; max-width: 140px; object-fit: contain;
+  width: 100%; height: 100%; padding: 4px 10px; box-sizing: border-box; object-fit: contain;
   filter: grayscale(1); opacity: 0.6; transition: filter 0.3s, opacity 0.3s, transform 0.3s;
+}
+@media (max-width: 640px) {
+  .logo-track { gap: 2rem; }
+  .logo-track a { width: 128px; height: 38px; }
+  @keyframes logoScroll { to { transform: translateX(calc(-50% - 1rem)); } }
 }
 .logo-track a:hover img, .logo-track a:focus-visible img { filter: none; opacity: 1; transform: scale(1.14); }
 @keyframes logoScroll { to { transform: translateX(calc(-50% - 1.8rem)); } }

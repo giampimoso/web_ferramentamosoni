@@ -265,7 +265,7 @@ export const ui = {
     },
     hero: {
       badge: "Domodossola · Ossolatal · Seit 1917",
-      titleHtml: "Die <em>traditionsreiche</em> <br> Eisenwarenhandlung für Haus, Arbeit und Garten",
+      titleHtml: "Die <em>traditionsreiche</em> Eisenwarenhandlung für Haus, Arbeit und Garten",
       lead: "Eisenwaren und Werkzeuge, Holz- und Pelletöfen der besten Marken, Haushaltsgeräte und alles für das Zuhause. Seit vier Generationen im Dienst des Ossolatals.",
       ctaOffers: "Angebote entdecken",
       ctaContact: "Kontakt",
