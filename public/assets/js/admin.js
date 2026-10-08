@@ -1,6 +1,7 @@
 /* Admin prodotti — Ferramenta Mosoni
  * Auth: Netlify Identity. Dati: Git Gateway API (/.netlify/git/github/...).
- * Ogni salvataggio = commit su GitHub = rebuild Netlify.
+ * Salvataggi = commit con [skip netlify] → nessun rebuild. Il pulsante
+ * «Pubblica» crea un commit vuoto senza skip → rebuild del sito.
  * Funziona solo sul sito pubblicato su Netlify (in locale le API non esistono).
  */
 
@@ -10,6 +11,7 @@ const REPO_API = '/.netlify/git/github';
 const CONTENTS_API = `${REPO_API}/contents`;
 const PRODUCTS_PATH = 'src/data/products.json';
 const UPLOAD_DIR = 'public/images/uploads';
+const SKIP_BUILD = '[skip netlify]';
 const FALLBACK_BRANCHES = ['master', 'main'];
 const IMG_MAX_PX = 1200;
 const IMG_QUALITY = 0.82;
@@ -23,6 +25,7 @@ const state = {
   products: [],
   editingId: null,
   pendingImage: null, // dataURL compressa, in attesa di upload al salvataggio
+  dirty: false,       // true = commit salvati ma non ancora pubblicati
   scanStream: null,
   zxingReader: null,
   scanTimer: null,
@@ -148,9 +151,18 @@ async function getFile(path) {
 }
 
 async function putFile(path, b64Content, message, sha = undefined) {
-  const body = { message, content: b64Content, branch: state.branch };
+  const body = {
+    message: `${message} ${SKIP_BUILD}`,
+    content: b64Content,
+    branch: state.branch,
+  };
   if (sha) body.sha = sha;
-  return api(`/contents/${path}`, { method: 'PUT', body: JSON.stringify(body) });
+  const res = await api(`/contents/${path}`, {
+    method: 'PUT',
+    body: JSON.stringify(body),
+  });
+  markDirty();
+  return res;
 }
 
 /* ---------- Prodotti ---------- */
@@ -163,6 +175,7 @@ async function loadProducts() {
     const parsed = JSON.parse(file.text);
     state.products = Array.isArray(parsed.products) ? parsed.products : [];
     renderList();
+    refreshPublishState(); // non bloccante
   } catch (err) {
     console.error(err);
     toast('Errore nel caricamento: ' + err.message, true);
@@ -181,6 +194,67 @@ async function saveProducts(message) {
   }
   const file = await getFile(PRODUCTS_PATH);
   state.sha = file.sha;
+}
+
+/* ---------- Pubblicazione ---------- */
+
+function markDirty() {
+  state.dirty = true;
+  updatePublishBar();
+}
+
+function updatePublishBar() {
+  $('#publish-bar').hidden = !state.dirty;
+  document.body.classList.toggle('has-publish-bar', state.dirty);
+}
+
+// Se l'ultimo commit del branch è un salvataggio «[skip netlify]», ci sono
+// modifiche non pubblicate — vale anche per salvataggi di altri utenti.
+async function refreshPublishState() {
+  try {
+    const ref = await api(`/git/ref/heads/${state.branch}`);
+    const commit = await api(`/git/commits/${ref.object.sha}`);
+    state.dirty = (commit.message || '').includes(SKIP_BUILD);
+  } catch {
+    state.dirty = false;
+  }
+  updatePublishBar();
+}
+
+// Commit vuoto (stesso tree, messaggio senza skip): il push su GitHub
+// innesca il rebuild Netlify come un normale push.
+async function publish() {
+  const ref = await api(`/git/ref/heads/${state.branch}`);
+  const headSha = ref.object.sha;
+  const head = await api(`/git/commits/${headSha}`);
+  const commit = await api('/git/commits', {
+    method: 'POST',
+    body: JSON.stringify({
+      message: 'Admin: pubblica modifiche',
+      tree: head.tree.sha,
+      parents: [headSha],
+    }),
+  });
+  await api(`/git/refs/heads/${state.branch}`, {
+    method: 'PATCH',
+    body: JSON.stringify({ sha: commit.sha }),
+  });
+}
+
+async function onPublish() {
+  const btn = $('#btn-publish');
+  btn.disabled = true;
+  try {
+    await publish();
+    state.dirty = false;
+    updatePublishBar();
+    toast('Pubblicato. Il sito si aggiorna in ~1 minuto.');
+  } catch (err) {
+    console.error(err);
+    toast('Errore pubblicazione: ' + err.message, true);
+  } finally {
+    btn.disabled = false;
+  }
 }
 
 function renderList() {
@@ -358,7 +432,7 @@ async function onSubmit(e) {
     await saveProducts(`Admin: ${existing ? 'modifica' : 'nuovo'} "${name}"`);
     closeForm();
     renderList();
-    toast('Salvato. Il sito si aggiorna in ~1 minuto.');
+    toast('Salvato — premi «Pubblica» per aggiornare il sito.');
   } catch (err) {
     console.error(err);
     formMessage('Errore: ' + err.message);
@@ -387,7 +461,7 @@ async function onDelete() {
     await saveProducts(`Admin: eliminato "${product.name}"`);
     closeForm();
     renderList();
-    toast('Eliminato.');
+    toast('Eliminato — non ancora pubblicato.');
   } catch (err) {
     console.error(err);
     formMessage('Errore: ' + err.message);
@@ -573,6 +647,7 @@ function init() {
   });
   $('#product-form').addEventListener('submit', onSubmit);
   $('#btn-delete').addEventListener('click', onDelete);
+  $('#btn-publish').addEventListener('click', onPublish);
 
   $('#btn-photo').addEventListener('click', () => $('#file-camera').click());
   $('#btn-library').addEventListener('click', () => $('#file-library').click());
@@ -591,5 +666,10 @@ function init() {
   $('#btn-scan').addEventListener('click', startScanner);
   $('#btn-scan-close').addEventListener('click', stopScanner);
 }
+
+// Avvisa se si chiude la pagina con modifiche non pubblicate
+window.addEventListener('beforeunload', (e) => {
+  if (state.dirty) e.preventDefault();
+});
 
 document.addEventListener('DOMContentLoaded', init);

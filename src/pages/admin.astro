@@ -1,6 +1,7 @@
 ---
 // Pannello gestione prodotti in offerta — app custom mobile-first.
-// Login: Netlify Identity. Salvataggio: Git Gateway API (commit su GitHub).
+// Login: Netlify Identity. Salvataggio: Git Gateway API (commit con
+// [skip netlify]); il pulsante «Pubblica» fa un commit vuoto → rebuild.
 // La vecchia config Decap resta in public/admin/config.yml come riferimento.
 ---
 
@@ -40,7 +41,7 @@
           <button type="button" class="btn btn-primary" id="btn-new">+ Nuovo</button>
         </div>
         <p class="muted" id="save-note">
-          Ogni salvataggio pubblica una modifica sul sito (visibile dopo ~1 min).
+          I salvataggi non aggiornano subito il sito: premi «Pubblica» quando hai finito.
         </p>
         <ul id="product-list" class="product-list"></ul>
         <p class="muted" id="empty-msg" hidden>Nessun prodotto.</p>
@@ -145,6 +146,12 @@
       <video id="scan-video" playsinline muted></video>
       <p class="muted">Inquadra il codice a barre</p>
       <button type="button" class="btn btn-secondary" id="btn-scan-close">Annulla</button>
+    </div>
+
+    <!-- Barra pubblicazione: appare quando ci sono commit con [skip netlify] -->
+    <div class="publish-bar" id="publish-bar" hidden>
+      <span>Modifiche non pubblicate</span>
+      <button type="button" class="btn btn-primary" id="btn-publish">Pubblica</button>
     </div>
 
     <div id="toast" class="toast" hidden></div>

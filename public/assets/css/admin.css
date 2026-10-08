@@ -218,11 +218,34 @@ body {
 }
 .scanner .muted { color: #cbd5e1; }
 
+/* Barra pubblicazione */
+.publish-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  z-index: 30;
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+  font-size: 14px;
+  font-weight: 600;
+}
+/* Spazio in fondo alla lista quando la barra è visibile */
+body.has-publish-bar .product-list { padding-bottom: 96px; }
+
 /* Toast */
 .toast {
   position: fixed;
   left: 50%;
-  bottom: calc(20px + env(safe-area-inset-bottom));
+  bottom: calc(92px + env(safe-area-inset-bottom));
   transform: translateX(-50%);
   z-index: 60;
   background: #111827;

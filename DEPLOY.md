@@ -53,7 +53,10 @@ Richiede Netlify Identity + Git Gateway (gli stessi del vecchio CMS):
 4. **Identity → Invite users** → inserisci le email dei colleghi: ricevono
    un link per creare la password.
 5. I colleghi entrano su `https://tuodominio.it/admin`, fanno login e
-   gestiscono le offerte. Ogni salvataggio = commit su GitHub = rebuild.
+   gestiscono le offerte. I salvataggi creano commit marcati
+   `[skip netlify]` (nessun rebuild — risparmia i minuti build del piano
+   gratuito); quando hanno finito premono **«Pubblica»**, che crea un
+   commit vuoto e avvia un unico rebuild con tutte le modifiche.
 
 > L'app rileva da sola il branch predefinito del repo, quindi funziona
 > sia con `master` sia con `main`. In locale (`npm run dev`) il
@@ -92,7 +95,10 @@ resta coi record manuali come sopra).
       il dominio reale (serve per sitemap/canonical).
 - [ ] Push su `main` e verifica rebuild su Netlify.
 - [ ] Test login `/admin` con un collega invitato.
+- [ ] Test «Salva» (nessun rebuild atteso) + «Pubblica» (rebuild atteso).
 - [ ] Controllare `/offerte` dopo una modifica dal CMS.
+- [ ] Netlify → *Build & deploy → Continuous deployment*: disattiva
+      branch deploys e deploy previews (consumano minuti build).
 
 ## Costi
 
