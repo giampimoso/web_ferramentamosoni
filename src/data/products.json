@@ -163,19 +163,6 @@
       }
     },
     {
-      "id": "vaso-fiocco-1000",
-      "name": "Vaso Fiocco 1000ml (6 pz)",
-      "cat": "casalinghi",
-      "price": 7,
-      "oldPrice": 11.3,
-      "img": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=900&q=80",
-      "desc": {
-        "it": "Confezione da 6 vasi in vetro per conserve.",
-        "de": "6er-Pack Glaseinmachgläser für Konfitüren und Konserven.",
-        "en": "Pack of 6 glass jars for preserves."
-      }
-    },
-    {
       "id": "vaso-fiocco-500",
       "name": "Vaso Fiocco 500ml (6 pz)",
       "cat": "casalinghi",
