@@ -82,15 +82,26 @@ function initAuth() {
     toast('Widget Netlify Identity non caricato (sei in locale?)', true);
     return;
   }
-  netlifyIdentity.init();
+  // Gli handler vanno registrati PRIMA di init(): l'evento 'init' può
+  // essere emesso durante init() stesso e andrebbe perso.
   netlifyIdentity.on('init', (u) => u && onLogin(u));
   netlifyIdentity.on('login', (u) => {
     netlifyIdentity.close();
     onLogin(u);
   });
   netlifyIdentity.on('logout', () => location.reload());
+  netlifyIdentity.init();
 
-  $('#btn-login').addEventListener('click', () => netlifyIdentity.open('login'));
+  // Fallback: se la sessione esiste già ma 'init' è andato perso,
+  // entra comunque senza aprire il widget ("already logged in as…").
+  const current = netlifyIdentity.currentUser();
+  if (current) onLogin(current);
+
+  $('#btn-login').addEventListener('click', () => {
+    const u = netlifyIdentity.currentUser();
+    if (u) onLogin(u);
+    else netlifyIdentity.open('login');
+  });
   $('#btn-logout').addEventListener('click', () => netlifyIdentity.logout());
 }
 

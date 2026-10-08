@@ -234,7 +234,7 @@ h3 { font-size: 1.25rem; }
   margin: 1.1rem; padding: 1.4rem 1.5rem;
   background: rgb(219 219 219 / 0.32);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255,255,255,0.65);
+  border: 1px solid rgb(219 219 219 / 0.32);
   border-radius: calc(var(--radius) - 6px);
 }
 .svc-bubble .card-icon { width: 46px; height: 46px; margin-bottom: 0.9rem; box-shadow: var(--shadow); }
