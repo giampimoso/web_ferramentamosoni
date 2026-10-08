@@ -105,6 +105,6 @@ resta coi record manuali come sopra).
 | Servizio | Costo |
 |----------|-------|
 | GitHub (repo privato) | 0 € |
-| Netlify (piano Starter) | 0 € — 100 GB traffico/mese, più che sufficienti |
+| Netlify (piano Free, credit-based) | 0 € — **300 crediti/mese**: 15 cr per deploy di produzione (~20 deploy/mese), 20 cr per GB di traffico, 2 cr per 10k richieste. A crediti esauriti il sito va offline fino al rinnovo mensile (o upgrade a Personal ~1.000 crediti). |
 | Dominio register.it | il rinnovo annuale che già paghi |
 | **Totale** | **0 €/mese extra** |
