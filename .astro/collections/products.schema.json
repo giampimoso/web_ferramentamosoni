@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "cat": {
+            "type": "string",
+            "enum": [
+              "giardino",
+              "utensileria",
+              "lavoro",
+              "casalinghi",
+              "pittura"
+            ]
+          },
+          "price": {
+            "type": "number"
+          },
+          "oldPrice": {
+            "type": "number"
+          },
+          "tag": {
+            "type": "string",
+            "enum": [
+              "bestseller",
+              "new"
+            ]
+          },
+          "featured": {
+            "type": "boolean"
+          },
+          "barcode": {
+            "type": "string"
+          },
+          "img": {
+            "type": "string"
+          },
+          "desc": {
+            "type": "object",
+            "properties": {
+              "it": {
+                "type": "string"
+              },
+              "de": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "it"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "cat",
+          "price",
+          "img"
+        ]
+      }
+    },
+    {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "cat": {
+            "type": "string",
+            "enum": [
+              "giardino",
+              "utensileria",
+              "lavoro",
+              "casalinghi",
+              "pittura"
+            ]
+          },
+          "price": {
+            "type": "number"
+          },
+          "oldPrice": {
+            "type": "number"
+          },
+          "tag": {
+            "type": "string",
+            "enum": [
+              "bestseller",
+              "new"
+            ]
+          },
+          "featured": {
+            "type": "boolean"
+          },
+          "barcode": {
+            "type": "string"
+          },
+          "img": {
+            "type": "string"
+          },
+          "desc": {
+            "type": "object",
+            "properties": {
+              "it": {
+                "type": "string"
+              },
+              "de": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "it"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "cat",
+          "price",
+          "img"
+        ]
+      }
+    }
+  ]
+}
