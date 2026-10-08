@@ -21,6 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initContactForm();
   initLightbox();
   initTimeline();
+  initSvcCarousel();
   initSmoothScroll();
 
   const yearEl = document.getElementById("year");
@@ -271,6 +272,39 @@ function initTimeline() {
   items[0].classList.add("active");
   // preload delle foto per transizioni istantanee
   items.forEach((it) => { const p = new Image(); p.src = it.dataset.tlImg; });
+}
+
+/* ---------- Carosello servizi (home) ---------- */
+function initSvcCarousel() {
+  const track = document.getElementById("svc-track");
+  if (!track) return;
+
+  const prev = document.querySelector("[data-svc-prev]");
+  const next = document.querySelector("[data-svc-next]");
+  const slide = track.querySelector(".svc-slide");
+
+  const step = () => {
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    return (slide ? slide.offsetWidth : track.clientWidth) + gap;
+  };
+
+  prev && prev.addEventListener("click", () =>
+    track.scrollBy({ left: -step(), behavior: "smooth" })
+  );
+  next && next.addEventListener("click", () =>
+    track.scrollBy({ left: step(), behavior: "smooth" })
+  );
+
+  // disabilita le frecce ai capi dello scroll
+  const sync = () => {
+    if (!prev || !next) return;
+    const max = track.scrollWidth - track.clientWidth - 1;
+    prev.disabled = track.scrollLeft <= 0;
+    next.disabled = track.scrollLeft >= max;
+  };
+  track.addEventListener("scroll", sync, { passive: true });
+  window.addEventListener("resize", sync);
+  sync();
 }
 
 /* ---------- Smooth scroll (Lenis) ---------- */

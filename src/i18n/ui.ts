@@ -36,6 +36,8 @@ export const ui = {
       eyebrow: "I nostri servizi",
       title: "Molto più di una ferramenta",
       lead: "Assistenza tecnica su elettrodomestici e utensileria a motore, servizi in negozio e installazioni a domicilio.",
+      prev: "Precedente",
+      next: "Successivo",
       items: [
         { icon: "wrench", img: "/images/ManutenzioniMotori.jpg", title: "Assistenza tecnica", desc: "Assistenza su qualsiasi prodotto: elettrodomestici, elettroutensili come trapani, avvitatori e levigatrici, e utensileria a motore." },
         { icon: "flame", img: "/images/Installazioni.jpg", title: "Stufe e canne fumarie", desc: "Stufe e termostufe a legna e a pellet delle migliori marche: installazione, manutenzione e collaudo certificato, con relative canne fumarie." },
@@ -275,6 +277,8 @@ export const ui = {
       eyebrow: "Unsere Dienstleistungen",
       title: "Viel mehr als ein Eisenwarenladen",
       lead: "Technischer Kundendienst für Haushaltsgeräte und Motorgeräte, Services im Laden und Installationen bei Ihnen zu Hause.",
+      prev: "Zurück",
+      next: "Weiter",
       items: [
         { icon: "wrench", img: "/images/ManutenzioniMotori.jpg", title: "Technischer Kundendienst", desc: "Service für jedes Produkt: Haushaltsgeräte, Elektrowerkzeuge wie Bohrmaschinen, Akkuschrauber und Schleifgeräte, sowie Motorgeräte." },
         { icon: "flame", img: "/images/Installazioni.jpg", title: "Öfen und Rauchrohre", desc: "Holz- und Pelletöfen der besten Marken: Installation, Wartung und zertifizierte Abnahme inklusive Rauchrohre." },
@@ -513,6 +517,8 @@ export const ui = {
       eyebrow: "Our services",
       title: "Much more than a hardware store",
       lead: "Technical service for appliances and powered tools, in-store services and certified installations at your home.",
+      prev: "Previous",
+      next: "Next",
       items: [
         { icon: "wrench", img: "/images/ManutenzioniMotori.jpg", title: "Technical service", desc: "Service for every product: home appliances, power tools like drills, drivers and sanders, and motorised equipment." },
         { icon: "flame", img: "/images/Installazioni.jpg", title: "Stoves and flues", desc: "Wood and pellet stoves from the best brands: installation, maintenance and certified commissioning, including flues." },
