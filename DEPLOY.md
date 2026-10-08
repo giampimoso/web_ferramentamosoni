@@ -100,6 +100,44 @@ resta coi record manuali come sopra).
 - [ ] Netlify → *Build & deploy → Continuous deployment*: disattiva
       branch deploys e deploy previews (consumano minuti build).
 
+## Migrazione a ferramentamosoni.com (da WordPress.com)
+
+Quando si sposta il sito sul dominio `.com` (oggi occupato dal sito
+WordPress.com con buona SEO):
+
+### Prima dello switch
+
+- [ ] **Inventario URL**: scarica `https://ferramentamosoni.com/sitemap-1.xml`
+      e l'export *Pagine indicizzate* da Search Console → confronta con le
+      regole in `public/_redirects` (eventuali pagine extra vanno mappate).
+- [ ] **Export WP**: WordPress.com → *Strumenti → Esporta → Tutto il
+      contenuto* (XML: archivio contenuti + lista URL).
+- [ ] **Search Console**: esporta report *Pagine* e *Link* (backlink) prima
+      dello switch.
+- [ ] Aggiungi `ferramentamosoni.com` come *domain alias* sul sito Netlify
+      e attendi il certificato HTTPS **prima** di toccare il DNS.
+- [ ] Verifica di avere ≥15 crediti disponibili per il deploy successivo.
+
+### Switch DNS
+
+- [ ] Se il dominio è registrato su WordPress.com: *Domini → DNS* →
+      record `A` → `75.2.60.5`, `CNAME www` → `<sito>.netlify.app`
+      (oppure nameserver Netlify / zona Cloudflare se si usa CF).
+- [ ] Su WP.com rimuovi il *domain mapping* del `.com` — il sito resta
+      vivo (gratis) su `ferramentamosoni.wordpress.com` come archivio.
+- [ ] Su Netlify imposta `ferramentamosoni.com` come **dominio
+      primario**: `.it` farà redirect automatico preservando il path.
+
+### Dopo lo switch
+
+- [ ] Reinvia `sitemap-index.xml` in Search Console; monitora *Coverage*
+      per 404 nelle 2 settimane successive.
+- [ ] Verifica manualmente ogni vecchio slug (`/orario/`, `/informazioni/`,
+      ecc.) → deve dare 301 verso la pagina corretta.
+- [ ] Le immagini WP (`/wp-content/uploads/...`) non sono mappabili 1:1:
+      resteranno 404 finché Google non le reindicizza — previsto e
+      accettabile.
+
 ## Costi
 
 | Servizio | Costo |

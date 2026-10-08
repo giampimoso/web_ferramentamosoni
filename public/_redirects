@@ -1,0 +1,38 @@
+# Redirect 301: vecchi slug WordPress.com → nuovo sito
+# Attivi solo quando ferramentamosoni.com punta a Netlify.
+# Verifica la lista reale: https://ferramentamosoni.com/sitemap-1.xml
+# + Search Console → Pagine indicizzate, prima dello switch DNS.
+
+# --- Italiano ---
+/area-offerte            /offerte     301
+/area-offerte/           /offerte/    301
+/informazioni            /chi-siamo   301
+/informazioni/           /chi-siamo/  301
+/orario                  /contatti    301
+/orario/                 /contatti/   301
+/gallery-installazioni            /installazioni     301
+/gallery-installazioni/           /installazioni/    301
+/cataloghi-e-volantini-prodotti            /cataloghi     301
+/cataloghi-e-volantini-prodotti/           /cataloghi/    301
+
+# --- Tedesco (stessi slug sotto /de/) ---
+/de/area-offerte            /de/offerte     301
+/de/area-offerte/           /de/offerte/    301
+/de/informazioni            /de/chi-siamo   301
+/de/informazioni/           /de/chi-siamo/  301
+/de/orario                  /de/contatti    301
+/de/orario/                 /de/contatti/   301
+/de/gallery-installazioni            /de/installazioni     301
+/de/gallery-installazioni/           /de/installazioni/    301
+/de/cataloghi-e-volantini-prodotti            /de/cataloghi     301
+/de/cataloghi-e-volantini-prodotti/           /de/cataloghi/    301
+
+# --- Pagine di sistema WordPress ---
+/feed              /  301
+/feed/             /  301
+/comments/feed/    /  301
+/category/*        /  301
+/tag/*             /  301
+/author/*          /  301
+/wp-login.php      /  301
+/wp-admin/*        /  301
