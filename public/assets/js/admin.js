@@ -1,0 +1,584 @@
+/* Admin prodotti — Ferramenta Mosoni
+ * Auth: Netlify Identity. Dati: Git Gateway API (/.netlify/git/github/...).
+ * Ogni salvataggio = commit su GitHub = rebuild Netlify.
+ * Funziona solo sul sito pubblicato su Netlify (in locale le API non esistono).
+ */
+
+'use strict';
+
+const REPO_API = '/.netlify/git/github';
+const CONTENTS_API = `${REPO_API}/contents`;
+const PRODUCTS_PATH = 'src/data/products.json';
+const UPLOAD_DIR = 'public/images/uploads';
+const FALLBACK_BRANCHES = ['master', 'main'];
+const IMG_MAX_PX = 1200;
+const IMG_QUALITY = 0.82;
+
+const $ = (sel) => document.querySelector(sel);
+
+const state = {
+  user: null,
+  branch: null,
+  sha: null,
+  products: [],
+  editingId: null,
+  pendingImage: null, // dataURL compressa, in attesa di upload al salvataggio
+  scanStream: null,
+  zxingReader: null,
+  scanTimer: null,
+};
+
+/* ---------- UI helpers ---------- */
+
+let toastTimer = null;
+function toast(msg, isError = false) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.toggle('error', isError);
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => (el.hidden = true), 4000);
+}
+
+const slugify = (s) =>
+  s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+
+const b64ToText = (b64) => {
+  const bin = atob(b64.replace(/\n/g, ''));
+  const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+};
+
+const textToB64 = (text) => {
+  const bytes = new TextEncoder().encode(text);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 8192) {
+    bin += String.fromCharCode(...bytes.subarray(i, i + 8192));
+  }
+  return btoa(bin);
+};
+
+/* ---------- Auth ---------- */
+
+function onLogin(user) {
+  state.user = user;
+  $('#view-login').hidden = true;
+  $('#view-app').hidden = false;
+  $('#user-box').hidden = false;
+  $('#user-email').textContent = user.email || '';
+  loadProducts();
+}
+
+function initAuth() {
+  const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
+  if (isLocal) $('#login-hint').hidden = false;
+
+  if (typeof netlifyIdentity === 'undefined') {
+    toast('Widget Netlify Identity non caricato (sei in locale?)', true);
+    return;
+  }
+  netlifyIdentity.init();
+  netlifyIdentity.on('init', (u) => u && onLogin(u));
+  netlifyIdentity.on('login', (u) => {
+    netlifyIdentity.close();
+    onLogin(u);
+  });
+  netlifyIdentity.on('logout', () => location.reload());
+
+  $('#btn-login').addEventListener('click', () => netlifyIdentity.open('login'));
+  $('#btn-logout').addEventListener('click', () => netlifyIdentity.logout());
+}
+
+/* ---------- Git Gateway API ---------- */
+
+async function api(path, options = {}) {
+  const token = await state.user.jwt();
+  const res = await fetch(`${REPO_API}${path}`, {
+    ...options,
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      ...(options.headers || {}),
+    },
+  });
+  if (!res.ok) {
+    const body = await res.text().catch(() => '');
+    throw new Error(`Git API ${res.status}: ${body.slice(0, 200)}`);
+  }
+  return res.json();
+}
+
+async function detectBranch() {
+  try {
+    const repo = await api('');
+    if (repo && repo.default_branch) return repo.default_branch;
+  } catch {
+    /* ignora, prova i fallback */
+  }
+  for (const b of FALLBACK_BRANCHES) {
+    try {
+      await api(`/contents/${PRODUCTS_PATH}?ref=${b}`);
+      return b;
+    } catch {
+      /* prova il prossimo */
+    }
+  }
+  return 'master';
+}
+
+async function getFile(path) {
+  const data = await api(`/contents/${path}?ref=${state.branch}`);
+  return { sha: data.sha, text: b64ToText(data.content) };
+}
+
+async function putFile(path, b64Content, message, sha = undefined) {
+  const body = { message, content: b64Content, branch: state.branch };
+  if (sha) body.sha = sha;
+  return api(`/contents/${path}`, { method: 'PUT', body: JSON.stringify(body) });
+}
+
+/* ---------- Prodotti ---------- */
+
+async function loadProducts() {
+  try {
+    if (!state.branch) state.branch = await detectBranch();
+    const file = await getFile(PRODUCTS_PATH);
+    state.sha = file.sha;
+    const parsed = JSON.parse(file.text);
+    state.products = Array.isArray(parsed.products) ? parsed.products : [];
+    renderList();
+  } catch (err) {
+    console.error(err);
+    toast('Errore nel caricamento: ' + err.message, true);
+  }
+}
+
+async function saveProducts(message) {
+  const b64 = textToB64(JSON.stringify({ products: state.products }, null, 2) + '\n');
+  try {
+    await putFile(PRODUCTS_PATH, b64, message, state.sha);
+  } catch (err) {
+    // Conflitto di sha: rileggo e riprovo una volta
+    const file = await getFile(PRODUCTS_PATH);
+    state.sha = file.sha;
+    await putFile(PRODUCTS_PATH, b64, message, state.sha);
+  }
+  const file = await getFile(PRODUCTS_PATH);
+  state.sha = file.sha;
+}
+
+function renderList() {
+  const q = ($('#search').value || '').toLowerCase().trim();
+  const list = $('#product-list');
+  list.innerHTML = '';
+
+  const items = state.products.filter(
+    (p) =>
+      !q ||
+      (p.name || '').toLowerCase().includes(q) ||
+      (p.barcode || '').includes(q)
+  );
+
+  $('#empty-msg').hidden = items.length > 0;
+
+  for (const p of items) {
+    const li = document.createElement('li');
+    li.className = 'product-item';
+    li.addEventListener('click', () => openForm(p));
+
+    if (p.img) {
+      const img = document.createElement('img');
+      img.src = p.img;
+      img.alt = '';
+      img.loading = 'lazy';
+      li.appendChild(img);
+    } else {
+      const ph = document.createElement('div');
+      ph.className = 'no-img';
+      ph.innerHTML =
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>';
+      li.appendChild(ph);
+    }
+
+    const info = document.createElement('div');
+    info.className = 'product-info';
+
+    const name = document.createElement('div');
+    name.className = 'name';
+    name.textContent = p.name + (p.featured ? ' ★' : '');
+    info.appendChild(name);
+
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    const bits = [];
+    if (p.price != null) bits.push(`€${p.price}`);
+    if (p.oldPrice != null) bits.push(`(era €${p.oldPrice})`);
+    if (p.barcode) bits.push(`· ${p.barcode}`);
+    meta.textContent = bits.join(' ');
+    info.appendChild(meta);
+
+    li.appendChild(info);
+    list.appendChild(li);
+  }
+}
+
+/* ---------- Form ---------- */
+
+function openForm(product) {
+  state.editingId = product ? product.id : null;
+  state.pendingImage = null;
+
+  $('#form-title').textContent = product ? 'Modifica prodotto' : 'Nuovo prodotto';
+  $('#f-barcode').value = product?.barcode || '';
+  $('#f-name').value = product?.name || '';
+  $('#f-price').value = product?.price ?? '';
+  $('#f-oldprice').value = product?.oldPrice ?? '';
+  $('#f-cat').value = product?.cat || 'giardino';
+  $('#f-tag').value = product?.tag || '';
+  $('#f-featured').checked = !!product?.featured;
+  $('#f-img-url').value = product?.img || '';
+  $('#f-desc-it').value = product?.desc?.it || '';
+  $('#f-desc-de').value = product?.desc?.de || '';
+  $('#f-desc-en').value = product?.desc?.en || '';
+  $('#btn-delete').hidden = !product;
+  $('#form-msg').hidden = true;
+  $('#barcode-msg').hidden = true;
+
+  updateImagePreview();
+  $('#sheet').hidden = false;
+}
+
+function closeForm() {
+  $('#sheet').hidden = true;
+  state.pendingImage = null;
+}
+
+function updateImagePreview() {
+  const preview = $('#img-preview');
+  const src = state.pendingImage || $('#f-img-url').value;
+  if (src) {
+    preview.src = src;
+    preview.hidden = false;
+    $('#btn-img-clear').hidden = false;
+  } else {
+    preview.hidden = true;
+    $('#btn-img-clear').hidden = true;
+  }
+}
+
+function formMessage(msg, isError = true) {
+  const el = $('#form-msg');
+  el.textContent = msg;
+  el.style.color = isError ? 'var(--danger)' : 'var(--muted)';
+  el.hidden = false;
+}
+
+async function onSubmit(e) {
+  e.preventDefault();
+  const name = $('#f-name').value.trim();
+  const price = parseFloat($('#f-price').value);
+  const descIt = $('#f-desc-it').value.trim();
+  if (!name || !Number.isFinite(price) || !descIt) {
+    formMessage('Compila nome, prezzo e descrizione IT.');
+    return;
+  }
+
+  const btn = $('#btn-save');
+  btn.disabled = true;
+  formMessage('Salvataggio in corso…', false);
+
+  try {
+    // 1. Upload immagine se c'è una nuova foto in attesa
+    let imgPath = $('#f-img-url').value.trim();
+    if (state.pendingImage) {
+      const id = state.editingId || slugify(name) || 'prodotto';
+      const filename = `${id}-${Date.now().toString(36)}.jpg`;
+      const b64 = state.pendingImage.split(',')[1];
+      await putFile(
+        `${UPLOAD_DIR}/${filename}`,
+        b64,
+        `Admin: foto ${filename}`
+      );
+      imgPath = `/images/uploads/${filename}`;
+    }
+
+    // 2. Costruisci l'oggetto prodotto
+    const oldPrice = parseFloat($('#f-oldprice').value);
+    const descDe = $('#f-desc-de').value.trim();
+    const descEn = $('#f-desc-en').value.trim();
+    const existing = state.products.find((p) => p.id === state.editingId);
+
+    const product = { ...(existing || {}) };
+    product.id = existing ? existing.id : uniqueId(slugify(name));
+    product.name = name;
+    product.cat = $('#f-cat').value;
+    product.price = price;
+    if (Number.isFinite(oldPrice) && oldPrice > 0) product.oldPrice = oldPrice;
+    else delete product.oldPrice;
+    const tag = $('#f-tag').value;
+    if (tag) product.tag = tag;
+    else delete product.tag;
+    if ($('#f-featured').checked) product.featured = true;
+    else delete product.featured;
+    if (imgPath) product.img = imgPath;
+    else delete product.img;
+    const barcode = $('#f-barcode').value.trim();
+    if (barcode) product.barcode = barcode;
+    else delete product.barcode;
+    product.desc = { it: descIt };
+    if (descDe) product.desc.de = descDe;
+    else delete product.desc.de;
+    if (descEn) product.desc.en = descEn;
+    else delete product.desc.en;
+
+    if (existing) {
+      const idx = state.products.findIndex((p) => p.id === existing.id);
+      state.products[idx] = product;
+    } else {
+      state.products.push(product);
+    }
+
+    // 3. Commit su GitHub
+    await saveProducts(`Admin: ${existing ? 'modifica' : 'nuovo'} "${name}"`);
+    closeForm();
+    renderList();
+    toast('Salvato. Il sito si aggiorna in ~1 minuto.');
+  } catch (err) {
+    console.error(err);
+    formMessage('Errore: ' + err.message);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function uniqueId(base) {
+  let id = base || 'prodotto';
+  let n = 2;
+  const ids = new Set(state.products.map((p) => p.id));
+  while (ids.has(id)) id = `${base}-${n++}`;
+  return id;
+}
+
+async function onDelete() {
+  const product = state.products.find((p) => p.id === state.editingId);
+  if (!product) return;
+  if (!confirm(`Eliminare "${product.name}"?`)) return;
+
+  const btn = $('#btn-delete');
+  btn.disabled = true;
+  try {
+    state.products = state.products.filter((p) => p.id !== product.id);
+    await saveProducts(`Admin: eliminato "${product.name}"`);
+    closeForm();
+    renderList();
+    toast('Eliminato.');
+  } catch (err) {
+    console.error(err);
+    formMessage('Errore: ' + err.message);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+/* ---------- Immagini ---------- */
+
+async function processImage(file) {
+  let source;
+  if (typeof createImageBitmap === 'function') {
+    source = await createImageBitmap(file);
+  } else {
+    source = await new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = reject;
+      img.src = URL.createObjectURL(file);
+    });
+  }
+  const w = source.width;
+  const h = source.height;
+  const scale = Math.min(1, IMG_MAX_PX / Math.max(w, h));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(w * scale);
+  canvas.height = Math.round(h * scale);
+  canvas.getContext('2d').drawImage(source, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL('image/jpeg', IMG_QUALITY);
+}
+
+async function onFilePicked(e) {
+  const file = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  try {
+    state.pendingImage = await processImage(file);
+    updateImagePreview();
+  } catch (err) {
+    console.error(err);
+    toast('Impossibile leggere l’immagine', true);
+  }
+}
+
+/* ---------- Barcode ---------- */
+
+const BARCODE_FORMATS = [
+  'ean_13',
+  'ean_8',
+  'upc_a',
+  'upc_e',
+  'code_128',
+  'code_39',
+  'itf',
+  'qr_code',
+];
+
+async function startScanner() {
+  $('#scanner').hidden = false;
+  const video = $('#scan-video');
+  try {
+    state.scanStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'environment' },
+      audio: false,
+    });
+    video.srcObject = state.scanStream;
+    await video.play();
+  } catch (err) {
+    console.error(err);
+    stopScanner();
+    toast('Fotocamera non disponibile: ' + err.message, true);
+    return;
+  }
+
+  if ('BarcodeDetector' in window) {
+    const detector = new BarcodeDetector({ formats: BARCODE_FORMATS });
+    state.scanTimer = setInterval(async () => {
+      try {
+        const codes = await detector.detect(video);
+        if (codes.length) onScan(codes[0].rawValue);
+      } catch {
+        /* frame non pronto */
+      }
+    }, 300);
+  } else {
+    // Fallback ZXing (Safari/iOS)
+    try {
+      await loadScript(
+        'https://unpkg.com/@zxing/browser@0.1.5/umd/index.min.js'
+      );
+      const reader = new ZXingBrowser.BrowserMultiFormatReader();
+      state.zxingReader = reader;
+      reader.decodeFromVideoElement(video, (result) => {
+        if (result) onScan(result.getText());
+      });
+    } catch (err) {
+      console.error(err);
+      stopScanner();
+      toast('Scanner non supportato su questo browser', true);
+    }
+  }
+}
+
+function stopScanner() {
+  clearInterval(state.scanTimer);
+  state.scanTimer = null;
+  if (state.zxingReader && typeof state.zxingReader.release === 'function') {
+    try {
+      state.zxingReader.release();
+    } catch {
+      /* ignore */
+    }
+  }
+  state.zxingReader = null;
+  if (state.scanStream) {
+    state.scanStream.getTracks().forEach((t) => t.stop());
+    state.scanStream = null;
+  }
+  $('#scan-video').srcObject = null;
+  $('#scanner').hidden = true;
+}
+
+function onScan(code) {
+  stopScanner();
+  $('#f-barcode').value = code;
+  const msg = $('#barcode-msg');
+
+  const existing = state.products.find((p) => p.barcode === code);
+  if (existing && existing.id !== state.editingId) {
+    msg.textContent = `Questo codice è già assegnato a "${existing.name}".`;
+    msg.hidden = false;
+    return;
+  }
+
+  msg.textContent = 'Cerco il prodotto online…';
+  msg.hidden = false;
+  lookupBarcode(code).then((title) => {
+    if (title) {
+      msg.textContent = `Trovato: ${title}`;
+      if (!$('#f-name').value.trim()) $('#f-name').value = title;
+    } else {
+      msg.textContent =
+        'Prodotto non trovato online — compila il nome a mano.';
+    }
+  });
+}
+
+async function lookupBarcode(code) {
+  try {
+    const res = await fetch(
+      `https://api.upcitemdb.com/prod/trial/lookup?upc=${encodeURIComponent(code)}`
+    );
+    if (!res.ok) return null;
+    const data = await res.json();
+    const item = data.items && data.items[0];
+    return item ? item.title || null : null;
+  } catch {
+    return null;
+  }
+}
+
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = resolve;
+    s.onerror = reject;
+    document.head.appendChild(s);
+  });
+}
+
+/* ---------- Init ---------- */
+
+function init() {
+  initAuth();
+
+  $('#search').addEventListener('input', renderList);
+  $('#btn-new').addEventListener('click', () => openForm(null));
+  $('#btn-close').addEventListener('click', closeForm);
+  $('#sheet').addEventListener('click', (e) => {
+    if (e.target === $('#sheet')) closeForm();
+  });
+  $('#product-form').addEventListener('submit', onSubmit);
+  $('#btn-delete').addEventListener('click', onDelete);
+
+  $('#btn-photo').addEventListener('click', () => $('#file-camera').click());
+  $('#btn-library').addEventListener('click', () => $('#file-library').click());
+  $('#file-camera').addEventListener('change', onFilePicked);
+  $('#file-library').addEventListener('change', onFilePicked);
+  $('#f-img-url').addEventListener('input', () => {
+    state.pendingImage = null;
+    updateImagePreview();
+  });
+  $('#btn-img-clear').addEventListener('click', () => {
+    state.pendingImage = null;
+    $('#f-img-url').value = '';
+    updateImagePreview();
+  });
+
+  $('#btn-scan').addEventListener('click', startScanner);
+  $('#btn-scan-close').addEventListener('click', stopScanner);
+}
+
+document.addEventListener('DOMContentLoaded', init);

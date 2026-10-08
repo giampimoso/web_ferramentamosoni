@@ -1,21 +1,154 @@
 ---
-// Pannello Decap CMS per la gestione dei prodotti in offerta.
-// La config è in public/admin/config.yml (puntata dal link rel="cms-config-url").
+// Pannello gestione prodotti in offerta — app custom mobile-first.
+// Login: Netlify Identity. Salvataggio: Git Gateway API (commit su GitHub).
+// La vecchia config Decap resta in public/admin/config.yml come riferimento.
 ---
 
 <!doctype html>
 <html lang="it">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="robots" content="noindex" />
-    <title>Gestione contenuti - Ferramenta Mosoni</title>
-    <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url" />
+    <title>Gestione offerte - Ferramenta Mosoni</title>
+    <link rel="stylesheet" href="/assets/css/admin.css" />
+    <script src="https://unpkg.com/netlify-identity-widget@^1/build/netlify-identity-widget.js"></script>
   </head>
   <body>
-    <!-- Netlify Identity (necessario per login su hosting Netlify) -->
-    <script src="https://unpkg.com/netlify-identity-widget@^1/build/netlify-identity-widget.js"></script>
-    <!-- Decap CMS -->
-    <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+    <div id="app">
+      <header class="topbar">
+        <h1>Offerte</h1>
+        <div class="topbar-user" id="user-box" hidden>
+          <span id="user-email"></span>
+          <button type="button" class="btn btn-ghost" id="btn-logout">Esci</button>
+        </div>
+      </header>
+
+      <!-- Vista login -->
+      <section id="view-login" class="login">
+        <p>Accedi con il tuo account Netlify per gestire i prodotti in offerta.</p>
+        <button type="button" class="btn btn-primary btn-lg" id="btn-login">Accedi</button>
+        <p class="muted" id="login-hint" hidden>
+          Il salvataggio funziona solo sul sito pubblicato (Netlify), non in locale.
+        </p>
+      </section>
+
+      <!-- Vista principale -->
+      <main id="view-app" hidden>
+        <div class="toolbar">
+          <input type="search" id="search" placeholder="Cerca nome o codice…" autocomplete="off" />
+          <button type="button" class="btn btn-primary" id="btn-new">+ Nuovo</button>
+        </div>
+        <p class="muted" id="save-note">
+          Ogni salvataggio pubblica una modifica sul sito (visibile dopo ~1 min).
+        </p>
+        <ul id="product-list" class="product-list"></ul>
+        <p class="muted" id="empty-msg" hidden>Nessun prodotto.</p>
+      </main>
+    </div>
+
+    <!-- Form prodotto (bottom sheet) -->
+    <div class="sheet" id="sheet" hidden>
+      <div class="sheet-inner">
+        <form id="product-form" novalidate>
+          <div class="sheet-head">
+            <h2 id="form-title">Nuovo prodotto</h2>
+            <button type="button" class="btn btn-ghost" id="btn-close">✕</button>
+          </div>
+
+          <div class="field">
+            <label for="f-barcode">Codice a barre</label>
+            <div class="row">
+              <input type="text" id="f-barcode" inputmode="numeric" placeholder="EAN / UPC" />
+              <button type="button" class="btn btn-secondary" id="btn-scan">Scansiona</button>
+            </div>
+            <p class="muted" id="barcode-msg" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="f-name">Nome *</label>
+            <input type="text" id="f-name" required />
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="f-price">Prezzo offerta € *</label>
+              <input type="number" id="f-price" step="0.01" min="0" inputmode="decimal" required />
+            </div>
+            <div class="field">
+              <label for="f-oldprice">Prezzo originale €</label>
+              <input type="number" id="f-oldprice" step="0.01" min="0" inputmode="decimal" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="f-cat">Categoria *</label>
+              <select id="f-cat">
+                <option value="giardino">Giardino</option>
+                <option value="utensileria">Utensileria</option>
+                <option value="lavoro">Abbigliamento da lavoro</option>
+                <option value="casalinghi">Casalinghi</option>
+                <option value="pittura">Pittura</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-tag">Etichetta</label>
+              <select id="f-tag">
+                <option value="">Nessuna</option>
+                <option value="bestseller">Bestseller</option>
+                <option value="new">Novità</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" id="f-featured" /> In evidenza sulla home
+          </label>
+
+          <div class="field">
+            <label>Immagine</label>
+            <div class="img-row">
+              <img id="img-preview" alt="" hidden />
+              <div class="img-actions">
+                <button type="button" class="btn btn-secondary" id="btn-photo">Fotocamera</button>
+                <button type="button" class="btn btn-secondary" id="btn-library">Libreria</button>
+                <button type="button" class="btn btn-ghost" id="btn-img-clear" hidden>Rimuovi</button>
+              </div>
+            </div>
+            <input type="url" id="f-img-url" placeholder="oppure URL immagine" />
+            <input type="file" id="file-camera" accept="image/*" capture="environment" hidden />
+            <input type="file" id="file-library" accept="image/*" hidden />
+          </div>
+
+          <div class="field">
+            <label for="f-desc-it">Descrizione (IT) *</label>
+            <textarea id="f-desc-it" rows="2" required></textarea>
+          </div>
+          <details class="field">
+            <summary>Descrizioni DE / EN (opzionali)</summary>
+            <textarea id="f-desc-de" rows="2" placeholder="Deutsch"></textarea>
+            <textarea id="f-desc-en" rows="2" placeholder="English"></textarea>
+          </details>
+
+          <div class="sheet-actions">
+            <button type="button" class="btn btn-danger" id="btn-delete" hidden>Elimina</button>
+            <button type="submit" class="btn btn-primary btn-lg" id="btn-save">Salva</button>
+          </div>
+          <p class="muted" id="form-msg" hidden></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Scanner barcode -->
+    <div class="scanner" id="scanner" hidden>
+      <video id="scan-video" playsinline muted></video>
+      <p class="muted">Inquadra il codice a barre</p>
+      <button type="button" class="btn btn-secondary" id="btn-scan-close">Annulla</button>
+    </div>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <script src="/assets/js/admin.js" type="module"></script>
   </body>
 </html>

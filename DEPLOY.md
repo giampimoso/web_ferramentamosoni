@@ -38,9 +38,14 @@ git push -u origin main
 
 Da ora **ogni push su `main` ripubblica il sito automaticamente**.
 
-## 3. Attivare il CMS (`/admin`) in produzione
+## 3. Attivare l'admin (`/admin`) in produzione
 
-Nel pannello Netlify del sito:
+`/admin` è una mini-app ottimizzata per il telefono: lista prodotti,
+form con foto da fotocamera/libreria e scanner del codice a barre
+(autocompila il nome quando il codice è noto online, altrimenti lo
+salva comunque sul prodotto — utile in futuro per il gestionale).
+
+Richiede Netlify Identity + Git Gateway (gli stessi del vecchio CMS):
 
 1. **Identity → Enable Identity**.
 2. **Identity → Services → Git Gateway → Enable Git Gateway**.
@@ -48,10 +53,15 @@ Nel pannello Netlify del sito:
 4. **Identity → Invite users** → inserisci le email dei colleghi: ricevono
    un link per creare la password.
 5. I colleghi entrano su `https://tuodominio.it/admin`, fanno login e
-   modificano le offerte. Ogni salvataggio = commit su GitHub = rebuild.
+   gestiscono le offerte. Ogni salvataggio = commit su GitHub = rebuild.
 
-> Nessun altro codice serve: `public/admin/config.yml` usa già
-> `backend: git-gateway`.
+> L'app rileva da sola il branch predefinito del repo, quindi funziona
+> sia con `master` sia con `main`. In locale (`npm run dev`) il
+> salvataggio non è disponibile: le API Git Gateway esistono solo sul
+> sito pubblicato — in locale si modifica `src/data/products.json` a mano.
+>
+> La vecchia config Decap CMS resta in `public/admin/config.yml` come
+> riferimento, ma Decap non è più servito da `/admin`.
 
 ## 4. Collegare il dominio di register.it
 

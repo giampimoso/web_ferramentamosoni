@@ -29,20 +29,27 @@ public/assets/          # CSS e JS statici
 
 ## Gestire i prodotti in offerta (senza codice)
 
-I colleghi possono usare l'interfaccia **Decap CMS** su `/admin`:
+I colleghi usano `/admin`, una mini-app pensata per il telefono
+(`src/pages/admin.astro` + `public/assets/js/admin.js`): lista prodotti,
+form con foto da fotocamera/libreria, scanner del codice a barre e
+salvataggio diretto su GitHub.
 
-- **In locale**: avvia `npm run dev` e in un secondo terminale
-  `npx decap-server`, poi apri http://localhost:4321/admin — le modifiche
-  salvano direttamente `src/data/products.json`.
 - **In produzione (Netlify)**: nel pannello Netlify attiva **Identity** e
   **Git Gateway**, poi invita gli utenti da Identity → Invite users.
   Il login da `/admin` fa il commit sul repo e riparte il build.
+  L'app rileva da sola il branch predefinito (`master` o `main`).
+- **In locale**: l'app si apre ma non può salvare (le API Git Gateway
+  esistono solo su Netlify) — modifica `src/data/products.json` a mano.
+
+La vecchia config Decap CMS resta in `public/admin/config.yml` come
+riferimento; Decap non è più servito da `/admin`.
 
 In alternativa si può ancora modificare `src/data/products.json` a mano:
 il file è `{ "products": [...] }` e ogni prodotto ha `id` univoco, `name`,
 `cat` (giardino | utensileria | lavoro | casalinghi | pittura), `price`,
-`oldPrice`, `tag` (bestseller | new), `featured` (mostra in home), `img`,
-`desc.it` / `desc.de` / `desc.en`. Lo schema valida i dati a build time.
+`oldPrice`, `tag` (bestseller | new), `featured` (mostra in home),
+`barcode` (opzionale), `img`, `desc.it` / `desc.de` / `desc.en`.
+Lo schema valida i dati a build time.
 
 ## Aggiungere una lingua (es. francese)
 
@@ -54,7 +61,7 @@ il file è `{ "products": [...] }` e ogni prodotto ha `id` univoco, `name`,
 
 ## E-commerce / gestione prodotti senza codice
 
-Il catalogo è già un file dati gestito da **Decap CMS** su `/admin`
+Il catalogo è già un file dati gestito dall'app admin su `/admin`
 (vedi sezione sopra). Restano possibili:
 - **Vendita online leggera** — Shopify Buy Button, Stripe Payment Links o
   Snipcart si integrano nelle pagine statiche senza migrare.

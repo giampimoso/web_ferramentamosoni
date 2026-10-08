@@ -4,8 +4,9 @@ import { z } from "astro/zod";
 
 /**
  * Catalogo prodotti: src/data/products.json ({ "products": [...] }),
- * validato a build time. I colleghi lo modificano da /admin (Decap CMS)
- * oppure a mano aggiungendo una voce con `id` univoco.
+ * validato a build time. I colleghi lo modificano da /admin (app custom
+ * mobile con login Netlify Identity) oppure a mano aggiungendo una voce
+ * con `id` univoco.
  */
 const products = defineCollection({
   loader: file("src/data/products.json", {
@@ -20,6 +21,7 @@ const products = defineCollection({
     oldPrice: z.number().optional(),
     tag: z.enum(["bestseller", "new"]).optional(),
     featured: z.boolean().optional(),
+    barcode: z.string().optional(),
     img: z.string(),
     desc: z
       .object({

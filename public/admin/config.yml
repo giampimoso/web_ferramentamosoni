@@ -2,6 +2,12 @@
 # In sviluppo locale: npx decap-server  (poi aprire http://localhost:4321/admin)
 # In produzione (Netlify): abilitare Identity + Git Gateway dal pannello Netlify.
 
+# NOTA: /admin ora usa l'app custom (src/pages/admin.astro +
+# public/assets/js/admin.js), non Decap. Questo file resta per riattivare
+# Decap in futuro: in quel caso assicurarsi che `branch` corrisponda al
+# branch predefinito del repo (master vs main — la discrepanza era la
+# probabile causa dei bug di salvataggio).
+
 local_backend: true
 
 backend:
@@ -29,6 +35,7 @@ collections:
             fields:
               - { name: "id", label: "ID (slug, senza spazi)", widget: "string", hint: "Esempio: karcher-k3. Deve essere unico." }
               - { name: "name", label: "Nome prodotto", widget: "string" }
+              - { name: "barcode", label: "Codice a barre (EAN/UPC)", widget: "string", required: false }
               - name: "cat"
                 label: "Categoria"
                 widget: "select"
