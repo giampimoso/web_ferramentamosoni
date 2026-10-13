@@ -20,6 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initFilters();
   initContactForm();
   initLightbox();
+  initBeforeAfter();
   initTimeline();
   initSvcCarousel();
   initSmoothScroll();
@@ -228,6 +229,17 @@ function initLightbox() {
   });
 }
 
+/* ---------- Comparatore prima/dopo (installazioni) ---------- */
+function initBeforeAfter() {
+  document.querySelectorAll(".ba-compare").forEach((el) => {
+    const range = el.querySelector(".ba-range");
+    if (!range) return;
+    const setPos = () => el.style.setProperty("--pos", `${range.value}%`);
+    range.addEventListener("input", setPos);
+    setPos();
+  });
+}
+
 /* ---------- Timeline storia: foto sincronizzata ---------- */
 function initTimeline() {
   const wrap = document.querySelector("[data-timeline]");
@@ -274,7 +286,7 @@ function initTimeline() {
   items.forEach((it) => { const p = new Image(); p.src = it.dataset.tlImg; });
 }
 
-/* ---------- Carosello servizi (home) ---------- */
+/* ---------- Carosello servizi (home): frecce overlay + autoplay ---------- */
 function initSvcCarousel() {
   const track = document.getElementById("svc-track");
   if (!track) return;
@@ -282,29 +294,60 @@ function initSvcCarousel() {
   const prev = document.querySelector("[data-svc-prev]");
   const next = document.querySelector("[data-svc-next]");
   const slide = track.querySelector(".svc-slide");
+  const carousel = track.closest(".svc-carousel") || track;
 
   const step = () => {
     const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
     return (slide ? slide.offsetWidth : track.clientWidth) + gap;
   };
 
-  prev && prev.addEventListener("click", () =>
-    track.scrollBy({ left: -step(), behavior: "smooth" })
-  );
-  next && next.addEventListener("click", () =>
-    track.scrollBy({ left: step(), behavior: "smooth" })
-  );
-
-  // disabilita le frecce ai capi dello scroll
-  const sync = () => {
-    if (!prev || !next) return;
-    const max = track.scrollWidth - track.clientWidth - 1;
-    prev.disabled = track.scrollLeft <= 0;
-    next.disabled = track.scrollLeft >= max;
+  const maxScroll = () => track.scrollWidth - track.clientWidth - 1;
+  // navigazione circolare: in fondo torna all'inizio e viceversa
+  const goNext = () => {
+    if (track.scrollLeft >= maxScroll()) track.scrollTo({ left: 0, behavior: "smooth" });
+    else track.scrollBy({ left: step(), behavior: "smooth" });
   };
-  track.addEventListener("scroll", sync, { passive: true });
-  window.addEventListener("resize", sync);
-  sync();
+  const goPrev = () => {
+    if (track.scrollLeft <= 0) track.scrollTo({ left: track.scrollWidth, behavior: "smooth" });
+    else track.scrollBy({ left: -step(), behavior: "smooth" });
+  };
+
+  prev && prev.addEventListener("click", () => { goPrev(); startAuto(); });
+  next && next.addEventListener("click", () => { goNext(); startAuto(); });
+
+  /* autoplay ogni 4s — in pausa su hover/drag, tab nascosta,
+     carosello fuori viewport o prefers-reduced-motion */
+  const AUTOPLAY_MS = 4000;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let auto = null;
+  let hovering = false;
+  let inView = true;
+
+  const canAuto = () => !reduced && !hovering && inView && !document.hidden;
+  function stopAuto() {
+    if (auto) { clearInterval(auto); auto = null; }
+  }
+  function startAuto() {
+    stopAuto();
+    if (canAuto()) auto = setInterval(goNext, AUTOPLAY_MS);
+  }
+
+  carousel.addEventListener("pointerenter", () => { hovering = true; stopAuto(); });
+  carousel.addEventListener("pointerleave", () => { hovering = false; startAuto(); });
+  track.addEventListener("pointerdown", stopAuto);
+  window.addEventListener("pointerup", () => {
+    if (!carousel.matches(":hover")) { hovering = false; startAuto(); }
+  });
+  document.addEventListener("visibilitychange", startAuto);
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => {
+      inView = entries[0].isIntersecting;
+      if (inView) startAuto(); else stopAuto();
+    }, { threshold: 0.25 }).observe(track);
+  }
+
+  startAuto();
 }
 
 /* ---------- Smooth scroll (Lenis) ---------- */

@@ -7,8 +7,10 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = getUi(lang);
 
-/* Foto delle installazioni scaricate dal sito originale, in public/images/ */
-const imgs = Array.from({ length: 10 }, (_, i) => `/images/gallery-${String(i + 1).padStart(2, "0")}.jpg`);
+/* Foto delle installazioni scaricate dal sito originale, in public/images/.
+   gallery-04/05 sono il "prima/dopo" mostrato nello slider comparativo. */
+const imgs = Array.from({ length: 10 }, (_, i) => `/images/gallery-${String(i + 1).padStart(2, "0")}.jpg`)
+  .filter((src) => !/gallery-0[45]\.jpg$/.test(src));
 ---
 
 <section class="page-hero">
@@ -21,6 +23,28 @@ const imgs = Array.from({ length: 10 }, (_, i) => `/images/gallery-${String(i + 
 
 <section class="section">
   <div class="container">
+    <!-- Comparatore prima/dopo: gallery-04 (prima) sopra, gallery-05 (dopo) sotto -->
+    <div class="ba-compare reveal" style="--pos:50%">
+      <img class="ba-img" src="/images/gallery-05.jpg" alt={`${s.gallery.title} — ${s.gallery.after}`} loading="lazy" />
+      <div class="ba-before">
+        <img class="ba-img" src="/images/gallery-04.jpg" alt={`${s.gallery.title} — ${s.gallery.before}`} loading="lazy" />
+      </div>
+      <span class="ba-tag ba-tag-before">{s.gallery.before}</span>
+      <span class="ba-tag ba-tag-after">{s.gallery.after}</span>
+      <input
+        class="ba-range"
+        type="range"
+        min="0"
+        max="100"
+        value="50"
+        step="0.5"
+        aria-label={`${s.gallery.before} / ${s.gallery.after}`}
+      />
+      <div class="ba-handle" aria-hidden="true">
+        <span class="ba-knob"><Icon name="chevronL" size={14} /><Icon name="chevronR" size={14} /></span>
+      </div>
+    </div>
+
     <div class="gallery-grid">
       {imgs.map((src, i) => (
         <a class="g-item reveal" href={src} data-lightbox aria-label={`${s.gallery.title} — ${i + 1}`}>

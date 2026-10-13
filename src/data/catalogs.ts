@@ -73,7 +73,7 @@ export const CAT_GROUPS: CatGroup[] = [
       },
       {
         name: "Salzburg Pellets",
-        logo: "/images/brands/salzburg.svg",
+        logo: "/images/brands/salzburgpellets.png",
         links: [
           { label: L("Pellet di puro abete ENplus A1", "Reine Fichtenpellets ENplus A1", "Pure spruce pellets ENplus A1"), url: "https://www.salzburgpellets.at/it/il-prodotto/merce-in-sacchi.html#inhalt", img: "/images/brands/salzburg_pellets.webp" },
           { label: L("Sacco e fornitura pellet certificato", "Sackware & Zertifikate", "Bagged pellets & certificates"), url: "https://salzburgpellets.at/de/sackware.html", img: "/images/brands/salzburg-pellet.png" },
@@ -291,7 +291,7 @@ export const CAT_GROUPS: CatGroup[] = [
 export const BRAND_STRIP: { name: string; logo: string }[] = [
   { name: "La Nordica", logo: "/images/brands/nordica.png" },
   { name: "Rizzoli Cucine", logo: "/images/brands/rizzoli.jpg" },
-  { name: "Salzburg Pellets", logo: "/images/brands/salzburg.svg" },
+  { name: "Salzburg Pellets", logo: "/images/brands/salzburgpellets.png" },
   { name: "Fontana Forni", logo: "/images/brands/fontana.svg" },
   { name: "Le Creuset", logo: "/images/brands/lecreuset-logo.png" },
   { name: "Victorinox", logo: "/images/brands/victorinox.svg" },
