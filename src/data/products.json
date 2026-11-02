@@ -9,7 +9,8 @@
       "desc": {
         "it": "Robot tagliaerba compatto per giardini fino a 700 m².",
         "de": "Kompakter Mähroboter für Gärten bis 700 m².",
-        "en": "Compact robotic lawn mower for gardens up to 700 m²."
+        "en": "Compact robotic lawn mower for gardens up to 700 m².",
+        "fr": "Robot tondeuse compact pour jardins jusqu'à 700 m²."
       },
       "cat": "giardino",
       "tag": "bestseller",
@@ -24,7 +25,8 @@
       "desc": {
         "it": "Robot tagliaerba con navigazione a visione artificiale.",
         "de": "Mähroboter mit KI-gestützter Vision-Navigation.",
-        "en": "Robotic lawn mower with AI-powered vision navigation."
+        "en": "Robotic lawn mower with AI-powered vision navigation.",
+        "fr": "Robot tondeuse avec navigation par vision artificielle."
       },
       "cat": "giardino",
       "tag": "new",
@@ -40,7 +42,8 @@
       "desc": {
         "it": "Robot tagliaerba senza filo perimetrale, ideale per piccoli giardini.",
         "de": "Mähroboter ohne Begrenzungsdraht, ideal für kleine Gärten.",
-        "en": "Boundary-wire-free robotic mower, ideal for small gardens."
+        "en": "Boundary-wire-free robotic mower, ideal for small gardens.",
+        "fr": "Robot tondeuse sans fil périphérique, idéal pour les petits jardins."
       }
     },
     {
@@ -54,7 +57,8 @@
       "desc": {
         "it": "Versione potenziata dell'L60, superfici fino a 400 m².",
         "de": "Verstärkte Version des L60, für Flächen bis 400 m².",
-        "en": "Boosted version of the L60, for areas up to 400 m²."
+        "en": "Boosted version of the L60, for areas up to 400 m².",
+        "fr": "Version renforcée du L60, pour des surfaces jusqu'à 400 m²."
       }
     },
     {
@@ -68,7 +72,8 @@
       "desc": {
         "it": "Idropulitrice ad alta pressione per casa, auto e giardino.",
         "de": "Hochdruckreiniger für Haus, Auto und Garten.",
-        "en": "High-pressure washer for home, car and garden."
+        "en": "High-pressure washer for home, car and garden.",
+        "fr": "Nettoyeur haute pression pour la maison, la voiture et le jardin."
       }
     },
     {
@@ -81,7 +86,8 @@
       "desc": {
         "it": "Giacca da lavoro resistente e confortevole.",
         "de": "Robuste und bequeme Arbeitsjacke.",
-        "en": "Durable and comfortable work jacket."
+        "en": "Durable and comfortable work jacket.",
+        "fr": "Veste de travail résistante et confortable."
       }
     },
     {
@@ -94,7 +100,8 @@
       "desc": {
         "it": "Giacca da lavoro bicolore ad alta visibilità parziale.",
         "de": "Zweifarbige Arbeitsjacke mit teilweiser Warnwirkung.",
-        "en": "Two-tone work jacket with partial high visibility."
+        "en": "Two-tone work jacket with partial high visibility.",
+        "fr": "Veste de travail bicolore à visibilité partielle."
       }
     },
     {
@@ -107,7 +114,8 @@
       "desc": {
         "it": "Alta visibilità certificata per lavoro in sicurezza.",
         "de": "Zertifizierte Warnjacke für sicheres Arbeiten.",
-        "en": "Certified high-visibility jacket for safe working."
+        "en": "Certified high-visibility jacket for safe working.",
+        "fr": "Haute visibilité certifiée pour travailler en sécurité."
       }
     },
     {
@@ -120,7 +128,8 @@
       "desc": {
         "it": "Scarpa antinfortunistica leggera e traspirante.",
         "de": "Leichter, atmungsaktiver Sicherheitsschuh.",
-        "en": "Lightweight, breathable safety shoe."
+        "en": "Lightweight, breathable safety shoe.",
+        "fr": "Chaussure de sécurité légère et respirante."
       }
     },
     {
@@ -133,7 +142,8 @@
       "desc": {
         "it": "Coppia di padelle antiaderenti di qualità professionale.",
         "de": "Zwei antihaftbeschichtete Pfannen in Profiqualität.",
-        "en": "A pair of professional-quality non-stick pans."
+        "en": "A pair of professional-quality non-stick pans.",
+        "fr": "Paire de poêles antiadhésives de qualité professionnelle."
       }
     },
     {
@@ -146,7 +156,8 @@
       "desc": {
         "it": "Smalto per pavimenti e rivestimenti, alta resistenza.",
         "de": "Hochbelastbarer Lack für Böden und Flächen.",
-        "en": "High-resistance paint for floors and surfaces."
+        "en": "High-resistance paint for floors and surfaces.",
+        "fr": "Émail pour sols et revêtements, haute résistance."
       }
     },
     {
@@ -159,7 +170,8 @@
       "desc": {
         "it": "Guanti da lavoro multiuso, confezione convenienza.",
         "de": "Mehrzweck-Arbeitshandschuhe im Vorteilspack.",
-        "en": "Multipurpose work gloves, value pack."
+        "en": "Multipurpose work gloves, value pack.",
+        "fr": "Gants de travail multiusages, lot économique."
       }
     },
     {
@@ -172,7 +184,8 @@
       "desc": {
         "it": "Confezione da 12 paia di guanti per piatti.",
         "de": "12 Paar Spülhandschuhe im Multipack.",
-        "en": "12 pairs of dishwashing gloves, multipack."
+        "en": "12 pairs of dishwashing gloves, multipack.",
+        "fr": "Lot de 12 paires de gants de vaisselle."
       }
     }
   ]

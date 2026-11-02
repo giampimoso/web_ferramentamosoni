@@ -16,7 +16,7 @@ const { lang, route, title, description } = Astro.props;
 /* ---------- SEO: canonical, hreflang, Open Graph ---------- */
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString();
 const ogImage = new URL("/images/negozio.jpg", Astro.site ?? Astro.url).toString();
-const ogLocale = { it: "it_IT", de: "de_DE", en: "en_GB" } satisfies Record<Lang, string>;
+const ogLocale = { it: "it_IT", de: "de_DE", en: "en_GB", fr: "fr_FR" } satisfies Record<Lang, string>;
 const altLinks = Object.keys(languages).map((code) => ({
   code: code as Lang,
   url: new URL(href(code as Lang, route), Astro.site ?? Astro.url).toString(),

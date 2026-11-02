@@ -12,6 +12,9 @@ const sp = s.storiaPage;
 const initials = (name: string) =>
   name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 
+/* Sezione team nascosta dalla pagina — per ripristinarla basta mettere showTeam = true */
+const showTeam = false;
+
 /* Foto reali dal sito originale (pagina "Chi siamo"): una per punto della timeline */
 const tlImgs = [
   "/images/brands/ViaBriona.jpg",
@@ -62,6 +65,7 @@ const tlImgs = [
 </section>
 
 <!-- ============ TEAM ============ -->
+{showTeam && (
 <section class="section">
   <div class="container">
     <div class="section-head reveal">
@@ -84,6 +88,7 @@ const tlImgs = [
     </div>
   </div>
 </section>
+)}
 
 <!-- ============ VALORI ============ -->
 <section class="section section-alt">

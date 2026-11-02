@@ -55,6 +55,9 @@
               },
               "en": {
                 "type": "string"
+              },
+              "fr": {
+                "type": "string"
               }
             },
             "required": [
@@ -129,6 +132,9 @@
                 "type": "string"
               },
               "en": {
+                "type": "string"
+              },
+              "fr": {
                 "type": "string"
               }
             },

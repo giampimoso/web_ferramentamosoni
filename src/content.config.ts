@@ -28,6 +28,7 @@ const products = defineCollection({
         it: z.string(),
         de: z.string().optional(),
         en: z.string().optional(),
+        fr: z.string().optional(),
       })
       .optional(),
   }),

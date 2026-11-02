@@ -11,7 +11,7 @@ export function href(lang: Lang, route: Route): string {
 /** Extract the current route key from a URL pathname ("/de/offerte/" → "offerte"). */
 export function routeFromPath(pathname: string): Route {
   const seg = pathname.replace(/^\//, "").split("/")[0];
-  const maybeLang = seg in { it: 1, de: 1, en: 1 } ? pathname.split("/")[2] : seg;
+  const maybeLang = seg in { it: 1, de: 1, en: 1, fr: 1 } ? pathname.split("/")[2] : seg;
   const r = (maybeLang ?? "").replace(/\/$/, "");
   return (["offerte", "cataloghi", "installazioni", "chi-siamo", "contatti", "privacy"] as const).includes(r as Route)
     ? (r as Route)

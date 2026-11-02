@@ -330,6 +330,7 @@ function openForm(product) {
   $('#f-desc-it').value = product?.desc?.it || '';
   $('#f-desc-de').value = product?.desc?.de || '';
   $('#f-desc-en').value = product?.desc?.en || '';
+  $('#f-desc-fr').value = product?.desc?.fr || '';
   $('#btn-delete').hidden = !product;
   $('#form-msg').hidden = true;
   $('#barcode-msg').hidden = true;
@@ -396,6 +397,7 @@ async function onSubmit(e) {
     const oldPrice = parseFloat($('#f-oldprice').value);
     const descDe = $('#f-desc-de').value.trim();
     const descEn = $('#f-desc-en').value.trim();
+    const descFr = $('#f-desc-fr').value.trim();
     const existing = state.products.find((p) => p.id === state.editingId);
 
     const product = { ...(existing || {}) };
@@ -420,6 +422,8 @@ async function onSubmit(e) {
     else delete product.desc.de;
     if (descEn) product.desc.en = descEn;
     else delete product.desc.en;
+    if (descFr) product.desc.fr = descFr;
+    else delete product.desc.fr;
 
     if (existing) {
       const idx = state.products.findIndex((p) => p.id === existing.id);

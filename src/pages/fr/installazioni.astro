@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import InstallationsPage from "../../views/InstallationsPage.astro";
+import { getUi } from "../../i18n/ui";
+
+const lang = "fr";
+const meta = getUi(lang).meta.installazioni;
+---
+<BaseLayout lang={lang} route="installazioni" title={meta.title} description={meta.desc}>
+  <InstallationsPage lang={lang} />
+</BaseLayout>
