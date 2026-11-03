@@ -199,6 +199,17 @@
       "desc": {
         "it": "Friggitrice ad aria. Display digitale touch. 10 programmi preimpostati. Finestra e luce interna. Capacità 8L. Potenza 1700W."
       }
+    },
+    {
+      "id": "friggitrice-ad-aria-friggisana-infinity-8l",
+      "name": "Friggitrice ad aria Friggisana INFINITY 8L",
+      "cat": "casalinghi",
+      "price": 55,
+      "oldPrice": 75,
+      "img": "https://ardes.it/wp-content/uploads/2024/11/ARDES-ARFRYA05L-FRIGGISANA-INFINITY-8L-FRIGGITRICE-AD-ARIA-02-680x680.jpg",
+      "desc": {
+        "it": "Friggitrice ad aria. Display digitale touch. 10 programmi preimpostati. Capacità 8L. Potenza 1700W."
+      }
     }
   ]
 }
