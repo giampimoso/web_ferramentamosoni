@@ -5,7 +5,6 @@
       "img": "/images/brands/ambrogio-twenty.webp",
       "price": 1099,
       "name": "Ambrogio Twenty ZR EVO",
-      "featured": true,
       "desc": {
         "it": "Robot tagliaerba compatto per giardini fino a 700 m².",
         "de": "Kompakter Mähroboter für Gärten bis 700 m².",
@@ -194,7 +193,6 @@
       "cat": "casalinghi",
       "price": 60,
       "oldPrice": 80,
-      "featured": true,
       "img": "https://ardes.it/wp-content/uploads/2024/03/ARDES-ARFRYA08LV-FRIGGISANA-INFINITY-WIN-FRIGGITRICE-AD-ARIA-01.jpg",
       "desc": {
         "it": "Friggitrice ad aria. Display digitale touch. 10 programmi preimpostati. Finestra e luce interna. Capacità 8L. Potenza 1700W."
@@ -209,7 +207,8 @@
       "img": "https://ardes.it/wp-content/uploads/2024/11/ARDES-ARFRYA05L-FRIGGISANA-INFINITY-8L-FRIGGITRICE-AD-ARIA-02-680x680.jpg",
       "desc": {
         "it": "Friggitrice ad aria. Display digitale touch. 10 programmi preimpostati. Capacità 8L. Potenza 1700W."
-      }
+      },
+      "featured": true
     }
   ]
 }
