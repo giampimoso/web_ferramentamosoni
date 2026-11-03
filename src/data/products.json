@@ -187,6 +187,18 @@
         "en": "12 pairs of dishwashing gloves, multipack.",
         "fr": "Lot de 12 paires de gants de vaisselle."
       }
+    },
+    {
+      "id": "friggitrice-ad-aria-friggisana-infinity-win",
+      "name": "Friggitrice ad aria Friggisana INFINITY WIN",
+      "cat": "casalinghi",
+      "price": 60,
+      "oldPrice": 80,
+      "featured": true,
+      "img": "https://ardes.it/wp-content/uploads/2024/03/ARDES-ARFRYA08LV-FRIGGISANA-INFINITY-WIN-FRIGGITRICE-AD-ARIA-01.jpg",
+      "desc": {
+        "it": "Friggitrice ad aria. Display digitale touch. 10 programmi preimpostati. Finestra e luce interna. Capacità 8L. Potenza 1700W."
+      }
     }
   ]
 }
