@@ -50,7 +50,6 @@
       "cat": "giardino",
       "price": 1050,
       "oldPrice": 1299,
-      "featured": true,
       "img": "/images/brands/ambrogio-l60s.webp",
       "desc": {
         "it": "Versione potenziata dell'L60, superfici fino a 400 m².",
@@ -65,7 +64,6 @@
       "cat": "utensileria",
       "price": 99.9,
       "oldPrice": 145,
-      "featured": true,
       "img": "/images/karcher-k3.jpg",
       "desc": {
         "it": "Idropulitrice ad alta pressione per casa, auto e giardino.",
