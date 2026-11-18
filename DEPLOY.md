@@ -183,10 +183,13 @@ ma obbliga a usare i loro nameserver).
       per 404 nelle 2 settimane successive.
 - [ ] Verifica manualmente ogni vecchio slug (`/orario/`, `/informazioni/`,
       ecc.) → deve dare 301 verso la pagina corretta.
-- [ ] **Profili esterni**: aggiorna l'URL del sito su Google Business
-      Profile, Facebook, Instagram e directory (PagineGialle, ecc.) →
-      `https://ferramentamosoni.com`. I backlink da siti di terzi restano
-      validi grazie ai 301: il link equity si trasferisce.
+- [ ] **Profili esterni — solo verifica**: il dominio non cambia
+      (`ferramentamosoni.com`), quindi i link su Google Business Profile,
+      Facebook, Instagram e directory puntano già al sito nuovo in
+      automatico. Correggi solo eventuali link `http://` (→ `https://`)
+      o verso vecchie pagine (`/orario/` → `/contatti/`). I backlink da
+      siti di terzi restano validi grazie ai 301: il link equity si
+      trasferisce.
 - [ ] Le immagini WP (`/wp-content/uploads/...`) non sono mappabili 1:1:
       resteranno 404 finché Google non le reindicizza — previsto e
       accettabile.
