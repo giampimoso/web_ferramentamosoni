@@ -1,8 +1,15 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
+// Dominio canonico: governa canonical, hreflang, sitemap e robots.txt.
+// Allo switch su ferramentamosoni.com NON serve toccare codice:
+// imposta PUBLIC_SITE_URL=https://ferramentamosoni.com nelle env di Netlify
+// (Site settings → Environment variables) e triggera un deploy.
+const SITE_URL =
+  process.env.PUBLIC_SITE_URL ?? "https://ferramentamosoni.it";
+
 export default defineConfig({
-  site: "https://ferramentamosoni.it", // dominio reale (serve per canonical, hreflang e sitemap)
+  site: SITE_URL,
   integrations: [
     sitemap({
       // /admin è già noindex: escludilo anche dalla sitemap

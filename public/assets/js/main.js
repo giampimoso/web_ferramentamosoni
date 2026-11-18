@@ -13,6 +13,15 @@
 
 "use strict";
 
+/* Vecchi permalink WP (?p=NNN, ?page_id=NNN): la query non è matchabile
+   via _redirects, quindi puliamo l'URL lato client mandando alla home. */
+(() => {
+  const q = new URLSearchParams(window.location.search);
+  if (q.has("p") || q.has("page_id")) {
+    window.location.replace(window.location.pathname.split("?")[0] || "/");
+  }
+})();
+
 document.addEventListener("DOMContentLoaded", () => {
   initHeader();
   initReveal();

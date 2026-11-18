@@ -114,8 +114,15 @@ WordPress.com con buona SEO):
       contenuto* (XML: archivio contenuti + lista URL).
 - [ ] **Search Console**: esporta report *Pagine* e *Link* (backlink) prima
       dello switch.
-- [ ] Aggiungi `ferramentamosoni.com` come *domain alias* sul sito Netlify
-      e attendi il certificato HTTPS **prima** di toccare il DNS.
+- [ ] Aggiungi `ferramentamosoni.com` **e** `www.ferramentamosoni.com`
+      come *domain alias* sul sito Netlify e attendi il certificato HTTPS
+      **prima** di toccare il DNS.
+- [ ] **Search Console del .com**: assicurati che la proprietà sia
+      verificata — preferisci il metodo *record TXT DNS* (sopravvive allo
+      switch perché vive nella zona DNS, ovunque punti il sito).
+- [ ] Su WP.com: *Impostazioni → Generali → Visibilità* → imposta il
+      vecchio sito come **privato**: evita contenuti duplicati su
+      `ferramentamosoni.wordpress.com` una volta staccato il dominio.
 - [ ] Verifica di avere ≥15 crediti disponibili per il deploy successivo.
 
 ### Switch DNS (registrar può restare su WP.com)
@@ -131,6 +138,10 @@ cambiano solo i record.
       vivo (gratis) su `ferramentamosoni.wordpress.com` come archivio.
 - [ ] Su Netlify imposta `ferramentamosoni.com` come **dominio
       primario**: `.it` farà redirect automatico preservando il path.
+- [ ] Su Netlify: *Site settings → Environment variables* → aggiungi
+      `PUBLIC_SITE_URL=https://ferramentamosoni.com`, poi *Trigger deploy*:
+      canonical, hreflang, sitemap e robots.txt passano al `.com` senza
+      toccare codice (astro.config legge la variabile).
 - [ ] Il rinnovo annuale del dominio resta attivo su WP.com finché non
       decidi di trasferirlo (v. sotto).
 
@@ -172,6 +183,10 @@ ma obbliga a usare i loro nameserver).
       per 404 nelle 2 settimane successive.
 - [ ] Verifica manualmente ogni vecchio slug (`/orario/`, `/informazioni/`,
       ecc.) → deve dare 301 verso la pagina corretta.
+- [ ] **Profili esterni**: aggiorna l'URL del sito su Google Business
+      Profile, Facebook, Instagram e directory (PagineGialle, ecc.) →
+      `https://ferramentamosoni.com`. I backlink da siti di terzi restano
+      validi grazie ai 301: il link equity si trasferisce.
 - [ ] Le immagini WP (`/wp-content/uploads/...`) non sono mappabili 1:1:
       resteranno 404 finché Google non le reindicizza — previsto e
       accettabile.
