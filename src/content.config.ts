@@ -22,6 +22,12 @@ const products = defineCollection({
     tag: z.enum(["bestseller", "new"]).optional(),
     featured: z.boolean().optional(),
     barcode: z.string().optional(),
+    sku: z.string().optional(),
+    brand: z.string().optional(),
+    // disponibilità in negozio: "in-store" disponibile, "limited" ultimi pezzi, "order" su ordinazione
+    stock: z.enum(["in-store", "limited", "order"]).optional(),
+    // foto aggiuntive mostrate nella pagina prodotto (img resta la principale)
+    gallery: z.array(z.string()).optional(),
     img: z.string(),
     desc: z
       .object({

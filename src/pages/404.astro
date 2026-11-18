@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getUi, languages, defaultLang, type Lang } from "../i18n/ui";
+import { href } from "../i18n/utils";
+
+// Mostra la 404 nella lingua dell'URL richiesto (/de/x → tedesco, ecc.)
+const seg = Astro.url.pathname.replace(/^\//, "").split("/")[0];
+const lang = (seg in languages ? seg : defaultLang) as Lang;
+const s = getUi(lang);
+---
+<BaseLayout lang={lang} route="" title={`${s.notFound.title} — Ferramenta Mosoni`} description={s.notFound.text} noindex>
+  <section class="section notfound">
+    <div class="container notfound-inner">
+      <span class="notfound-code">404</span>
+      <h1>{s.notFound.title}</h1>
+      <p>{s.notFound.text}</p>
+      <div class="notfound-actions">
+        <a class="btn btn-primary" href={href(lang, "")}>{s.notFound.cta}</a>
+        <a class="btn btn-ghost" href={href(lang, "prodotti")}>{s.nav.prodotti}</a>
+        <a class="btn btn-ghost" href={href(lang, "contatti")}>{s.nav.contatti}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

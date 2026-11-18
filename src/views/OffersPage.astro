@@ -1,7 +1,9 @@
 ---
 import { getCollection } from "astro:content";
 import { getUi, type Lang } from "../i18n/ui";
-import { href } from "../i18n/utils";
+import { productHref } from "../i18n/utils";
+import { schemaAvailability } from "../lib/products";
+import { CONTACT } from "../data/site";
 import Icon from "../components/Icon.astro";
 import ProductCard from "../components/ProductCard.astro";
 import CtaBanner from "../components/CtaBanner.astro";
@@ -13,8 +15,9 @@ const s = getUi(lang);
 const products = await getCollection("products");
 const cats = ["tutte", ...new Set(products.map((p) => p.data.cat))] as const;
 
-/* SEO: elenco prodotti in offerta come dati strutturati (ItemList di Offer). */
-const offersBase = new URL(href(lang, "offerte"), Astro.site ?? Astro.url).toString();
+/* SEO: elenco prodotti in offerta come dati strutturati (ItemList di Offer).
+   Ogni Product punta alla sua pagina dettaglio /prodotti/<id>/. */
+const origin = Astro.site ?? Astro.url;
 const offersSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
@@ -24,15 +27,21 @@ const offersSchema = {
     item: {
       "@type": "Product",
       name: p.data.name,
-      url: `${offersBase}#prodotto-${p.id}`,
-      ...(p.data.img.startsWith("http")
-        ? { image: p.data.img }
-        : { image: new URL(p.data.img, Astro.site ?? Astro.url).toString() }),
+      url: new URL(productHref(lang, p.id), origin).toString(),
+      image: p.data.img.startsWith("http")
+        ? p.data.img
+        : new URL(p.data.img, origin).toString(),
+      ...(p.data.barcode ? { gtin13: p.data.barcode } : {}),
+      ...(p.data.sku ? { sku: p.data.sku } : {}),
+      ...(p.data.brand ? { brand: { "@type": "Brand", name: p.data.brand } } : {}),
       offers: {
         "@type": "Offer",
+        url: new URL(productHref(lang, p.id), origin).toString(),
         price: p.data.price,
         priceCurrency: "EUR",
-        availability: "https://schema.org/LimitedAvailability",
+        itemCondition: "https://schema.org/NewCondition",
+        availability: schemaAvailability(p.data.stock),
+        seller: { "@type": "Organization", name: CONTACT.name },
       },
     },
   })),

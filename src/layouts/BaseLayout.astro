@@ -10,8 +10,10 @@ interface Props {
   route: Route;
   title: string;
   description: string;
+  /** true su pagine da non indicizzare (404, admin) */
+  noindex?: boolean;
 }
-const { lang, route, title, description } = Astro.props;
+const { lang, route, title, description, noindex = false } = Astro.props;
 
 /* ---------- SEO: canonical, hreflang, Open Graph ---------- */
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString();
@@ -31,12 +33,16 @@ const localBusiness = {
   "@type": "HardwareStore",
   "@id": canonical,
   name: CONTACT.name,
+  alternateName: "Ferramenta Mosoni",
   url: Astro.site?.toString() ?? Astro.url.origin,
   telephone: CONTACT.phone,
   email: CONTACT.email,
   priceRange: "€",
   foundingDate: "1917",
   image: ogImage,
+  logo: new URL("/images/logo.png", Astro.site ?? Astro.url).toString(),
+  hasMap: CONTACT.mapsUrl,
+  vatID: `IT${CONTACT.piva}`,
   address: {
     "@type": "PostalAddress",
     streetAddress: "Via Romita 20",
@@ -68,7 +74,7 @@ const localBusiness = {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
   <meta name="theme-color" content="#0f2330" />
   <link rel="canonical" href={canonical} />
 
@@ -110,17 +116,33 @@ const localBusiness = {
   <Header lang={lang} route={route} />
   <slot />
   <Footer lang={lang} />
-  <script src="https://unpkg.com/netlify-identity-widget@^1/build/netlify-identity-widget.js"></script>
+  {/* Netlify Identity: serve solo dopo un login/invite/recovery (token nel
+      link o sessione salvata). Caricato on-demand per non pesare su ogni pagina. */}
   <script is:inline>
-    if (window.netlifyIdentity) {
-      window.netlifyIdentity.on("init", (user) => {
-        if (!user) {
-          window.netlifyIdentity.on("login", () => {
-            document.location.href = "/admin/";
-          });
-        }
-      });
-    }
+    (function () {
+      var h = location.hash || "";
+      var needed =
+        h.indexOf("invite_token=") !== -1 ||
+        h.indexOf("recovery_token=") !== -1 ||
+        h.indexOf("confirmation_token=") !== -1 ||
+        h.indexOf("access_token=") !== -1 ||
+        !!localStorage.getItem("netlify-cms-user") ||
+        document.cookie.indexOf("nf_jwt=") !== -1;
+      if (!needed) return;
+      var s = document.createElement("script");
+      s.src = "https://unpkg.com/netlify-identity-widget@^1/build/netlify-identity-widget.js";
+      s.onload = function () {
+        if (!window.netlifyIdentity) return;
+        window.netlifyIdentity.on("init", function (user) {
+          if (!user) {
+            window.netlifyIdentity.on("login", function () {
+              document.location.href = "/admin/";
+            });
+          }
+        });
+      };
+      document.head.appendChild(s);
+    })();
   </script>
   <script src="/assets/js/main.js" is:inline></script>
 </body>

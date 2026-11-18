@@ -98,22 +98,39 @@ function initHours() {
   pill.classList.add(open ? "open" : "closed");
 }
 
-/* ---------- Filtro prodotti ---------- */
+/* ---------- Filtro prodotti (categoria + ricerca opzionale) ---------- */
 function initFilters() {
   const bar = document.getElementById("filters");
   const grid = document.getElementById("products-grid");
   if (!bar || !grid) return;
+
+  const search = document.getElementById("products-search");
+  const emptyMsg = document.getElementById("products-empty");
+  let cat = "tutte";
+
+  const apply = () => {
+    const q = search ? search.value.trim().toLowerCase() : "";
+    let visible = 0;
+    grid.querySelectorAll(".product-card").forEach((card) => {
+      const show =
+        (cat === "tutte" || card.dataset.cat === cat) &&
+        (!q || (card.dataset.search || "").includes(q));
+      card.style.display = show ? "" : "none";
+      if (show) visible++;
+    });
+    if (emptyMsg) emptyMsg.hidden = visible > 0;
+  };
 
   bar.addEventListener("click", (e) => {
     const btn = e.target.closest(".filter-btn");
     if (!btn) return;
     bar.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
-    const cat = btn.dataset.cat;
-    grid.querySelectorAll(".product-card").forEach((card) => {
-      card.style.display = cat === "tutte" || card.dataset.cat === cat ? "" : "none";
-    });
+    cat = btn.dataset.cat;
+    apply();
   });
+
+  if (search) search.addEventListener("input", apply);
 }
 
 /* ---------- Form contatti ---------- */

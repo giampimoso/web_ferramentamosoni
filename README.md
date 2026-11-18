@@ -15,17 +15,32 @@ npm run preview   # anteprima della build di produzione
 
 ```
 src/
-  i18n/ui.ts            # tutti i testi del sito, per lingua (it / de)
-  i18n/utils.ts         # helper per URL localizzati
+  i18n/ui.ts            # tutti i testi del sito, per lingua (it / de / en / fr)
+  i18n/utils.ts         # helper per URL localizzati (href, productHref)
   data/site.ts          # contatti, orari, endpoint form
   data/products.json    # catalogo prodotti (validato da schema)
   content.config.ts     # schema del catalogo (Astro Content Collection)
+  lib/products.ts       # helper prodotti (availability schema.org)
   layouts/BaseLayout.astro
   components/           # Header, Footer, ProductCard, HoursTable, CtaBanner, Icon
-  views/                # le 4 pagine "piene", ricevono `lang` come prop
-  pages/                # rotte sottili: /..., /de/...
+  views/                # le pagine "piene", ricevono `lang` come prop
+  pages/                # rotte sottili: /..., /de/... + prodotti/[id] dinamiche
 public/assets/          # CSS e JS statici
 ```
+
+## Catalogo prodotti consultabile
+
+`/prodotti` (e `/<lang>/prodotti`) mostra l'intero assortimento con ricerca
+client-side e filtri per categoria; ogni prodotto ha una pagina dettaglio
+`/prodotti/<id>/` con prezzo, disponibilità, dati strutturati
+`Product`/`Offer`/`BreadcrumbList` e CTA "Prenota e ritira in negozio"
+(porta al form contatti precompilato) + WhatsApp precompilato.
+
+Campi magazzino opzionali per prodotto in `products.json`: `brand`, `sku`,
+`stock` (`in-store` | `limited` | `order`), `gallery` (foto extra).
+Il formato di `products.json` è il contratto dati previsto per la futura
+integrazione col gestionale: il gestionale potrà generare lo stesso JSON
+ed esporlo via file o API, triggerando il rebuild con un Netlify Build Hook.
 
 ## Gestire i prodotti in offerta (senza codice)
 

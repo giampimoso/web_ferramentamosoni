@@ -41,6 +41,26 @@
           "barcode": {
             "type": "string"
           },
+          "sku": {
+            "type": "string"
+          },
+          "brand": {
+            "type": "string"
+          },
+          "stock": {
+            "type": "string",
+            "enum": [
+              "in-store",
+              "limited",
+              "order"
+            ]
+          },
+          "gallery": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "img": {
             "type": "string"
           },
@@ -118,6 +138,26 @@
           },
           "barcode": {
             "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "brand": {
+            "type": "string"
+          },
+          "stock": {
+            "type": "string",
+            "enum": [
+              "in-store",
+              "limited",
+              "order"
+            ]
+          },
+          "gallery": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           },
           "img": {
             "type": "string"

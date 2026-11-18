@@ -17,6 +17,7 @@ export const ui = {
     nav: {
       home: "Home",
       offerte: "Offerte",
+      prodotti: "Prodotti",
       cataloghi: "Cataloghi prodotti",
       installazioni: "Installazioni",
       storia: "Chi siamo",
@@ -149,6 +150,24 @@ export const ui = {
       // {url} viene sostituito con il link al prodotto quando si compila il form contatti
       productMsg: "Buongiorno, vorrei maggiori informazioni su questo prodotto: {url}",
     },
+    productsPage: {
+      eyebrow: "Assortimento in negozio",
+      title: "Prodotti",
+      lead: "Sfoglia i prodotti disponibili in negozio: puoi verificare la disponibilità, chiedere informazioni o prenotare il ritiro e pagare in sede.",
+      searchPlaceholder: "Cerca un prodotto…",
+      empty: "Nessun prodotto trovato.",
+      detailCta: "Scopri il prodotto",
+      reserve: "Prenota e ritira in negozio",
+      reserveNote: "La prenotazione è gratuita: paghi al ritiro in negozio.",
+      askWhatsapp: "Chiedi su WhatsApp",
+      stock: { "in-store": "Disponibile in negozio", "limited": "Ultimi pezzi", "order": "Su ordinazione" },
+      backToProducts: "Tutti i prodotti",
+      related: "Potrebbe interessarti anche",
+      specs: "Dettagli prodotto",
+      brandLabel: "Marca",
+      skuLabel: "Codice articolo",
+      eanLabel: "EAN",
+    },
     catalogsPage: {
       eyebrow: "Prodotti e marchi",
       title: "Cataloghi prodotti",
@@ -219,6 +238,11 @@ export const ui = {
       bestseller: "Il più venduto",
       new: "Novità",
     },
+    notFound: {
+      title: "Pagina non trovata",
+      text: "La pagina che cerchi non esiste o è stata spostata.",
+      cta: "Torna alla home",
+    },
     footer: {
       tagline: "Ferramenta, utensileria, stufe e articoli per la casa a Domodossola, nel cuore della Val d'Ossola.",
       navTitle: "Navigazione",
@@ -226,7 +250,7 @@ export const ui = {
       servicesTitle: "Servizi",
       services: ["Assistenza tecnica", "Duplicazione chiavi", "Affilatura", "Installazione stufe"],
       facebook: "Seguici su Facebook",
-      navItems: ["Home", "Area offerte", "Cataloghi prodotti", "Installazioni", "Chi siamo", "Contatti & orari"],
+      navItems: ["Home", "Prodotti", "Area offerte", "Cataloghi prodotti", "Installazioni", "Chi siamo", "Contatti & orari"],
       privacy: "Privacy & Cookie Policy",
     },
     meta: {
@@ -236,6 +260,7 @@ export const ui = {
       installazioni: { title: "Installazioni — Ferramenta Mosoni", desc: "Stufe a legna e a pellet installate dal team Ferramenta Mosoni in tutta la Val d'Ossola: installazione e collaudo certificato." },
       storia: { title: "Chi siamo — Ferramenta Mosoni", desc: "La storia della Ferramenta Mosoni: dal 1917 a oggi, quattro generazioni a Domodossola." },
       contatti: { title: "Contatti & Orari — Ferramenta Mosoni", desc: "Contatta Ferramenta Mosoni: telefono, WhatsApp, email, indirizzo e orari di apertura. Via Romita 20, Domodossola (VB)." },
+      prodotti: { title: "Prodotti — Ferramenta Mosoni", desc: "I prodotti della Ferramenta Mosoni disponibili in negozio a Domodossola: utensileria, giardino, casalinghi e lavoro. Prenota e ritira in sede." },
       privacy: { title: "Privacy & Cookie Policy — Ferramenta Mosoni", desc: "Informativa privacy e cookie del sito Ferramenta Mosoni: dati raccolti, cookie tecnici, servizi di terze parti e diritti dell'interessato." },
     },
     privacyPage: {
@@ -259,6 +284,7 @@ export const ui = {
     nav: {
       home: "Start",
       offerte: "Angebote",
+      prodotti: "Sortiment",
       cataloghi: "Produktkataloge",
       installazioni: "Installationen",
       storia: "Über uns",
@@ -391,6 +417,24 @@ export const ui = {
       productCta: "Informationen anfragen",
       productMsg: "Guten Tag, ich hätte gerne weitere Informationen zu diesem Produkt: {url}",
     },
+    productsPage: {
+      eyebrow: "Sortiment im Laden",
+      title: "Produkte",
+      lead: "Stöbern Sie durch unsere Produkte im Laden: Verfügbarkeit prüfen, Infos anfragen oder zur Abholung reservieren — bezahlt wird im Laden.",
+      searchPlaceholder: "Produkt suchen…",
+      empty: "Kein Produkt gefunden.",
+      detailCta: "Produkt ansehen",
+      reserve: "Reservieren & im Laden abholen",
+      reserveNote: "Die Reservierung ist kostenlos: Sie zahlen bei der Abholung im Laden.",
+      askWhatsapp: "Auf WhatsApp anfragen",
+      stock: { "in-store": "Im Laden verfügbar", "limited": "Nur noch wenige", "order": "Auf Bestellung" },
+      backToProducts: "Alle Produkte",
+      related: "Das könnte Sie auch interessieren",
+      specs: "Produktdetails",
+      brandLabel: "Marke",
+      skuLabel: "Artikelnummer",
+      eanLabel: "EAN",
+    },
     catalogsPage: {
       eyebrow: "Produkte und Marken",
       title: "Produktkataloge",
@@ -461,6 +505,11 @@ export const ui = {
       bestseller: "Bestseller",
       new: "Neuheit",
     },
+    notFound: {
+      title: "Seite nicht gefunden",
+      text: "Die gesuchte Seite existiert nicht oder wurde verschoben.",
+      cta: "Zur Startseite",
+    },
     footer: {
       tagline: "Eisenwaren, Werkzeuge, Öfen und Haushaltsartikel in Domodossola, im Herzen des Ossolatals.",
       navTitle: "Navigation",
@@ -468,7 +517,7 @@ export const ui = {
       servicesTitle: "Dienstleistungen",
       services: ["Technischer Kundendienst", "Schlüsselduplikation", "Schärfen", "Ofeninstallation"],
       facebook: "Folgen Sie uns auf Facebook",
-      navItems: ["Start", "Angebote", "Produktkataloge", "Installationen", "Über uns", "Kontakt & Zeiten"],
+      navItems: ["Start", "Sortiment", "Angebote", "Produktkataloge", "Installationen", "Über uns", "Kontakt & Zeiten"],
       privacy: "Datenschutz & Cookies",
     },
     meta: {
@@ -478,6 +527,7 @@ export const ui = {
       installazioni: { title: "Installationen — Ferramenta Mosoni", desc: "Holz- und Pelletöfen, vom Ferramenta-Mosoni-Team im ganzen Ossolatal installiert — zertifizierte Installation und Abnahme." },
       storia: { title: "Über uns — Ferramenta Mosoni", desc: "Die Geschichte der Ferramenta Mosoni: seit 1917, vier Generationen in Domodossola." },
       contatti: { title: "Kontakt & Zeiten — Ferramenta Mosoni", desc: "Kontaktieren Sie Ferramenta Mosoni: Telefon, WhatsApp, E-Mail, Adresse und Öffnungszeiten. Via Romita 20, Domodossola (VB)." },
+      prodotti: { title: "Produkte — Ferramenta Mosoni", desc: "Produkte der Ferramenta Mosoni im Laden in Domodossola: Werkzeuge, Garten, Haushaltswaren und Arbeitskleidung. Reservieren & vor Ort zahlen." },
       privacy: { title: "Datenschutz & Cookies — Ferramenta Mosoni", desc: "Datenschutzerklärung und Cookie-Informationen der Website Ferramenta Mosoni: erhobene Daten, technische Cookies, Dienste von Drittanbietern und Ihre Rechte." },
     },
     privacyPage: {
@@ -501,6 +551,7 @@ export const ui = {
     nav: {
       home: "Home",
       offerte: "Offers",
+      prodotti: "Products",
       cataloghi: "Catalogues",
       installazioni: "Installations",
       storia: "About us",
@@ -633,6 +684,24 @@ export const ui = {
       productCta: "Ask for info",
       productMsg: "Hello, I'd like more information about this product: {url}",
     },
+    productsPage: {
+      eyebrow: "In-store range",
+      title: "Products",
+      lead: "Browse the products available in store: check availability, ask for info or reserve for pickup — payment is in store.",
+      searchPlaceholder: "Search products…",
+      empty: "No products found.",
+      detailCta: "View product",
+      reserve: "Reserve & pick up in store",
+      reserveNote: "Reservation is free: you pay when you pick it up in store.",
+      askWhatsapp: "Ask on WhatsApp",
+      stock: { "in-store": "Available in store", "limited": "Last few items", "order": "On order" },
+      backToProducts: "All products",
+      related: "You may also like",
+      specs: "Product details",
+      brandLabel: "Brand",
+      skuLabel: "Item code",
+      eanLabel: "EAN",
+    },
     catalogsPage: {
       eyebrow: "Products and brands",
       title: "Product catalogues",
@@ -703,6 +772,11 @@ export const ui = {
       bestseller: "Bestseller",
       new: "New",
     },
+    notFound: {
+      title: "Page not found",
+      text: "The page you are looking for does not exist or has been moved.",
+      cta: "Back to home",
+    },
     footer: {
       tagline: "Hardware, tools, stoves and household goods in Domodossola, in the heart of the Ossola Valley.",
       navTitle: "Navigation",
@@ -710,7 +784,7 @@ export const ui = {
       servicesTitle: "Services",
       services: ["Technical service", "Key duplication", "Sharpening", "Stove installation"],
       facebook: "Follow us on Facebook",
-      navItems: ["Home", "Offers", "Catalogues", "Installations", "About us", "Contact & hours"],
+      navItems: ["Home", "Products", "Offers", "Catalogues", "Installations", "About us", "Contact & hours"],
       privacy: "Privacy & Cookie Policy",
     },
     meta: {
@@ -720,6 +794,7 @@ export const ui = {
       installazioni: { title: "Installations — Ferramenta Mosoni", desc: "Wood and pellet stoves installed by the Ferramenta Mosoni team across the Ossola Valley — certified installation and commissioning." },
       storia: { title: "About us — Ferramenta Mosoni", desc: "The story of Ferramenta Mosoni: since 1917, four generations in Domodossola." },
       contatti: { title: "Contact & Hours — Ferramenta Mosoni", desc: "Contact Ferramenta Mosoni: phone, WhatsApp, email, address and opening hours. Via Romita 20, Domodossola (VB)." },
+      prodotti: { title: "Products — Ferramenta Mosoni", desc: "Ferramenta Mosoni products available in store in Domodossola: tools, garden, household goods and workwear. Reserve & pay in store." },
       privacy: { title: "Privacy & Cookie Policy — Ferramenta Mosoni", desc: "Privacy and cookie policy of the Ferramenta Mosoni website: data collected, technical cookies, third-party services and your rights." },
     },
     privacyPage: {
@@ -743,6 +818,7 @@ export const ui = {
     nav: {
       home: "Accueil",
       offerte: "Offres",
+      prodotti: "Produits",
       cataloghi: "Catalogues",
       installazioni: "Installations",
       storia: "Qui sommes-nous",
@@ -875,6 +951,24 @@ export const ui = {
       productCta: "Demander des infos",
       productMsg: "Bonjour, je souhaiterais plus d'informations sur ce produit : {url}",
     },
+    productsPage: {
+      eyebrow: "Assortiment en magasin",
+      title: "Produits",
+      lead: "Parcourez les produits disponibles en magasin : vérifiez la disponibilité, demandez des infos ou réservez pour retrait — le paiement se fait en magasin.",
+      searchPlaceholder: "Rechercher un produit…",
+      empty: "Aucun produit trouvé.",
+      detailCta: "Voir le produit",
+      reserve: "Réserver & retirer en magasin",
+      reserveNote: "La réservation est gratuite : vous payez au retrait en magasin.",
+      askWhatsapp: "Demander sur WhatsApp",
+      stock: { "in-store": "Disponible en magasin", "limited": "Derniers articles", "order": "Sur commande" },
+      backToProducts: "Tous les produits",
+      related: "Cela pourrait aussi vous intéresser",
+      specs: "Détails du produit",
+      brandLabel: "Marque",
+      skuLabel: "Code article",
+      eanLabel: "EAN",
+    },
     catalogsPage: {
       eyebrow: "Produits et marques",
       title: "Catalogues produits",
@@ -945,6 +1039,11 @@ export const ui = {
       bestseller: "Meilleure vente",
       new: "Nouveauté",
     },
+    notFound: {
+      title: "Page introuvable",
+      text: "La page que vous cherchez n'existe pas ou a été déplacée.",
+      cta: "Retour à l'accueil",
+    },
     footer: {
       tagline: "Quincaillerie, outillage, poêles et articles pour la maison à Domodossola, au cœur du Val d'Ossola.",
       navTitle: "Navigation",
@@ -952,7 +1051,7 @@ export const ui = {
       servicesTitle: "Services",
       services: ["Assistance technique", "Reproduction de clés", "Affûtage", "Installation de poêles"],
       facebook: "Suivez-nous sur Facebook",
-      navItems: ["Accueil", "Offres", "Catalogues", "Installations", "Qui sommes-nous", "Contact & horaires"],
+      navItems: ["Accueil", "Produits", "Offres", "Catalogues", "Installations", "Qui sommes-nous", "Contact & horaires"],
       privacy: "Confidentialité & Cookies",
     },
     meta: {
@@ -962,6 +1061,7 @@ export const ui = {
       installazioni: { title: "Installations — Ferramenta Mosoni", desc: "Poêles à bois et à granulés installés par l'équipe Ferramenta Mosoni dans tout le Val d'Ossola : installation et mise en service certifiées." },
       storia: { title: "Qui sommes-nous — Ferramenta Mosoni", desc: "L'histoire de la Ferramenta Mosoni : depuis 1917, quatre générations à Domodossola." },
       contatti: { title: "Contact & Horaires — Ferramenta Mosoni", desc: "Contactez la Ferramenta Mosoni : téléphone, WhatsApp, e-mail, adresse et horaires d'ouverture. Via Romita 20, Domodossola (VB)." },
+      prodotti: { title: "Produits — Ferramenta Mosoni", desc: "Produits de la Ferramenta Mosoni disponibles en magasin à Domodossola : outillage, jardin, articles ménagers et vêtements de travail. Réservez & payez en magasin." },
       privacy: { title: "Confidentialité & Cookies — Ferramenta Mosoni", desc: "Politique de confidentialité et de cookies du site Ferramenta Mosoni : données collectées, cookies techniques, services tiers et vos droits." },
     },
     privacyPage: {

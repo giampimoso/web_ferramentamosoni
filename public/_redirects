@@ -15,6 +15,19 @@
 /cataloghi-e-volantini-prodotti            /cataloghi     301
 /cataloghi-e-volantini-prodotti/           /cataloghi/    301
 
+# --- Post e pagine extra dalla sitemap reale (sitemap-1.xml) ---
+/2020/06/18/coltelli-victorinox/            /cataloghi     301
+/2020/06/18/coltelli-victorinox             /cataloghi     301
+/2020/06/19/informazioni-legali/            /privacy       301
+/2020/06/19/informazioni-legali             /privacy       301
+# pagine-lingua del vecchio WP → nuovo routing i18n
+/deutsch       /de/   301
+/deutsch/      /de/   301
+/english       /en/   301
+/english/      /en/   301
+/italiano      /      301
+/italiano/     /      301
+
 # --- Tedesco (stessi slug sotto /de/) ---
 /de/area-offerte            /de/offerte     301
 /de/area-offerte/           /de/offerte/    301

@@ -73,6 +73,17 @@
 
           <div class="row">
             <div class="field">
+              <label for="f-brand">Marca</label>
+              <input type="text" id="f-brand" placeholder="es. Ambrogio, Kärcher" />
+            </div>
+            <div class="field">
+              <label for="f-sku">Codice articolo</label>
+              <input type="text" id="f-sku" placeholder="SKU interna" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
               <label for="f-price">Prezzo offerta € *</label>
               <input type="number" id="f-price" step="0.01" min="0" inputmode="decimal" required />
             </div>
@@ -101,6 +112,15 @@
                 <option value="new">Novità</option>
               </select>
             </div>
+          </div>
+
+          <div class="field">
+            <label for="f-stock">Disponibilità</label>
+            <select id="f-stock">
+              <option value="in-store">Disponibile in negozio</option>
+              <option value="limited">Ultimi pezzi</option>
+              <option value="order">Su ordinazione</option>
+            </select>
           </div>
 
           <label class="check">

@@ -1,0 +1,24 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import ProductDetail from "../../../views/ProductDetail.astro";
+import { getUi } from "../../../i18n/ui";
+
+export async function getStaticPaths() {
+  const products = await getCollection("products");
+  return products.map((p) => ({ params: { id: p.id }, props: { product: p } }));
+}
+
+const lang = "fr";
+const { product } = Astro.props;
+const p = product.data;
+
+const all = await getCollection("products");
+const related = all.filter((o) => o.data.cat === p.cat && o.id !== product.id).slice(0, 4);
+const desc = p.desc ? (p.desc[lang as keyof typeof p.desc] ?? p.desc.it) : "";
+const title = `${p.name} — Ferramenta Mosoni`;
+const metaDesc = desc || getUi(lang).meta.prodotti.desc;
+---
+<BaseLayout lang={lang} route="prodotti" title={title} description={metaDesc}>
+  <ProductDetail product={product} related={related} lang={lang} />
+</BaseLayout>

@@ -266,6 +266,8 @@ function renderList() {
     (p) =>
       !q ||
       (p.name || '').toLowerCase().includes(q) ||
+      (p.brand || '').toLowerCase().includes(q) ||
+      (p.sku || '').toLowerCase().includes(q) ||
       (p.barcode || '').includes(q)
   );
 
@@ -303,6 +305,9 @@ function renderList() {
     const bits = [];
     if (p.price != null) bits.push(`€${p.price}`);
     if (p.oldPrice != null) bits.push(`(era €${p.oldPrice})`);
+    if (p.brand) bits.push(`· ${p.brand}`);
+    if (p.stock === 'limited') bits.push('· ultimi pezzi');
+    else if (p.stock === 'order') bits.push('· su ordinazione');
     if (p.barcode) bits.push(`· ${p.barcode}`);
     meta.textContent = bits.join(' ');
     info.appendChild(meta);
@@ -321,6 +326,9 @@ function openForm(product) {
   $('#form-title').textContent = product ? 'Modifica prodotto' : 'Nuovo prodotto';
   $('#f-barcode').value = product?.barcode || '';
   $('#f-name').value = product?.name || '';
+  $('#f-brand').value = product?.brand || '';
+  $('#f-sku').value = product?.sku || '';
+  $('#f-stock').value = product?.stock || 'in-store';
   $('#f-price').value = product?.price ?? '';
   $('#f-oldprice').value = product?.oldPrice ?? '';
   $('#f-cat').value = product?.cat || 'giardino';
@@ -417,6 +425,15 @@ async function onSubmit(e) {
     const barcode = $('#f-barcode').value.trim();
     if (barcode) product.barcode = barcode;
     else delete product.barcode;
+    const brand = $('#f-brand').value.trim();
+    if (brand) product.brand = brand;
+    else delete product.brand;
+    const sku = $('#f-sku').value.trim();
+    if (sku) product.sku = sku;
+    else delete product.sku;
+    const stock = $('#f-stock').value;
+    if (stock && stock !== 'in-store') product.stock = stock;
+    else delete product.stock;
     product.desc = { it: descIt };
     if (descDe) product.desc.de = descDe;
     else delete product.desc.de;

@@ -118,15 +118,53 @@ WordPress.com con buona SEO):
       e attendi il certificato HTTPS **prima** di toccare il DNS.
 - [ ] Verifica di avere ≥15 crediti disponibili per il deploy successivo.
 
-### Switch DNS
+### Switch DNS (registrar può restare su WP.com)
 
-- [ ] Se il dominio è registrato su WordPress.com: *Domini → DNS* →
-      record `A` → `75.2.60.5`, `CNAME www` → `<sito>.netlify.app`
-      (oppure nameserver Netlify / zona Cloudflare se si usa CF).
+Il dominio oggi è **registrato su WordPress.com** (registrar = chi lo vende/rinnova).
+Il cambio DNS non richiede di spostare il dominio: resta registrato lì e
+cambiano solo i record.
+
+- [ ] Su WP.com: *Domini → ferramentamosoni.com → DNS records* →
+      record `A` → `75.2.60.5`, `CNAME www` → `<sito>.netlify.app`.
+      (In alternativa si delega tutto ai nameserver Netlify o Cloudflare.)
 - [ ] Su WP.com rimuovi il *domain mapping* del `.com` — il sito resta
       vivo (gratis) su `ferramentamosoni.wordpress.com` come archivio.
 - [ ] Su Netlify imposta `ferramentamosoni.com` come **dominio
       primario**: `.it` farà redirect automatico preservando il path.
+- [ ] Il rinnovo annuale del dominio resta attivo su WP.com finché non
+      decidi di trasferirlo (v. sotto).
+
+### Trasferimento del dominio (registrar) — passo successivo
+
+Da fare **dopo** lo switch DNS, con calma: il sito non si ferma.
+Destinazione consigliata: **register.it** (dove è già il `.it`, un solo
+pannello) oppure **Cloudflare Registrar** (rinnovo a prezzo di costo ~10 €/anno,
+ma obbliga a usare i loro nameserver).
+
+- [ ] **Attesa lock**: i domini appena registrati o trasferiti hanno un
+      blocco ICANN di 60 giorni. Verifica su WP.com che il dominio sia
+      trasferibile.
+- [ ] **Controlla l'email**: se esistono caselle o forward su
+      `ferramentamosoni.com` (es. Titan Mail, Google Workspace), annota
+      i record `MX`/`TXT`/`SPF` attuali — vanno ricreati nel nuovo DNS.
+      (L'email di contatto del sito è su `cpn.it`, quindi probabilmente
+      non ce ne sono: verifica comunque.)
+- [ ] **Prima di trasferire** configura il DNS definitivo:
+      - se vuoi i nameserver del nuovo provider (es. register.it) o di
+        Cloudflare: impostali sul dominio WP.com *prima* del transfer e
+        ricrea i record (A, CNAME www, MX/TXT se servono). Dopo il
+        transfer, le zone WP.com smettono di rispondere — i nameserver
+        configurati a livello registry restano gli unici validi;
+      - in alternativa tieni i record manuali A/CNAME anche nel nuovo
+        provider: in quel caso il transfer è indolore per il sito.
+- [ ] Su WP.com: *Domini → Trasferisci dominio* → sblocca e ottieni il
+      **codice Auth/EPP**. Verifica che l'email del registrant sia valida
+      (ICANN manda la conferma lì).
+- [ ] Avvia il transfer sul nuovo registrar col codice EPP. Durata
+      tipica 5–7 giorni; costo ~1 anno di rinnovo che si aggiunge alla
+      scadenza esistente.
+- [ ] A transfer completato: disattiva auto-rinnovo su WP.com, verifica
+      i record DNS sul nuovo provider e il certificato HTTPS su Netlify.
 
 ### Dopo lo switch
 
