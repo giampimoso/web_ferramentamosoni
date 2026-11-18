@@ -3,8 +3,8 @@
 export const CONTACT = {
   name: "Ferramenta Mosoni Remigio srl",
   phoneDisplay: "0324 242959",
-  phone: "+39324242959",
-  whatsapp: "39324242959",
+  phone: "+390324242959",
+  whatsapp: "390324242959",
   email: "ferramenta.mosoni@cpn.it",
   address: "Via Romita 20, 28845 Domodossola (VB)",
   mapsQuery: "46.118554,8.286626",

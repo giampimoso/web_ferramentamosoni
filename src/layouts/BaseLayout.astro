@@ -113,6 +113,33 @@ const localBusiness = {
   <link rel="icon" type="image/png" href="/images/smalllogo.png" />
 </head>
 <body>
+  {/* LOADER "IN PENSIONE": schermata di caricamento disattivata.
+      Per riattivarla basta togliere i commenti attorno al div + script qui sotto.
+      Gli stili restano in style.css (#page-loader, .loader-mark, @keyframes tighten).
+  <div
+    id="page-loader"
+    aria-hidden="true"
+    style="position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:linear-gradient(160deg,#2c6d99 0%,#3d8bbe 100%)"
+  >
+    <img class="loader-mark" src="/images/smalllogo.png" alt="" width="116" height="116" />
+  </div>
+  <script is:inline>
+    (function () {
+      var l = document.getElementById("page-loader");
+      if (!l) return;
+      try {
+        if (sessionStorage.getItem("fm-loader-seen")) { l.remove(); return; }
+        sessionStorage.setItem("fm-loader-seen", "1");
+      } catch (e) {}
+      var hide = function () {
+        l.classList.add("done");
+        setTimeout(function () { if (l.parentNode) l.parentNode.removeChild(l); }, 650);
+      };
+      setTimeout(hide, 750);
+      setTimeout(hide, 1600);
+    })();
+  </script>
+  */}
   <Header lang={lang} route={route} />
   <slot />
   <Footer lang={lang} />

@@ -32,6 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initBeforeAfter();
   initTimeline();
   initSvcCarousel();
+  initHeroChips();
   initSmoothScroll();
 
   const yearEl = document.getElementById("year");
@@ -374,6 +375,26 @@ function initSvcCarousel() {
   }
 
   startAuto();
+}
+
+/* ---------- Hero chips: su mobile sono pallini tondi; al tap si
+   espande la pill completa. Fisarmonica: massimo una aperta. ---------- */
+function initHeroChips() {
+  const chips = document.querySelectorAll(".hero-chips .chip");
+  if (!chips.length) return;
+  chips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const wasOpen = chip.classList.contains("open");
+      chips.forEach((c) => {
+        c.classList.remove("open");
+        c.setAttribute("aria-expanded", "false");
+      });
+      if (!wasOpen) {
+        chip.classList.add("open");
+        chip.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
 }
 
 /* ---------- Smooth scroll (Lenis) ---------- */

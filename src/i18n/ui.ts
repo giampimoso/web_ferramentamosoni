@@ -26,7 +26,7 @@ export const ui = {
       menu: "Menu",
     },
     hero: {
-      badge: "Domodossola · Val d'Ossola · Dal 1917",
+      badge: "Domodossola · dal 1917",
       titleHtml: "La ferramenta <em>storica</em> per casa, lavoro e giardino <br>",
       ctaOffers: "Scopri le offerte",
       ctaContact: "Contattaci",
@@ -81,7 +81,7 @@ export const ui = {
     gallery: {
       eyebrow: "Installazioni",
       title: "Le nostre installazioni",
-      lead: "Stufe a legna e a pellet installate in tutta la Val d'Ossola.",
+      lead: "Stufe a legna e a pellet installate in tutta l'Ossola.",
       before: "Prima",
       after: "Dopo",
       ariaPrev: "Foto precedente",
@@ -196,7 +196,7 @@ export const ui = {
       cards: {
         phone: { title: "Telefono & WhatsApp", sub: "Anche su WhatsApp allo stesso numero." },
         email: { title: "Email", sub: "Rispondiamo in genere entro un giorno lavorativo." },
-        address: { title: "Dove siamo", sub: "Nel centro di Domodossola, Val d'Ossola." },
+        address: { title: "Dove siamo", sub: "Nel centro di Domodossola, Ossola." },
         social: { title: "Social", sub: "Seguici per offerte e novità dal negozio." },
       },
       form: {
@@ -244,7 +244,7 @@ export const ui = {
       cta: "Torna alla home",
     },
     footer: {
-      tagline: "Ferramenta, utensileria, stufe e articoli per la casa a Domodossola, nel cuore della Val d'Ossola.",
+      tagline: "Ferramenta, utensileria, stufe e articoli per la casa a Domodossola, nel cuore dell'Ossola.",
       navTitle: "Navigazione",
       contactTitle: "Contatti",
       servicesTitle: "Servizi",
@@ -257,7 +257,7 @@ export const ui = {
       home: { title: "Ferramenta Mosoni — Ferramenta e utensileria a Domodossola dal 1917", desc: "Ferramenta Mosoni Remigio srl: ferramenta, utensileria, stufe a legna e pellet, elettrodomestici e articoli per casa e giardino a Domodossola. Dal 1917." },
       offerte: { title: "Area Offerte — Ferramenta Mosoni", desc: "Offerte e promozioni della Ferramenta Mosoni: robot tagliaerba Ambrogio, utensileria, casalinghi e abbigliamento da lavoro." },
       cataloghi: { title: "Cataloghi prodotti — Ferramenta Mosoni", desc: "Cataloghi e listini dei fornitori di Ferramenta Mosoni: La Nordica, Makita, Bosch, Ambrogio, Le Creuset e molti altri." },
-      installazioni: { title: "Installazioni — Ferramenta Mosoni", desc: "Stufe a legna e a pellet installate dal team Ferramenta Mosoni in tutta la Val d'Ossola: installazione e collaudo certificato." },
+      installazioni: { title: "Installazioni — Ferramenta Mosoni", desc: "Stufe a legna e a pellet installate dal team Ferramenta Mosoni in tutta l'Ossola: installazione e collaudo certificato." },
       storia: { title: "Chi siamo — Ferramenta Mosoni", desc: "La storia della Ferramenta Mosoni: dal 1917 a oggi, quattro generazioni a Domodossola." },
       contatti: { title: "Contatti & Orari — Ferramenta Mosoni", desc: "Contatta Ferramenta Mosoni: telefono, WhatsApp, email, indirizzo e orari di apertura. Via Romita 20, Domodossola (VB)." },
       prodotti: { title: "Prodotti — Ferramenta Mosoni", desc: "I prodotti della Ferramenta Mosoni disponibili in negozio a Domodossola: utensileria, giardino, casalinghi e lavoro. Prenota e ritira in sede." },
@@ -293,9 +293,9 @@ export const ui = {
       menu: "Menü",
     },
     hero: {
-      badge: "Domodossola · Ossolatal · Seit 1917",
+      badge: "Domodossola · seit 1917",
       titleHtml: "Die <em>traditionsreiche</em> Eisenwarenhandlung für Haus, Arbeit und Garten",
-      lead: "Eisenwaren und Werkzeuge, Holz- und Pelletöfen der besten Marken, Haushaltsgeräte und alles für das Zuhause. Seit vier Generationen im Dienst des Ossolatals.",
+      lead: "Eisenwaren und Werkzeuge, Holz- und Pelletöfen der besten Marken, Haushaltsgeräte und alles für das Zuhause. Seit vier Generationen im Dienst der Ossola.",
       ctaOffers: "Angebote entdecken",
       ctaContact: "Kontakt",
       chips: ["Öfen & Pellets", "Werkzeuge", "Schlüsseldienst", "Zertifizierte Installation"],
@@ -349,7 +349,7 @@ export const ui = {
     gallery: {
       eyebrow: "Installationen",
       title: "Unsere Installationen",
-      lead: "Im ganzen Ossolatal installierte Holz- und Pelletöfen.",
+      lead: "In ganz Ossola installierte Holz- und Pelletöfen.",
       before: "Vorher",
       after: "Nachher",
       ariaPrev: "Vorheriges Foto",
@@ -463,7 +463,7 @@ export const ui = {
       cards: {
         phone: { title: "Telefon & WhatsApp", sub: "Auch auf WhatsApp unter derselben Nummer." },
         email: { title: "E-Mail", sub: "Wir antworten in der Regel innerhalb eines Werktags." },
-        address: { title: "Wo wir sind", sub: "Im Zentrum von Domodossola, Ossolatal." },
+        address: { title: "Wo wir sind", sub: "Im Zentrum von Domodossola, Ossola." },
         social: { title: "Social", sub: "Folgen Sie uns für Angebote und Neuigkeiten." },
       },
       form: {
@@ -511,7 +511,7 @@ export const ui = {
       cta: "Zur Startseite",
     },
     footer: {
-      tagline: "Eisenwaren, Werkzeuge, Öfen und Haushaltsartikel in Domodossola, im Herzen des Ossolatals.",
+      tagline: "Eisenwaren, Werkzeuge, Öfen und Haushaltsartikel in Domodossola, im Herzen der Ossola.",
       navTitle: "Navigation",
       contactTitle: "Kontakt",
       servicesTitle: "Dienstleistungen",
@@ -524,7 +524,7 @@ export const ui = {
       home: { title: "Ferramenta Mosoni — Eisenwaren und Werkzeuge in Domodossola seit 1917", desc: "Ferramenta Mosoni Remigio srl: Eisenwaren, Werkzeuge, Holz- und Pelletöfen, Haushaltsgeräte und Artikel für Haus und Garten in Domodossola. Seit 1917." },
       offerte: { title: "Angebote — Ferramenta Mosoni", desc: "Angebote und Aktionen der Ferramenta Mosoni: Ambrogio Mähroboter, Werkzeuge, Haushaltswaren und Arbeitskleidung." },
       cataloghi: { title: "Produktkataloge — Ferramenta Mosoni", desc: "Kataloge der Lieferanten von Ferramenta Mosoni: La Nordica, Makita, Bosch, Ambrogio, Le Creuset und viele mehr." },
-      installazioni: { title: "Installationen — Ferramenta Mosoni", desc: "Holz- und Pelletöfen, vom Ferramenta-Mosoni-Team im ganzen Ossolatal installiert — zertifizierte Installation und Abnahme." },
+      installazioni: { title: "Installationen — Ferramenta Mosoni", desc: "Holz- und Pelletöfen, vom Ferramenta-Mosoni-Team in ganz Ossola installiert — zertifizierte Installation und Abnahme." },
       storia: { title: "Über uns — Ferramenta Mosoni", desc: "Die Geschichte der Ferramenta Mosoni: seit 1917, vier Generationen in Domodossola." },
       contatti: { title: "Kontakt & Zeiten — Ferramenta Mosoni", desc: "Kontaktieren Sie Ferramenta Mosoni: Telefon, WhatsApp, E-Mail, Adresse und Öffnungszeiten. Via Romita 20, Domodossola (VB)." },
       prodotti: { title: "Produkte — Ferramenta Mosoni", desc: "Produkte der Ferramenta Mosoni im Laden in Domodossola: Werkzeuge, Garten, Haushaltswaren und Arbeitskleidung. Reservieren & vor Ort zahlen." },
@@ -560,9 +560,9 @@ export const ui = {
       menu: "Menu",
     },
     hero: {
-      badge: "Domodossola · Ossola Valley · Since 1917",
+      badge: "Domodossola · since 1917",
       titleHtml: "The <em>historic</em> hardware store for home, work and garden",
-      lead: "Hardware and tools, wood and pellet stoves from top brands, home appliances and everything for the home. Serving the Ossola Valley for four generations.",
+      lead: "Hardware and tools, wood and pellet stoves from top brands, home appliances and everything for the home. Serving Ossola for four generations.",
       ctaOffers: "Discover offers",
       ctaContact: "Contact us",
       chips: ["Stoves & Pellets", "Tools", "Key cutting", "Certified installation"],
@@ -616,7 +616,7 @@ export const ui = {
     gallery: {
       eyebrow: "Installations",
       title: "Our installations",
-      lead: "Wood and pellet stoves installed across the Ossola Valley.",
+      lead: "Wood and pellet stoves installed across Ossola.",
       before: "Before",
       after: "After",
       ariaPrev: "Previous photo",
@@ -730,7 +730,7 @@ export const ui = {
       cards: {
         phone: { title: "Phone & WhatsApp", sub: "Also on WhatsApp at the same number." },
         email: { title: "Email", sub: "We usually reply within one business day." },
-        address: { title: "Where we are", sub: "In the centre of Domodossola, Ossola Valley." },
+        address: { title: "Where we are", sub: "In the centre of Domodossola, Ossola." },
         social: { title: "Social", sub: "Follow us for offers and news from the store." },
       },
       form: {
@@ -778,7 +778,7 @@ export const ui = {
       cta: "Back to home",
     },
     footer: {
-      tagline: "Hardware, tools, stoves and household goods in Domodossola, in the heart of the Ossola Valley.",
+      tagline: "Hardware, tools, stoves and household goods in Domodossola, in the heart of Ossola.",
       navTitle: "Navigation",
       contactTitle: "Contact",
       servicesTitle: "Services",
@@ -791,7 +791,7 @@ export const ui = {
       home: { title: "Ferramenta Mosoni — Hardware and tools in Domodossola since 1917", desc: "Ferramenta Mosoni Remigio srl: hardware, tools, wood and pellet stoves, home appliances and items for home and garden in Domodossola. Since 1917." },
       offerte: { title: "Offers — Ferramenta Mosoni", desc: "Ferramenta Mosoni offers and promotions: Ambrogio lawn robots, tools, household goods and workwear." },
       cataloghi: { title: "Product catalogues — Ferramenta Mosoni", desc: "Suppliers' catalogues and price lists at Ferramenta Mosoni: La Nordica, Makita, Bosch, Ambrogio, Le Creuset and many more." },
-      installazioni: { title: "Installations — Ferramenta Mosoni", desc: "Wood and pellet stoves installed by the Ferramenta Mosoni team across the Ossola Valley — certified installation and commissioning." },
+      installazioni: { title: "Installations — Ferramenta Mosoni", desc: "Wood and pellet stoves installed by the Ferramenta Mosoni team across Ossola — certified installation and commissioning." },
       storia: { title: "About us — Ferramenta Mosoni", desc: "The story of Ferramenta Mosoni: since 1917, four generations in Domodossola." },
       contatti: { title: "Contact & Hours — Ferramenta Mosoni", desc: "Contact Ferramenta Mosoni: phone, WhatsApp, email, address and opening hours. Via Romita 20, Domodossola (VB)." },
       prodotti: { title: "Products — Ferramenta Mosoni", desc: "Ferramenta Mosoni products available in store in Domodossola: tools, garden, household goods and workwear. Reserve & pay in store." },
@@ -827,9 +827,9 @@ export const ui = {
       menu: "Menu",
     },
     hero: {
-      badge: "Domodossola · Val d'Ossola · Depuis 1917",
+      badge: "Domodossola · depuis 1917",
       titleHtml: "La quincaillerie <em>historique</em> pour la maison, le travail et le jardin",
-      lead: "Quincaillerie et outillage, poêles à bois et à granulés des meilleures marques, électroménager et tout pour la maison. Au service du Val d'Ossola depuis quatre générations.",
+      lead: "Quincaillerie et outillage, poêles à bois et à granulés des meilleures marques, électroménager et tout pour la maison. Au service de l'Ossola depuis quatre générations.",
       ctaOffers: "Découvrir les offres",
       ctaContact: "Contactez-nous",
       chips: ["Poêles & granulés", "Outillage", "Reproduction de clés", "Installation certifiée"],
@@ -883,7 +883,7 @@ export const ui = {
     gallery: {
       eyebrow: "Installations",
       title: "Nos installations",
-      lead: "Poêles à bois et à granulés installés dans tout le Val d'Ossola.",
+      lead: "Poêles à bois et à granulés installés dans toute l'Ossola.",
       before: "Avant",
       after: "Après",
       ariaPrev: "Photo précédente",
@@ -997,7 +997,7 @@ export const ui = {
       cards: {
         phone: { title: "Téléphone & WhatsApp", sub: "Aussi sur WhatsApp au même numéro." },
         email: { title: "E-mail", sub: "Nous répondons en général sous un jour ouvrable." },
-        address: { title: "Où nous trouver", sub: "Au centre de Domodossola, Val d'Ossola." },
+        address: { title: "Où nous trouver", sub: "Au centre de Domodossola, Ossola." },
         social: { title: "Réseaux sociaux", sub: "Suivez-nous pour les offres et les nouveautés du magasin." },
       },
       form: {
@@ -1045,7 +1045,7 @@ export const ui = {
       cta: "Retour à l'accueil",
     },
     footer: {
-      tagline: "Quincaillerie, outillage, poêles et articles pour la maison à Domodossola, au cœur du Val d'Ossola.",
+      tagline: "Quincaillerie, outillage, poêles et articles pour la maison à Domodossola, au cœur de l'Ossola.",
       navTitle: "Navigation",
       contactTitle: "Contact",
       servicesTitle: "Services",
@@ -1058,7 +1058,7 @@ export const ui = {
       home: { title: "Ferramenta Mosoni — Quincaillerie et outillage à Domodossola depuis 1917", desc: "Ferramenta Mosoni Remigio srl : quincaillerie, outillage, poêles à bois et à granulés, électroménager et articles pour la maison et le jardin à Domodossola. Depuis 1917." },
       offerte: { title: "Offres — Ferramenta Mosoni", desc: "Offres et promotions de la Ferramenta Mosoni : robots tondeuses Ambrogio, outillage, articles ménagers et vêtements de travail." },
       cataloghi: { title: "Catalogues produits — Ferramenta Mosoni", desc: "Catalogues et tarifs des fournisseurs de Ferramenta Mosoni : La Nordica, Makita, Bosch, Ambrogio, Le Creuset et bien d'autres." },
-      installazioni: { title: "Installations — Ferramenta Mosoni", desc: "Poêles à bois et à granulés installés par l'équipe Ferramenta Mosoni dans tout le Val d'Ossola : installation et mise en service certifiées." },
+      installazioni: { title: "Installations — Ferramenta Mosoni", desc: "Poêles à bois et à granulés installés par l'équipe Ferramenta Mosoni dans toute l'Ossola : installation et mise en service certifiées." },
       storia: { title: "Qui sommes-nous — Ferramenta Mosoni", desc: "L'histoire de la Ferramenta Mosoni : depuis 1917, quatre générations à Domodossola." },
       contatti: { title: "Contact & Horaires — Ferramenta Mosoni", desc: "Contactez la Ferramenta Mosoni : téléphone, WhatsApp, e-mail, adresse et horaires d'ouverture. Via Romita 20, Domodossola (VB)." },
       prodotti: { title: "Produits — Ferramenta Mosoni", desc: "Produits de la Ferramenta Mosoni disponibles en magasin à Domodossola : outillage, jardin, articles ménagers et vêtements de travail. Réservez & payez en magasin." },

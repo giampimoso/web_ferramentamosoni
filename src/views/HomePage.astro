@@ -40,7 +40,9 @@ const chipIcons = ["flame", "wrench", "key", "check"];
     </div>
     <div class="hero-chips">
       {s.hero.chips.map((c, i) => (
-        <span class="chip"><Icon name={chipIcons[i]} size={15} />{c}</span>
+        <button class="chip" type="button" aria-expanded="false">
+          <Icon name={chipIcons[i]} size={15} /><span class="chip-label">{c}</span>
+        </button>
       ))}
     </div>
   </div>
