@@ -32,7 +32,7 @@ const chipIcons = ["flame", "wrench", "key", "check"];
     <h1 set:html={s.hero.titleHtml}></h1>
     <p><br></p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href={href(lang, "offerte")}>
+      <a class="btn btn-primary" href={href(lang, "prodotti")}>
         {s.hero.ctaOffers}
         <Icon name="arrow" size={18} />
       </a>
@@ -155,7 +155,7 @@ const chipIcons = ["flame", "wrench", "key", "check"];
       {featured.map((p) => <ProductCard product={p} lang={lang} />)}
     </div>
     <div style="text-align:center; margin-top:2.5rem" class="reveal">
-      <a class="btn btn-outline" href={href(lang, "offerte")}>
+      <a class="btn btn-outline" href={href(lang, "prodotti")}>
         {s.featured.cta}
         <Icon name="arrow" size={18} />
       </a>

@@ -4,7 +4,7 @@
    - reveal-on-scroll animations
    - "aperto ora" pill + evidenziazione giorno corrente
      (i dati orari arrivano dal markup generato da Astro)
-   - filtro categorie prodotti (offerte)
+   - filtro categorie prodotti
    - form contatti (Formspree se configurato, altrimenti mailto)
    - lightbox galleria installazioni
    - timeline storia: anteprima foto su hover/focus/scroll
@@ -152,7 +152,7 @@ function initContactForm() {
   // di una scheda prodotto: /contatti?prodotto=<id>#contact-form
   const productId = new URLSearchParams(window.location.search).get("prodotto");
   if (productId && /^[a-z0-9-]+$/i.test(productId)) {
-    const productUrl = `${window.location.origin}${form.dataset.offersPath}#prodotto-${productId}`;
+    const productUrl = `${window.location.origin}${form.dataset.productsPath}#prodotto-${productId}`;
     const template = form.dataset.productMsg;
     const textarea = form.querySelector("#cf-message");
     if (textarea && template) {

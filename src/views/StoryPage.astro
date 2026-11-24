@@ -43,6 +43,9 @@ const tlImgs = [
           <div class="tl-item" data-tl-img={tlImgs[i]} data-tl-year={t.year} tabindex="0">
             <span class="tl-year">{t.year}</span>
             <h3>{t.title}</h3>
+            {tlImgs[i] && (
+              <img class="tl-item-img" src={tlImgs[i]} alt={`${t.year} — ${t.title}`} loading="lazy" />
+            )}
             <p>{t.text}</p>
           </div>
         ))}
@@ -55,12 +58,15 @@ const tlImgs = [
   </div>
 </section>
 
-<!-- ============ FOTO NEGOZIO ============ -->
+<!-- ============ FOTO NEGOZIO (segnaposto in attesa delle foto dell'attività) ============ -->
 <section class="section section-alt">
   <div class="container photo-strip">
-    <img class="reveal" src="/images/gallery-02.jpg" alt="Ferramenta Mosoni — installazione" loading="lazy" />
-    <img class="reveal" src="/images/negozio-3.jpg" alt="Ferramenta Mosoni — reparto stufe" loading="lazy" />
-    <img class="reveal" src="/images/stufa-rizzoli.jpg" alt="Stufa a legna Rizzoli" loading="lazy" />
+    {[0, 1, 2].map(() => (
+      <div class="photo-placeholder reveal" role="img" aria-label={sp.photoPlaceholder}>
+        <Icon name="camera" size={30} />
+        <span>{sp.photoPlaceholder}</span>
+      </div>
+    ))}
   </div>
 </section>
 

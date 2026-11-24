@@ -82,16 +82,20 @@ const breadcrumbSchema = {
 
     <div class="product-detail">
       <div class="pd-media">
-        <div class="pd-img" style={`--img:url('${images[0]}')`} role="img" aria-label={p.name}>
+        <a class="pd-img" href={images[0]} data-lightbox aria-label={p.name}>
+          <img src={images[0]} alt={p.name} loading="eager" fetchpriority="high" />
+          <span class="g-zoom"><Icon name="zoom" size={18} /></span>
           <div class="product-badges">
             {pct && <span class="badge badge-discount">-{pct}%</span>}
             {tagLabel && <span class={`badge badge-tag${p.tag === "new" ? " new" : ""}`}>{tagLabel}</span>}
           </div>
-        </div>
+        </a>
         {images.length > 1 && (
           <div class="pd-gallery">
             {images.slice(1).map((img) => (
-              <div class="pd-thumb" style={`--img:url('${img}')`} role="img" aria-label={p.name}></div>
+              <a class="pd-thumb" href={img} data-lightbox aria-label={p.name}>
+                <img src={img} alt={p.name} loading="lazy" />
+              </a>
             ))}
           </div>
         )}

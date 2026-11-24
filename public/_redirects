@@ -4,8 +4,11 @@
 # + Search Console → Pagine indicizzate, prima dello switch DNS.
 
 # --- Italiano ---
-/area-offerte            /offerte     301
-/area-offerte/           /offerte/    301
+# /offerte rimossa: le offerte vivono dentro /prodotti
+/offerte                 /prodotti    301
+/offerte/                /prodotti/   301
+/area-offerte            /prodotti    301
+/area-offerte/           /prodotti/   301
 /informazioni            /chi-siamo   301
 /informazioni/           /chi-siamo/  301
 /orario                  /contatti    301
@@ -28,9 +31,17 @@
 /italiano      /      301
 /italiano/     /      301
 
+# --- Pagine /offerte localizzate rimosse → catalogo prodotti ---
+/de/offerte                 /de/prodotti    301
+/de/offerte/                /de/prodotti/   301
+/en/offerte                 /en/prodotti    301
+/en/offerte/                /en/prodotti/   301
+/fr/offerte                 /fr/prodotti    301
+/fr/offerte/                /fr/prodotti/   301
+
 # --- Tedesco (stessi slug sotto /de/) ---
-/de/area-offerte            /de/offerte     301
-/de/area-offerte/           /de/offerte/    301
+/de/area-offerte            /de/prodotti    301
+/de/area-offerte/           /de/prodotti/   301
 /de/informazioni            /de/chi-siamo   301
 /de/informazioni/           /de/chi-siamo/  301
 /de/orario                  /de/contatti    301

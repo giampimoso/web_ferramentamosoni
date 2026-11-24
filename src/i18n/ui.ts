@@ -16,9 +16,8 @@ export const ui = {
   it: {
     nav: {
       home: "Home",
-      offerte: "Offerte",
       prodotti: "Prodotti",
-      cataloghi: "Cataloghi prodotti",
+      cataloghi: "Cataloghi",
       installazioni: "Installazioni",
       storia: "Chi siamo",
       contatti: "Contatti & Orari",
@@ -100,6 +99,7 @@ export const ui = {
         { year: "1990", title: "La specializzazione", text: "Negli anni ’80 si specializzò negli articoli del riscaldamento a legna trattando prodotti provenienti dalla Francia. Negli anni ’90 l’azienda si sdoppia: Mosoni Sport si trasferisce in via Giovanni XXIII mentre il negozio di ferramenta, stufe ed elettrodomestici prosegue la sua attività in Via Romita 20, in una struttura più ampia, dove tuttora si trova." },
         { year: "Oggi", title: "La quarta generazione", text: "Nella sede di via Romita 20 la Ferramenta Mosoni Remigio srl è il punto di riferimento per Domodossola e provincia: stufe e termostufe La Nordica Extraflame e Rizzoli, elettrodomestici anche da incasso Rex, Electrolux, AEG, Candy e La Germania, utensili elettrici e manuali Bosch, Makita e Ryobi, articoli per giardino, per la casa e per la cucina, barbecue e minuteria." },
       ],
+      photoPlaceholder: "Foto dell'attività — in arrivo",
       teamEyebrow: "Le persone",
       teamTitle: "Il team",
       teamLead: "Le persone che incontri in negozio ogni giorno.",
@@ -133,18 +133,9 @@ export const ui = {
       offerLead: "Le offerte sono valide fino a esaurimento scorte. Contattaci per verificare la disponibilità o prenotare un ritiro in negozio.",
       askWhatsapp: "Chiedi su WhatsApp",
     },
+    // Chiavi ancora usate da ProductCard/ProductDetail/ContactPage;
+    // la sezione "specials" è stata rimossa con la pagina /offerte.
     offersPage: {
-      eyebrow: "Promozioni in corso",
-      title: "Area offerte",
-      lead: "Prezzi speciali su una selezione di prodotti: robot tagliaerba, utensileria, casalinghi e abbigliamento da lavoro. Offerte valide fino a esaurimento scorte.",
-      specialsEyebrow: "Selezioni speciali",
-      specialsTitle: "Prodotti in evidenza in negozio",
-      specials: [
-        { title: "Forni per pizza Ooni", desc: "\"I nostri forni per pizza portatili offrono diverse opzioni: dall'aroma della cottura a legna alla praticità del gas fino alla semplicità dell'alimentazione elettrica.\"", extra: "Disponibili in negozio.", linkLabel: "Scopri Ooni", link: "https://it.ooni.com" },
-        { title: "Forni a legna Fontana", desc: "\"Accendi il gusto.\" Forni a legna di produzione italiana per cucinare all'aperto come in pizzeria.", linkLabel: "Scopri Fontana Forni", link: "https://fontanaforni.com/it/" },
-        { title: "Coltelli multiuso Victorinox", desc: "Per vivere la vita all'aperto: l'originale coltellino svizzero e una gamma completa di coltelli da cucina e outdoor." },
-        { title: "Kit Birra Ferrari", desc: "Voglia di birra fatta in casa? Kit di fermentazione e accessori per produrre la tua birra artigianale.", linkLabel: "Guarda il video", link: "https://youtu.be/EFhNJZJAMSQ" },
-      ],
       installNote: "Installazione e assistenza in negozio",
       productCta: "Chiedi informazioni",
       // {url} viene sostituito con il link al prodotto quando si compila il form contatti
@@ -170,7 +161,7 @@ export const ui = {
     },
     catalogsPage: {
       eyebrow: "Prodotti e marchi",
-      title: "Cataloghi prodotti",
+      title: "Cataloghi",
       lead: "Sfoglia i cataloghi e i listini pubblici dei nostri fornitori: stufe, elettroutensili, ferramenta, vernici e giardinaggio.",
       brandsEyebrow: "I nostri marchi",
       brandsTitle: "Le marche che trattiamo",
@@ -250,13 +241,12 @@ export const ui = {
       servicesTitle: "Servizi",
       services: ["Assistenza tecnica", "Duplicazione chiavi", "Affilatura", "Installazione stufe"],
       facebook: "Seguici su Facebook",
-      navItems: ["Home", "Prodotti", "Area offerte", "Cataloghi prodotti", "Installazioni", "Chi siamo", "Contatti & orari"],
+      navItems: ["Home", "Prodotti", "Cataloghi", "Installazioni", "Chi siamo", "Contatti & orari"],
       privacy: "Privacy & Cookie Policy",
     },
     meta: {
       home: { title: "Ferramenta Mosoni — Ferramenta e utensileria a Domodossola dal 1917", desc: "Ferramenta Mosoni Remigio srl: ferramenta, utensileria, stufe a legna e pellet, elettrodomestici e articoli per casa e giardino a Domodossola. Dal 1917." },
-      offerte: { title: "Area Offerte — Ferramenta Mosoni", desc: "Offerte e promozioni della Ferramenta Mosoni: robot tagliaerba Ambrogio, utensileria, casalinghi e abbigliamento da lavoro." },
-      cataloghi: { title: "Cataloghi prodotti — Ferramenta Mosoni", desc: "Cataloghi e listini dei fornitori di Ferramenta Mosoni: La Nordica, Makita, Bosch, Ambrogio, Le Creuset e molti altri." },
+      cataloghi: { title: "Cataloghi — Ferramenta Mosoni", desc: "Cataloghi e listini dei fornitori di Ferramenta Mosoni: La Nordica, Makita, Bosch, Ambrogio, Le Creuset e molti altri." },
       installazioni: { title: "Installazioni — Ferramenta Mosoni", desc: "Stufe a legna e a pellet installate dal team Ferramenta Mosoni in tutta l'Ossola: installazione e collaudo certificato." },
       storia: { title: "Chi siamo — Ferramenta Mosoni", desc: "La storia della Ferramenta Mosoni: dal 1917 a oggi, quattro generazioni a Domodossola." },
       contatti: { title: "Contatti & Orari — Ferramenta Mosoni", desc: "Contatta Ferramenta Mosoni: telefono, WhatsApp, email, indirizzo e orari di apertura. Via Romita 20, Domodossola (VB)." },
@@ -283,7 +273,6 @@ export const ui = {
   de: {
     nav: {
       home: "Start",
-      offerte: "Angebote",
       prodotti: "Sortiment",
       cataloghi: "Produktkataloge",
       installazioni: "Installationen",
@@ -368,6 +357,7 @@ export const ui = {
         { year: "1990", title: "Die Spezialisierung", text: "In den 80er-Jahren spezialisierte sich das Geschäft auf die Holzheizung und führte Produkte aus Frankreich. In den 90er-Jahren teilte sich das Unternehmen: Mosoni Sport zog in die Via Giovanni XXIII, während das Geschäft für Eisenwaren, Öfen und Haushaltsgeräte seine Tätigkeit in der Via Romita 20 in größeren Räumlichkeiten fortsetzte, wo es sich noch heute befindet." },
         { year: "Heute", title: "Die vierte Generation", text: "In der Via Romita 20 ist die Ferramenta Mosoni Remigio srl die Anlaufstelle für Domodossola und die Provinz: Holz- und Pelletöfen von La Nordica Extraflame und Rizzoli, Haushalts- und Einbaugeräte von Rex, Electrolux, AEG, Candy und La Germania, Elektro- und Handwerkzeuge von Bosch, Makita und Ryobi, Artikel für Garten, Haus und Küche, Grills und Kleineisenwaren." },
       ],
+      photoPlaceholder: "Fotos aus dem Geschäft folgen in Kürze",
       teamEyebrow: "Die Menschen",
       teamTitle: "Das Team",
       teamLead: "Die Menschen, die Sie jeden Tag im Laden treffen.",
@@ -402,17 +392,6 @@ export const ui = {
       askWhatsapp: "Auf WhatsApp anfragen",
     },
     offersPage: {
-      eyebrow: "Aktuelle Aktionen",
-      title: "Angebote",
-      lead: "Sonderpreise auf eine Auswahl von Produkten: Mähroboter, Werkzeuge, Haushaltswaren und Arbeitskleidung. Angebote gültig solange der Vorrat reicht.",
-      specialsEyebrow: "Besondere Auswahl",
-      specialsTitle: "Highlights im Laden",
-      specials: [
-        { title: "Ooni Pizzaöfen", desc: "\"Unsere tragbaren Pizzaöfen bieten verschiedene Optionen: vom Aroma der Holzbefeuerung über die Praktikabilität von Gas bis zur Einfachheit von Strom.\"", extra: "Im Laden erhältlich.", linkLabel: "Ooni entdecken", link: "https://it.ooni.com" },
-        { title: "Holzöfen Fontana", desc: "\"Entzünde den Geschmack.\" Italienische Holzöfen für Pizza wie im Restaurant — im eigenen Garten.", linkLabel: "Fontana Forni entdecken", link: "https://fontanaforni.com/it/" },
-        { title: "Victorinox Multitools", desc: "Für das Leben im Freien: das original Schweizer Taschenmesser und eine komplette Palette an Küchen- und Outdoormessern." },
-        { title: "Birra Ferrari Brauset", desc: "Lust auf selbst gebrautes Bier? Gärsets und Zubehör für Ihr eigenes Craft-Bier.", linkLabel: "Video ansehen", link: "https://youtu.be/EFhNJZJAMSQ" },
-      ],
       installNote: "Installation und Service im Laden",
       productCta: "Informationen anfragen",
       productMsg: "Guten Tag, ich hätte gerne weitere Informationen zu diesem Produkt: {url}",
@@ -517,12 +496,11 @@ export const ui = {
       servicesTitle: "Dienstleistungen",
       services: ["Technischer Kundendienst", "Schlüsselduplikation", "Schärfen", "Ofeninstallation"],
       facebook: "Folgen Sie uns auf Facebook",
-      navItems: ["Start", "Sortiment", "Angebote", "Produktkataloge", "Installationen", "Über uns", "Kontakt & Zeiten"],
+      navItems: ["Start", "Sortiment", "Produktkataloge", "Installationen", "Über uns", "Kontakt & Zeiten"],
       privacy: "Datenschutz & Cookies",
     },
     meta: {
       home: { title: "Ferramenta Mosoni — Eisenwaren und Werkzeuge in Domodossola seit 1917", desc: "Ferramenta Mosoni Remigio srl: Eisenwaren, Werkzeuge, Holz- und Pelletöfen, Haushaltsgeräte und Artikel für Haus und Garten in Domodossola. Seit 1917." },
-      offerte: { title: "Angebote — Ferramenta Mosoni", desc: "Angebote und Aktionen der Ferramenta Mosoni: Ambrogio Mähroboter, Werkzeuge, Haushaltswaren und Arbeitskleidung." },
       cataloghi: { title: "Produktkataloge — Ferramenta Mosoni", desc: "Kataloge der Lieferanten von Ferramenta Mosoni: La Nordica, Makita, Bosch, Ambrogio, Le Creuset und viele mehr." },
       installazioni: { title: "Installationen — Ferramenta Mosoni", desc: "Holz- und Pelletöfen, vom Ferramenta-Mosoni-Team in ganz Ossola installiert — zertifizierte Installation und Abnahme." },
       storia: { title: "Über uns — Ferramenta Mosoni", desc: "Die Geschichte der Ferramenta Mosoni: seit 1917, vier Generationen in Domodossola." },
@@ -550,7 +528,6 @@ export const ui = {
   en: {
     nav: {
       home: "Home",
-      offerte: "Offers",
       prodotti: "Products",
       cataloghi: "Catalogues",
       installazioni: "Installations",
@@ -635,6 +612,7 @@ export const ui = {
         { year: "1990", title: "The specialisation", text: "In the 1980s it specialised in wood-heating products, selling goods imported from France. In the 1990s the business split: Mosoni Sport moved to Via Giovanni XXIII, while the hardware, stove and appliance shop continued its activity at Via Romita 20, in larger premises, where it is still located today." },
         { year: "Today", title: "The fourth generation", text: "At Via Romita 20, Ferramenta Mosoni Remigio srl is the go-to store for Domodossola and the province: La Nordica Extraflame and Rizzoli wood and pellet stoves, home and built-in appliances by Rex, Electrolux, AEG, Candy and La Germania, power and hand tools by Bosch, Makita and Ryobi, items for garden, home and kitchen, barbecues and small hardware." },
       ],
+      photoPlaceholder: "Store photos — coming soon",
       teamEyebrow: "The people",
       teamTitle: "The team",
       teamLead: "The people you meet in store every day.",
@@ -669,17 +647,6 @@ export const ui = {
       askWhatsapp: "Ask on WhatsApp",
     },
     offersPage: {
-      eyebrow: "Current promotions",
-      title: "Offers",
-      lead: "Special prices on a selection of products: lawn robots, tools, household goods and workwear. Offers valid while stocks last.",
-      specialsEyebrow: "Special selections",
-      specialsTitle: "Store highlights",
-      specials: [
-        { title: "Ooni Pizza Ovens", desc: "\"Our portable pizza ovens offer different options: from the aroma of wood-fired cooking to the convenience of gas, to the simplicity of electric power.\"", extra: "Available in store.", linkLabel: "Discover Ooni", link: "https://it.ooni.com" },
-        { title: "Fontana Wood-Fired Ovens", desc: "\"Light the taste.\" Italian-made wood-fired ovens for outdoor cooking like in a pizzeria.", linkLabel: "Discover Fontana Forni", link: "https://fontanaforni.com/it/" },
-        { title: "Victorinox Multi-tools", desc: "For life outdoors: the original Swiss Army knife and a complete range of kitchen and outdoor knives." },
-        { title: "Birra Ferrari Brewing Kit", desc: "Fancy homemade beer? Fermentation kits and accessories for your own craft beer.", linkLabel: "Watch the video", link: "https://youtu.be/EFhNJZJAMSQ" },
-      ],
       installNote: "In-store installation and service",
       productCta: "Ask for info",
       productMsg: "Hello, I'd like more information about this product: {url}",
@@ -784,12 +751,11 @@ export const ui = {
       servicesTitle: "Services",
       services: ["Technical service", "Key duplication", "Sharpening", "Stove installation"],
       facebook: "Follow us on Facebook",
-      navItems: ["Home", "Products", "Offers", "Catalogues", "Installations", "About us", "Contact & hours"],
+      navItems: ["Home", "Products", "Catalogues", "Installations", "About us", "Contact & hours"],
       privacy: "Privacy & Cookie Policy",
     },
     meta: {
       home: { title: "Ferramenta Mosoni — Hardware and tools in Domodossola since 1917", desc: "Ferramenta Mosoni Remigio srl: hardware, tools, wood and pellet stoves, home appliances and items for home and garden in Domodossola. Since 1917." },
-      offerte: { title: "Offers — Ferramenta Mosoni", desc: "Ferramenta Mosoni offers and promotions: Ambrogio lawn robots, tools, household goods and workwear." },
       cataloghi: { title: "Product catalogues — Ferramenta Mosoni", desc: "Suppliers' catalogues and price lists at Ferramenta Mosoni: La Nordica, Makita, Bosch, Ambrogio, Le Creuset and many more." },
       installazioni: { title: "Installations — Ferramenta Mosoni", desc: "Wood and pellet stoves installed by the Ferramenta Mosoni team across Ossola — certified installation and commissioning." },
       storia: { title: "About us — Ferramenta Mosoni", desc: "The story of Ferramenta Mosoni: since 1917, four generations in Domodossola." },
@@ -817,7 +783,6 @@ export const ui = {
   fr: {
     nav: {
       home: "Accueil",
-      offerte: "Offres",
       prodotti: "Produits",
       cataloghi: "Catalogues",
       installazioni: "Installations",
@@ -902,6 +867,7 @@ export const ui = {
         { year: "1990", title: "La spécialisation", text: "Dans les années 80, le magasin s'est spécialisé dans les articles de chauffage au bois en important des produits de France. Dans les années 90, l'entreprise s'est scindée : Mosoni Sport a déménagé via Giovanni XXIII, tandis que le magasin de quincaillerie, poêles et électroménager a poursuivi son activité via Romita 20, dans des locaux plus grands, où il se trouve encore aujourd'hui." },
         { year: "Aujourd'hui", title: "La quatrième génération", text: "Via Romita 20, la Ferramenta Mosoni Remigio srl est la référence pour Domodossola et sa province : poêles et thermopoêles La Nordica Extraflame et Rizzoli, électroménager encastrable Rex, Electrolux, AEG, Candy et La Germania, outils électriques et manuels Bosch, Makita et Ryobi, articles pour le jardin, la maison et la cuisine, barbecues et petite quincaillerie." },
       ],
+      photoPlaceholder: "Photos du magasin — bientôt disponibles",
       teamEyebrow: "Les personnes",
       teamTitle: "L'équipe",
       teamLead: "Les personnes que vous rencontrez chaque jour en magasin.",
@@ -936,17 +902,6 @@ export const ui = {
       askWhatsapp: "Demander sur WhatsApp",
     },
     offersPage: {
-      eyebrow: "Promotions en cours",
-      title: "Offres",
-      lead: "Prix spéciaux sur une sélection de produits : robots tondeuses, outillage, articles ménagers et vêtements de travail. Offres valables jusqu'à épuisement des stocks.",
-      specialsEyebrow: "Sélections spéciales",
-      specialsTitle: "Produits en vedette en magasin",
-      specials: [
-        { title: "Fours à pizza Ooni", desc: "\"Nos fours à pizza portables offrent plusieurs options : de l'arôme de la cuisson au bois à la praticité du gaz, jusqu'à la simplicité de l'alimentation électrique.\"", extra: "Disponibles en magasin.", linkLabel: "Découvrir Ooni", link: "https://it.ooni.com" },
-        { title: "Fours à bois Fontana", desc: "\"Allumez le goût.\" Fours à bois de fabrication italienne pour cuisiner en plein air comme en pizzeria.", linkLabel: "Découvrir Fontana Forni", link: "https://fontanaforni.com/it/" },
-        { title: "Couteaux Victorinox", desc: "Pour la vie en plein air : le couteau suisse original et une gamme complète de couteaux de cuisine et d'extérieur." },
-        { title: "Kit Birra Ferrari", desc: "Envie de bière maison ? Kits de fermentation et accessoires pour produire votre propre bière artisanale.", linkLabel: "Voir la vidéo", link: "https://youtu.be/EFhNJZJAMSQ" },
-      ],
       installNote: "Installation et assistance en magasin",
       productCta: "Demander des infos",
       productMsg: "Bonjour, je souhaiterais plus d'informations sur ce produit : {url}",
@@ -1051,12 +1006,11 @@ export const ui = {
       servicesTitle: "Services",
       services: ["Assistance technique", "Reproduction de clés", "Affûtage", "Installation de poêles"],
       facebook: "Suivez-nous sur Facebook",
-      navItems: ["Accueil", "Produits", "Offres", "Catalogues", "Installations", "Qui sommes-nous", "Contact & horaires"],
+      navItems: ["Accueil", "Produits", "Catalogues", "Installations", "Qui sommes-nous", "Contact & horaires"],
       privacy: "Confidentialité & Cookies",
     },
     meta: {
       home: { title: "Ferramenta Mosoni — Quincaillerie et outillage à Domodossola depuis 1917", desc: "Ferramenta Mosoni Remigio srl : quincaillerie, outillage, poêles à bois et à granulés, électroménager et articles pour la maison et le jardin à Domodossola. Depuis 1917." },
-      offerte: { title: "Offres — Ferramenta Mosoni", desc: "Offres et promotions de la Ferramenta Mosoni : robots tondeuses Ambrogio, outillage, articles ménagers et vêtements de travail." },
       cataloghi: { title: "Catalogues produits — Ferramenta Mosoni", desc: "Catalogues et tarifs des fournisseurs de Ferramenta Mosoni : La Nordica, Makita, Bosch, Ambrogio, Le Creuset et bien d'autres." },
       installazioni: { title: "Installations — Ferramenta Mosoni", desc: "Poêles à bois et à granulés installés par l'équipe Ferramenta Mosoni dans toute l'Ossola : installation et mise en service certifiées." },
       storia: { title: "Qui sommes-nous — Ferramenta Mosoni", desc: "L'histoire de la Ferramenta Mosoni : depuis 1917, quatre générations à Domodossola." },
