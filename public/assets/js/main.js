@@ -248,6 +248,17 @@ function initLightbox() {
   lb.querySelector(".lb-prev").addEventListener("click", () => go(-1));
   lb.querySelector(".lb-next").addEventListener("click", () => go(1));
   lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
+  /* swipe orizzontale per cambiare foto (touch) */
+  let swipeX = 0, swipeY = 0;
+  lb.addEventListener("touchstart", (e) => {
+    swipeX = e.touches[0].clientX;
+    swipeY = e.touches[0].clientY;
+  }, { passive: true });
+  lb.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - swipeX;
+    const dy = e.changedTouches[0].clientY - swipeY;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) go(dx < 0 ? 1 : -1);
+  }, { passive: true });
   document.addEventListener("keydown", (e) => {
     if (!lb.classList.contains("open")) return;
     if (e.key === "Escape") close();
