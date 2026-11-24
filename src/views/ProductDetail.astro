@@ -81,6 +81,11 @@ const breadcrumbSchema = {
     </nav>
 
     <div class="product-detail">
+      <header class="pd-head">
+        <span class="product-cat">{s.cats[p.cat]}{p.brand && <> · {p.brand}</>}</span>
+        <h1>{p.name}</h1>
+      </header>
+
       <div class="pd-media">
         <a class="pd-img" href={images[0]} data-lightbox aria-label={p.name}>
           <img src={images[0]} alt={p.name} loading="eager" fetchpriority="high" />
@@ -102,15 +107,25 @@ const breadcrumbSchema = {
       </div>
 
       <div class="pd-info">
-        <span class="product-cat">{s.cats[p.cat]}{p.brand && <> · {p.brand}</>}</span>
-        <h1>{p.name}</h1>
-        <span class={`stock-pill stock-${stockKey}`}>{stockLabel}</span>
-        <p class="pd-desc">{desc}</p>
-
         <div class="price-row pd-price">
           <span class="price">{fmt(p.price)}</span>
           {p.oldPrice && <span class="price-old">{fmt(p.oldPrice)}</span>}
         </div>
+        <span class={`stock-pill stock-${stockKey}`}>{stockLabel}</span>
+
+        <div class="pd-actions">
+          <a class="btn btn-primary" href={reserveUrl}>
+            {s.productsPage.reserve}
+            <Icon name="arrow" size={18} />
+          </a>
+          <a class="btn btn-whatsapp" href={waUrl} target="_blank" rel="noopener">
+            <Icon name="whatsapp" size={18} />
+            {s.productsPage.askWhatsapp}
+          </a>
+        </div>
+        <p class="product-note">{s.productsPage.reserveNote}</p>
+
+        {desc && <p class="pd-desc">{desc}</p>}
 
         {(p.brand || p.sku || p.barcode) && (
           <div class="pd-specs">
@@ -124,18 +139,6 @@ const breadcrumbSchema = {
         )}
 
         {p.cat === "giardino" && <div class="product-note">{s.offersPage.installNote}</div>}
-
-        <div class="pd-actions">
-          <a class="btn btn-primary" href={reserveUrl}>
-            {s.productsPage.reserve}
-            <Icon name="arrow" size={18} />
-          </a>
-          <a class="btn btn-whatsapp" href={waUrl} target="_blank" rel="noopener">
-            <Icon name="whatsapp" size={18} />
-            {s.productsPage.askWhatsapp}
-          </a>
-        </div>
-        <p class="product-note">{s.productsPage.reserveNote}</p>
       </div>
     </div>
   </div>

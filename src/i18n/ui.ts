@@ -90,7 +90,6 @@ export const ui = {
     storiaPage: {
       eyebrow: "Chi siamo",
       title: "La nostra storia",
-      lead: "Da Remigio Mosoni nel 1917 a oggi.",
       timelineEyebrow: "1917 → oggi",
       timelineTitle: "Cento anni di famiglia Mosoni",
       timeline: [
@@ -348,7 +347,6 @@ export const ui = {
     storiaPage: {
       eyebrow: "Über uns",
       title: "Unsere Geschichte",
-      lead: "Von Remigio Mosoni 1917 bis heute.",
       timelineEyebrow: "1917 → heute",
       timelineTitle: "Hundert Jahre Familie Mosoni",
       timeline: [
@@ -603,7 +601,6 @@ export const ui = {
     storiaPage: {
       eyebrow: "About us",
       title: "Our story",
-      lead: "From Remigio Mosoni in 1917 to today.",
       timelineEyebrow: "1917 → today",
       timelineTitle: "A hundred years of the Mosoni family",
       timeline: [
@@ -858,7 +855,6 @@ export const ui = {
     storiaPage: {
       eyebrow: "Qui sommes-nous",
       title: "Notre histoire",
-      lead: "De Remigio Mosoni en 1917 à aujourd'hui.",
       timelineEyebrow: "1917 → aujourd'hui",
       timelineTitle: "Cent ans de la famille Mosoni",
       timeline: [
