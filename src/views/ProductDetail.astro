@@ -90,10 +90,6 @@ const breadcrumbSchema = {
         <a class="pd-img" href={images[0]} data-lightbox aria-label={p.name}>
           <img src={images[0]} alt={p.name} loading="eager" fetchpriority="high" />
           <span class="g-zoom"><Icon name="zoom" size={18} /></span>
-          <div class="product-badges">
-            {pct && <span class="badge badge-discount">-{pct}%</span>}
-            {tagLabel && <span class={`badge badge-tag${p.tag === "new" ? " new" : ""}`}>{tagLabel}</span>}
-          </div>
         </a>
         {images.length > 1 && (
           <div class="pd-gallery">
@@ -111,7 +107,15 @@ const breadcrumbSchema = {
           <span class="price">{fmt(p.price)}</span>
           {p.oldPrice && <span class="price-old">{fmt(p.oldPrice)}</span>}
         </div>
-        <span class={`stock-pill stock-${stockKey}`}>{stockLabel}</span>
+        <div class="pd-meta">
+          <span class={`stock-pill stock-${stockKey}`}>{stockLabel}</span>
+          {(pct || tagLabel) && (
+            <div class="product-badges">
+              {pct && <span class="badge badge-discount">-{pct}%</span>}
+              {tagLabel && <span class={`badge badge-tag${p.tag === "new" ? " new" : ""}`}>{tagLabel}</span>}
+            </div>
+          )}
+        </div>
 
         <div class="pd-actions">
           <a class="btn btn-primary" href={reserveUrl}>
@@ -125,7 +129,12 @@ const breadcrumbSchema = {
         </div>
         <p class="product-note">{s.productsPage.reserveNote}</p>
 
-        {desc && <p class="pd-desc">{desc}</p>}
+        {desc && (
+          <div class="pd-section">
+            <h2 class="pd-section-title">{s.productsPage.descLabel}</h2>
+            <p class="pd-desc">{desc}</p>
+          </div>
+        )}
 
         {(p.brand || p.sku || p.barcode) && (
           <div class="pd-specs">
