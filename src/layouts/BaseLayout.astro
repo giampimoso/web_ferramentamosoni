@@ -1,9 +1,17 @@
 ---
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { languages, defaultLang, type Lang } from "../i18n/ui";
 import { href, type Route } from "../i18n/utils";
 import { CONTACT, GEO, HOURS } from "../data/site";
+
+const cssHash = createHash("sha256")
+  .update(readFileSync(resolve(process.cwd(), "public/assets/css/style.css")))
+  .digest("hex")
+  .slice(0, 8);
 
 interface Props {
   lang: Lang;
@@ -118,7 +126,7 @@ const localBusiness = {
   <link rel="preload" href="/assets/fonts/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css" />
-  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="stylesheet" href={`/assets/css/style.css?v=${cssHash}`} />
   <script defer src="/assets/js/lenis.min.js"></script>
   <link rel="icon" type="image/png" href="/images/smalllogo.png" />
 </head>
