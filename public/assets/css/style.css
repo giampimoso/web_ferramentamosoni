@@ -652,51 +652,116 @@ a.product-media { display: block; }
 .cat-prod img { width: 100%; height: 150px; object-fit: contain; margin-bottom: 0.7rem; }
 .cat-prod strong { font-size: 0.9rem; }
 
-/* ---------- Hub Marchi & Cataloghi (Proposta 1 + 3) ---------- */
-.cat-spotlight { padding-bottom: 3rem; }
-.spotlight-grid {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem;
+/* ---------- Hub Marchi & Cataloghi (Stile compatto mobile + Top Brand + EOL) ---------- */
+.top-brands-bar {
+  background: var(--surface); border-bottom: 1px solid var(--line);
+  padding: 1.25rem 0;
 }
-@media (max-width: 960px) { .spotlight-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 620px) { .spotlight-grid { grid-template-columns: 1fr; } }
+.tbb-head {
+  display: flex; align-items: center; gap: 0.45rem;
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--brand-2); margin-bottom: 0.85rem;
+}
+.tbb-strip {
+  display: flex; flex-wrap: wrap; gap: 0.65rem;
+}
+.tbb-chip {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  padding: 0.5rem 0.9rem; border-radius: var(--radius-sm);
+  background: var(--bg); border: 1px solid var(--line);
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.tbb-chip:hover {
+  border-color: var(--brand); transform: translateY(-2px); box-shadow: var(--shadow);
+}
+.tbb-chip img { height: 24px; max-width: 92px; width: auto; object-fit: contain; }
+.tbb-chip svg { color: var(--brand-2); flex-shrink: 0; }
+@media (max-width: 720px) {
+  .tbb-strip { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .tbb-strip::-webkit-scrollbar { display: none; }
+  .tbb-chip { flex-shrink: 0; }
+}
 
-.spotlight-card {
-  display: flex; flex-direction: column; gap: 0.85rem;
-  background: var(--surface); border: 1px solid var(--line);
-  border-radius: var(--radius); padding: 1.4rem;
-  box-shadow: 0 4px 16px rgba(15, 35, 48, 0.04);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+/* Righe accordion compatte: H3 dentro summary, badge pagina dedicata, descrizione SEO, Le Creuset EOL */
+.cat-group summary h3.cg-name,
+.cat-single h3.cg-name {
+  font-family: var(--font-body); font-weight: 700; font-size: 1.04rem; line-height: 1.25;
 }
-.spotlight-card:hover {
-  transform: translateY(-4px); box-shadow: var(--shadow-lg);
-  border-color: rgba(78, 158, 58, 0.45);
+.cg-has-page {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+  padding: 0.22rem 0.6rem; border-radius: 999px;
+  background: var(--brand-soft); color: var(--brand-2); flex-shrink: 0;
 }
-.spotlight-top { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; }
-.spotlight-logo {
-  height: 48px; min-width: 100px; max-width: 148px;
-  display: flex; align-items: center;
+.cg-has-page svg { color: var(--brand-2) !important; transform: none !important; }
+.cg-desc { color: var(--muted); font-size: 0.94rem; line-height: 1.55; margin-bottom: 1.1rem; max-width: 70ch; }
+.cg-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem;
+  margin-bottom: 1.25rem;
 }
-.spotlight-logo img { max-height: 44px; max-width: 140px; width: auto; object-fit: contain; }
-.spotlight-card h3 { font-size: 1.18rem; color: var(--ink); }
-.spotlight-card p { color: var(--muted); font-size: 0.92rem; line-height: 1.5; flex: 1; }
-.spotlight-cta {
+.cg-action-primary {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.5rem 0.95rem; border-radius: 999px;
+  background: var(--brand-soft); color: var(--brand-2);
+  font-size: 0.86rem; font-weight: 700; transition: background 0.2s, transform 0.2s;
+}
+.cg-action-primary:hover { background: #d6ecc9; transform: translateY(-1px); }
+.cg-action-secondary {
   display: inline-flex; align-items: center; gap: 0.4rem;
-  font-weight: 600; font-size: 0.9rem; color: var(--brand-2); margin-top: 0.2rem;
+  padding: 0.48rem 0.9rem; border-radius: 999px;
+  background: var(--azure-soft); color: var(--azure-2);
+  font-size: 0.85rem; font-weight: 600; transition: background 0.2s;
 }
-.spotlight-card:hover .spotlight-cta { gap: 0.65rem; }
+.cg-action-secondary:hover { background: #cfe4f4; }
 
-/* Barra sticky ricerca + pillole categoria */
+/* Le Creuset: opacità ridotta + simbolo informativo per fine vita */
+.cat-single-eol {
+  opacity: 0.6;
+  background: var(--bg);
+  border-style: dashed;
+}
+.cat-single-eol .cg-logo { filter: grayscale(0.65); }
+.cat-single-eol:hover {
+  opacity: 0.95;
+  background: #fffaf2;
+  border-color: #d99b4e;
+}
+.eol-pill {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-size: 0.78rem; font-weight: 700; color: #9c5611;
+  background: #f6e5c8; padding: 0.25rem 0.65rem; border-radius: 999px;
+  flex-shrink: 0;
+}
+.eol-pill svg { color: #b56515; }
+
+/* Ballarini in secondo piano */
+.cat-single-secondary,
+.cat-group-secondary { opacity: 0.8; background: var(--bg); }
+.cat-single-secondary:hover,
+.cat-group-secondary:hover { opacity: 1; }
+
+@media (max-width: 640px) {
+  .cat-group summary, .cat-single { gap: 0.75rem; padding: 0.85rem 1rem; flex-wrap: wrap; }
+  .cg-logo { height: 30px; max-width: 96px; }
+  .cs-label { display: none; }
+  .eol-pill { width: 100%; justify-content: center; order: 4; margin-top: 0.25rem; }
+}
+
+/* Barra ricerca + pillole categoria (non-sticky su mobile per non rubare spazio) */
 .cat-toolbar-wrap {
   position: sticky; top: 72px; z-index: 30;
-  background: rgba(245, 249, 246, 0.92); backdrop-filter: blur(12px);
-  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-  padding: 0.9rem 0;
+  background: rgba(245, 249, 246, 0.94); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  padding: 0.8rem 0;
 }
-.cat-toolbar { display: flex; flex-direction: column; gap: 0.75rem; }
+@media (max-width: 720px) {
+  .cat-toolbar-wrap { position: static; }
+}
+.cat-toolbar { display: flex; flex-direction: column; gap: 0.65rem; }
 .cat-search {
   display: flex; align-items: center; gap: 0.7rem;
   background: var(--surface); border: 1.5px solid var(--line);
-  border-radius: 999px; padding: 0.65rem 1.15rem;
+  border-radius: 999px; padding: 0.6rem 1.1rem;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 .cat-search:focus-within {
@@ -705,7 +770,7 @@ a.product-media { display: block; }
 .cat-search svg { color: var(--muted); flex-shrink: 0; }
 .cat-search input {
   width: 100%; border: 0; outline: 0; background: transparent;
-  font: inherit; font-size: 0.96rem; color: var(--ink);
+  font: inherit; font-size: 0.95rem; color: var(--ink);
 }
 .cat-pills {
   display: flex; flex-wrap: wrap; gap: 0.45rem;
@@ -716,13 +781,13 @@ a.product-media { display: block; }
 }
 .cat-pill {
   display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap;
-  padding: 0.48rem 0.95rem; border-radius: 999px;
+  padding: 0.45rem 0.9rem; border-radius: 999px;
   border: 1px solid var(--line); background: var(--surface);
-  color: var(--ink-2); font: inherit; font-size: 0.86rem; font-weight: 600;
+  color: var(--ink-2); font: inherit; font-size: 0.85rem; font-weight: 600;
   cursor: pointer; transition: all 0.2s ease;
 }
 .cat-pill span {
-  font-size: 0.76rem; padding: 0.08rem 0.45rem; border-radius: 999px;
+  font-size: 0.75rem; padding: 0.08rem 0.42rem; border-radius: 999px;
   background: var(--bg); color: var(--muted);
 }
 .cat-pill:hover { border-color: var(--brand); color: var(--brand-2); }

@@ -66,6 +66,8 @@ export interface CatBrand {
   products?: CatProduct[];
   /** se true, il marchio viene mostrato in secondo piano */
   secondary?: boolean;
+  /** se true, marchio non più distribuito: mostrato a opacità ridotta con rimando all'articolo */
+  discontinued?: boolean;
   /** se presente, genera automaticamente la pagina dedicata /marchi/<slug>/ */
   deep?: BrandDeepContent;
 }
@@ -512,7 +514,6 @@ export const CAT_GROUPS: CatGroup[] = [
       "Wood- and gas-fired pizza ovens, outdoor barbecues and Swiss cutlery selected in store in Domodossola.",
       "Fours à pizza au bois et au gaz, barbecues d'extérieur et coutellerie suisse sélectionnés en magasin à Domodossola."
     ),
-    leCreusetNotice: true,
     brands: [
       {
         slug: "fontana-forni",
@@ -598,6 +599,21 @@ export const CAT_GROUPS: CatGroup[] = [
         links: [
           { label: L("Forni per pizza Ooni", "Ooni Pizzaöfen entdecken", "Explore Ooni pizza ovens", "Découvrir les fours à pizza Ooni"), url: "https://it.ooni.com/collections/ovens", img: "/images/brands/ooni-forno.png" },
         ],
+      },
+      {
+        slug: "le-creuset",
+        name: "Le Creuset",
+        logo: "/images/brands/lecreuset-logo.png",
+        badge: "order",
+        discontinued: true,
+        desc: L(
+          "Non siamo più rivenditori Le Creuset: scopri perché il marchio non fornisce più molti negozi locali e le alternative in negozio.",
+          "Wir sind kein Le-Creuset-Händler mehr: Erfahren Sie warum und entdecken Sie unsere Alternativen im Laden.",
+          "We are no longer a Le Creuset dealer: read why the brand stopped supplying many local shops and see our in-store alternatives.",
+          "Nous ne sommes plus revendeur Le Creuset : découvrez pourquoi et nos alternatives en magasin."
+        ),
+        keywords: "le creuset cocotte ghisa pentola pentole smaltata rivenditore",
+        links: [],
       },
       {
         slug: "victorinox",

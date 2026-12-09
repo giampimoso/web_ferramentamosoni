@@ -8,7 +8,6 @@ import {
   CATALOG_FAQS,
   CATALOG_UI,
   FEATURED_BRANDS,
-  LE_CREUSET_ARTICLE,
 } from "../data/catalogs";
 import { CONTACT } from "../data/site";
 
@@ -16,11 +15,25 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = getUi(lang);
 const ui = CATALOG_UI.hub;
-const badges = CATALOG_UI.badges;
 
+const activeBrands = ALL_BRANDS.filter((b) => !b.discontinued);
 const origin = Astro.site ?? Astro.url;
 const pageUrl = new URL(href(lang, "cataloghi"), origin).toString();
 const waUrl = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(ui.waGenericMsg[lang])}`;
+
+const eolLabel = {
+  it: "Non più rivenditori · Scopri perché",
+  de: "Kein Händler mehr · Warum?",
+  en: "No longer a dealer · Read why",
+  fr: "Plus revendeur · Pourquoi ?",
+}[lang];
+
+const pagePillLabel = {
+  it: "Scheda",
+  de: "Profil",
+  en: "Guide",
+  fr: "Fiche",
+}[lang];
 
 /* ---------- SEO: JSON-LD CollectionPage + ItemList (Brand) + Breadcrumb + FAQ ---------- */
 const collectionSchema = {
@@ -31,8 +44,8 @@ const collectionSchema = {
   url: pageUrl,
   mainEntity: {
     "@type": "ItemList",
-    numberOfItems: ALL_BRANDS.length,
-    itemListElement: ALL_BRANDS.map((b, i) => ({
+    numberOfItems: activeBrands.length,
+    itemListElement: activeBrands.map((b, i) => ({
       "@type": "ListItem",
       position: i + 1,
       item: {
@@ -84,37 +97,25 @@ const faqSchema = {
   </div>
 </section>
 
-<!-- ============ TOP BRAND SPOTLIGHT (PROPOSTA 3) ============ -->
-<section class="section cat-spotlight">
+<!-- ============ STRIP COMPATTA TOP BRAND CON PAGINA DEDICATA ============ -->
+<section class="top-brands-bar">
   <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">{ui.spotlightEyebrow[lang]}</span>
-      <h2>{ui.spotlightTitle[lang]}</h2>
+    <div class="tbb-head">
+      <Icon name="award" size={16} />
+      <span>{ui.spotlightTitle[lang]}</span>
     </div>
-    <div class="spotlight-grid">
+    <div class="tbb-strip">
       {FEATURED_BRANDS.map((b) => (
-        <a class="spotlight-card reveal" href={brandHref(lang, b.slug)}>
-          <div class="spotlight-top">
-            {b.logo && (
-              <div class="spotlight-logo">
-                <img src={b.logo} alt={b.name} loading="lazy" />
-              </div>
-            )}
-            <span class={`bc-badge bc-badge-${b.badge}`}>{badges[b.badge][lang]}</span>
-          </div>
-          <h3>{b.name}</h3>
-          <p>{b.desc[lang]}</p>
-          <span class="spotlight-cta">
-            {ui.spotlightCta[lang]}
-            <Icon name="arrow" size={16} />
-          </span>
+        <a class="tbb-chip" href={brandHref(lang, b.slug)} title={b.name}>
+          {b.logo ? <img src={b.logo} alt={b.name} loading="eager" /> : <span>{b.name}</span>}
+          <Icon name="arrow" size={14} />
         </a>
       ))}
     </div>
   </div>
 </section>
 
-<!-- ============ BARRA RICERCA & FILTRI CATEGORIA (PROPOSTA 1) ============ -->
+<!-- ============ RICERCA & FILTRI COMPATTI ============ -->
 <div class="cat-toolbar-wrap" id="brand-hub">
   <div class="container">
     <div class="cat-toolbar">
@@ -129,11 +130,11 @@ const faqSchema = {
       </label>
       <div class="cat-pills" role="tablist" aria-label={ui.eyebrow[lang]}>
         <button class="cat-pill active" type="button" data-cat-filter="all">
-          {ui.allFilter[lang]} <span>{ALL_BRANDS.length}</span>
+          {ui.allFilter[lang]} <span>{activeBrands.length}</span>
         </button>
         {CAT_GROUPS.map((g) => (
           <button class="cat-pill" type="button" data-cat-filter={g.id}>
-            {g.shortTitle[lang]} <span>{g.brands.length}</span>
+            {g.shortTitle[lang]} <span>{g.brands.filter((b) => !b.discontinued).length}</span>
           </button>
         ))}
       </div>
@@ -141,11 +142,11 @@ const faqSchema = {
   </div>
 </div>
 
-<!-- ============ HUB MARCHI PER CATEGORIA ============ -->
+<!-- ============ CATALOGHI PER CATEGORIA (MENU A TENDINA COMPATTO) ============ -->
 <div id="brand-sections">
   {CAT_GROUPS.map((g, gi) => (
     <section
-      class={`section brand-cat-section${gi % 2 === 0 ? " section-alt" : ""}`}
+      class={`section${gi % 2 === 0 ? " section-alt" : ""}`}
       id={`cat-${g.id}`}
       data-cat-section={g.id}
     >
@@ -163,114 +164,136 @@ const faqSchema = {
           </a>
         )}
 
-        <div class="brand-grid">
-          {g.brands.map((b) => {
+        <div class="cat-groups">
+          {g.brands.map((b, bi) => {
             const searchBlob = `${b.name} ${b.desc[lang]} ${b.keywords} ${g.title[lang]}`.toLowerCase();
             const internalHref = b.internalLink?.productId
               ? productHref(lang, b.internalLink.productId)
               : b.internalLink?.route
                 ? href(lang, b.internalLink.route)
                 : null;
+
+            /* 1) Marchio a fine vita (es. Le Creuset): opacità ridotta + simbolo info → articolo */
+            if (b.discontinued) {
+              return (
+                <a
+                  class="cat-single cat-single-eol reveal"
+                  id={b.slug}
+                  href={leCreusetHref(lang)}
+                  data-brand-card
+                  data-cat={g.id}
+                  data-search={searchBlob}
+                >
+                  {b.logo ? <img class="cg-logo" src={b.logo} alt={b.name} loading="lazy" /> : <span class="cg-dot"></span>}
+                  <span class="cg-name">{b.name}</span>
+                  <span class="eol-pill">
+                    <Icon name="info" size={15} />
+                    <span>{eolLabel}</span>
+                  </span>
+                  <Icon name="arrow" size={16} />
+                </a>
+              );
+            }
+
+            /* 2) Marchio con più link, prodotti, o pagina dedicata → menu a tendina <details> */
+            if (b.links.length > 1 || b.products || b.deep || internalHref) {
+              return (
+                <details
+                  class={`cat-group reveal${b.secondary ? " cat-group-secondary" : ""}`}
+                  id={b.slug}
+                  open={gi === 0 && bi === 0}
+                  data-brand-card
+                  data-cat={g.id}
+                  data-search={searchBlob}
+                >
+                  <summary>
+                    {b.logo ? <img class="cg-logo" src={b.logo} alt={b.name} loading="lazy" /> : <span class="cg-dot"></span>}
+                    <h3 class="cg-name">{b.name}</h3>
+                    {b.deep && (
+                      <span class="cg-has-page" title={ui.spotlightCta[lang]}>
+                        <Icon name="award" size={14} />
+                        <span>{pagePillLabel}</span>
+                      </span>
+                    )}
+                    <Icon name="chevronL" size={18} />
+                  </summary>
+                  <div class="cg-body">
+                    <p class="cg-desc">{b.desc[lang]}</p>
+
+                    {(b.deep || internalHref) && (
+                      <div class="cg-actions">
+                        {b.deep && (
+                          <a class="cg-action-primary" href={brandHref(lang, b.slug)}>
+                            <Icon name="award" size={15} />
+                            {ui.spotlightCta[lang]}: {b.name}
+                            <Icon name="arrow" size={15} />
+                          </a>
+                        )}
+                        {internalHref && b.internalLink && (
+                          <a class="cg-action-secondary" href={internalHref}>
+                            <Icon name="tag" size={15} />
+                            {b.internalLink.label[lang]}
+                          </a>
+                        )}
+                      </div>
+                    )}
+
+                    {b.products && b.products.length > 0 && (
+                      <div class="cat-products">
+                        {b.products.map((p) => {
+                          const pHref = p.productId ? productHref(lang, p.productId) : (p.url ?? "#");
+                          const isExternal = !p.productId;
+                          return (
+                            <a
+                              class="cat-prod"
+                              href={pHref}
+                              target={isExternal ? "_blank" : undefined}
+                              rel={isExternal ? "noopener noreferrer" : undefined}
+                            >
+                              <img src={p.img} alt={p.name} loading="lazy" />
+                              <strong>{p.name}</strong>
+                            </a>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {b.links.length > 0 && (
+                      <div class="cat-links">
+                        {b.links.map((l) => (
+                          <a class="cat-link" href={l.url} target="_blank" rel="noopener noreferrer">
+                            {l.img && <img src={l.img} alt="" loading="lazy" />}
+                            <span>{l.label[lang]}</span>
+                            <Icon name="external" size={16} />
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </details>
+              );
+            }
+
+            /* 3) Marchio con un solo link → riga singola pulita */
             return (
-              <article
-                class={`brand-card reveal${b.products || b.links.length >= 4 ? " brand-card-wide" : ""}${b.secondary ? " brand-card-secondary" : ""}`}
+              <a
+                class={`cat-single reveal${b.secondary ? " cat-single-secondary" : ""}`}
                 id={b.slug}
+                href={b.links[0].url}
+                target="_blank"
+                rel="noopener noreferrer"
                 data-brand-card
                 data-cat={g.id}
                 data-search={searchBlob}
               >
-                <div class="bc-head">
-                  {b.logo ? (
-                    <div class="bc-logo-box">
-                      <img src={b.logo} alt={b.name} loading="lazy" />
-                    </div>
-                  ) : (
-                    <span class="cg-dot"></span>
-                  )}
-                  <div class="bc-title-wrap">
-                    <h3>
-                      {b.deep ? (
-                        <a href={brandHref(lang, b.slug)}>{b.name}</a>
-                      ) : (
-                        b.name
-                      )}
-                    </h3>
-                    <span class={`bc-badge bc-badge-${b.badge}`}>{badges[b.badge][lang]}</span>
-                  </div>
-                </div>
-
-                <p class="bc-desc">{b.desc[lang]}</p>
-
-                {b.products && b.products.length > 0 && (
-                  <div class="bc-products">
-                    {b.products.map((p) => {
-                      const pHref = p.productId ? productHref(lang, p.productId) : (p.url ?? "#");
-                      const isExternal = !p.productId;
-                      return (
-                        <a
-                          class="bc-prod"
-                          href={pHref}
-                          target={isExternal ? "_blank" : undefined}
-                          rel={isExternal ? "noopener noreferrer" : undefined}
-                        >
-                          <img src={p.img} alt={p.name} loading="lazy" />
-                          <strong>{p.name}</strong>
-                        </a>
-                      );
-                    })}
-                  </div>
-                )}
-
-                {b.links.length > 0 && (
-                  <div class={`bc-links${b.links.length >= 4 ? " bc-links-compact" : ""}`}>
-                    {b.links.map((l) => (
-                      <a class="bc-link" href={l.url} target="_blank" rel="noopener noreferrer">
-                        {l.img && <img src={l.img} alt="" loading="lazy" />}
-                        <span>{l.label[lang]}</span>
-                        <Icon name="external" size={15} />
-                      </a>
-                    ))}
-                  </div>
-                )}
-
-                {(b.deep || internalHref) && (
-                  <div class="bc-footer">
-                    {b.deep && (
-                      <a class="bc-action-primary" href={brandHref(lang, b.slug)}>
-                        {ui.brandPageLink[lang]}
-                        <Icon name="arrow" size={15} />
-                      </a>
-                    )}
-                    {internalHref && b.internalLink && (
-                      <a class="bc-action-secondary" href={internalHref}>
-                        <Icon name="tag" size={15} />
-                        {b.internalLink.label[lang]}
-                      </a>
-                    )}
-                  </div>
-                )}
-              </article>
+                {b.logo ? <img class="cg-logo" src={b.logo} alt={b.name} loading="lazy" /> : <span class="cg-dot"></span>}
+                <h3 class="cg-name">{b.name}</h3>
+                <span class="cs-label">{b.links[0].label[lang]}</span>
+                <Icon name="external" size={18} />
+              </a>
             );
           })}
         </div>
-
-        {g.leCreusetNotice && (
-          <aside
-            class="cat-notice reveal"
-            data-brand-card
-            data-cat={g.id}
-            data-search="le creuset cocotte ghisa pentola pentole smaltata rivenditore"
-          >
-            <div class="cat-notice-copy">
-              <strong>{LE_CREUSET_ARTICLE.banner.title[lang]}</strong>
-              <p>{LE_CREUSET_ARTICLE.banner.text[lang]}</p>
-            </div>
-            <a class="cat-notice-link" href={leCreusetHref(lang)}>
-              {LE_CREUSET_ARTICLE.banner.cta[lang]}
-              <Icon name="arrow" size={15} />
-            </a>
-          </aside>
-        )}
       </div>
     </section>
   ))}
@@ -338,9 +361,9 @@ const faqSchema = {
     var search = document.getElementById("brand-search");
     var pills = document.querySelectorAll("[data-cat-filter]");
     var sections = document.querySelectorAll("[data-cat-section]");
-    var cards = document.querySelectorAll("[data-brand-card]");
     var empty = document.getElementById("brand-empty");
     var resetBtn = document.getElementById("brand-reset");
+    var hub = document.getElementById("brand-hub");
     if (!search || !pills.length) return;
 
     var activeCat = "all";
@@ -369,8 +392,6 @@ const faqSchema = {
 
       if (empty) empty.hidden = totalVisible > 0;
     }
-
-    var hub = document.getElementById("brand-hub");
 
     pills.forEach(function (btn) {
       btn.addEventListener("click", function () {
