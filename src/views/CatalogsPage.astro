@@ -97,13 +97,39 @@ const faqSchema = {
   </div>
 </section>
 
-<!-- ============ STRIP COMPATTA TOP BRAND CON PAGINA DEDICATA ============ -->
-<section class="top-brands-bar">
+<!-- ============ STRIP COMPATTA TOP BRAND + LENTE RICERCA ============ -->
+<section class="top-brands-bar" id="brand-hub">
   <div class="container">
-    <div class="tbb-head">
-      <Icon name="award" size={16} />
-      <span>{ui.spotlightTitle[lang]}</span>
+    <div class="tbb-row">
+      <div class="tbb-head">
+        <Icon name="award" size={16} />
+        <span>{ui.spotlightTitle[lang]}</span>
+      </div>
+      <button
+        type="button"
+        class="cat-search-toggle"
+        id="brand-search-toggle"
+        aria-expanded="false"
+        aria-controls="brand-search-wrap"
+        aria-label={ui.searchPlaceholder[lang]}
+        title={ui.searchPlaceholder[lang]}
+      >
+        <Icon name="search" size={18} />
+      </button>
     </div>
+
+    <div class="cat-search-wrap" id="brand-search-wrap" hidden>
+      <label class="cat-search">
+        <Icon name="search" size={18} />
+        <input
+          type="search"
+          id="brand-search"
+          placeholder={ui.searchPlaceholder[lang]}
+          autocomplete="off"
+        />
+      </label>
+    </div>
+
     <div class="tbb-strip">
       {FEATURED_BRANDS.map((b) => (
         <a class="tbb-chip" href={brandHref(lang, b.slug)} title={b.name}>
@@ -114,33 +140,6 @@ const faqSchema = {
     </div>
   </div>
 </section>
-
-<!-- ============ RICERCA & FILTRI COMPATTI ============ -->
-<div class="cat-toolbar-wrap" id="brand-hub">
-  <div class="container">
-    <div class="cat-toolbar">
-      <label class="cat-search">
-        <Icon name="search" size={18} />
-        <input
-          type="search"
-          id="brand-search"
-          placeholder={ui.searchPlaceholder[lang]}
-          autocomplete="off"
-        />
-      </label>
-      <div class="cat-pills" role="tablist" aria-label={ui.eyebrow[lang]}>
-        <button class="cat-pill active" type="button" data-cat-filter="all">
-          {ui.allFilter[lang]} <span>{activeBrands.length}</span>
-        </button>
-        {CAT_GROUPS.map((g) => (
-          <button class="cat-pill" type="button" data-cat-filter={g.id}>
-            {g.shortTitle[lang]} <span>{g.brands.filter((b) => !b.discontinued).length}</span>
-          </button>
-        ))}
-      </div>
-    </div>
-  </div>
-</div>
 
 <!-- ============ CATALOGHI PER CATEGORIA (MENU A TENDINA COMPATTO) ============ -->
 <div id="brand-sections">
@@ -358,64 +357,61 @@ const faqSchema = {
 
 <script is:inline>
   (function () {
+    var toggle = document.getElementById("brand-search-toggle");
+    var wrap = document.getElementById("brand-search-wrap");
     var search = document.getElementById("brand-search");
-    var pills = document.querySelectorAll("[data-cat-filter]");
     var sections = document.querySelectorAll("[data-cat-section]");
     var empty = document.getElementById("brand-empty");
     var resetBtn = document.getElementById("brand-reset");
-    var hub = document.getElementById("brand-hub");
-    if (!search || !pills.length) return;
-
-    var activeCat = "all";
+    if (!toggle || !wrap || !search) return;
 
     function applyFilter() {
       var q = (search.value || "").trim().toLowerCase();
       var totalVisible = 0;
 
       sections.forEach(function (sec) {
-        var secCat = sec.getAttribute("data-cat-section");
-        var secMatches = activeCat === "all" || activeCat === secCat;
         var visibleInSec = 0;
-
         sec.querySelectorAll("[data-brand-card]").forEach(function (card) {
           var blob = card.getAttribute("data-search") || "";
-          var show = secMatches && (!q || blob.indexOf(q) !== -1);
+          var show = !q || blob.indexOf(q) !== -1;
           card.hidden = !show;
           if (show) {
             visibleInSec++;
             totalVisible++;
           }
         });
-
         sec.hidden = visibleInSec === 0;
       });
 
       if (empty) empty.hidden = totalVisible > 0;
     }
 
-    pills.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        activeCat = btn.getAttribute("data-cat-filter") || "all";
-        pills.forEach(function (p) {
-          p.classList.toggle("active", p === btn);
-        });
+    function setOpen(open) {
+      wrap.hidden = !open;
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.classList.toggle("active", open);
+      if (open) {
+        search.focus();
+      } else if (search.value) {
+        search.value = "";
         applyFilter();
-        if (hub && hub.getBoundingClientRect().top < 80) {
-          hub.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      });
+      }
+    }
+
+    toggle.addEventListener("click", function () {
+      setOpen(wrap.hidden);
     });
 
     search.addEventListener("input", applyFilter);
+    search.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") setOpen(false);
+    });
 
     if (resetBtn) {
       resetBtn.addEventListener("click", function () {
         search.value = "";
-        activeCat = "all";
-        pills.forEach(function (p) {
-          p.classList.toggle("active", p.getAttribute("data-cat-filter") === "all");
-        });
         applyFilter();
+        search.focus();
       });
     }
   })();
