@@ -157,20 +157,6 @@
       }
     },
     {
-      "id": "guanti-lavoro-6-paia",
-      "name": "Pacco 6 paia guanti",
-      "cat": "lavoro",
-      "price": 6,
-      "oldPrice": 12,
-      "img": "/images/guanti-lavoro.jpeg",
-      "desc": {
-        "it": "Guanti da lavoro multiuso, confezione convenienza.",
-        "de": "Mehrzweck-Arbeitshandschuhe im Vorteilspack.",
-        "en": "Multipurpose work gloves, value pack.",
-        "fr": "Gants de travail multiusages, lot économique."
-      }
-    },
-    {
       "id": "guanti-wileda-sensitive",
       "name": "12 Guanti piatti Wileda Sensitive",
       "cat": "casalinghi",
