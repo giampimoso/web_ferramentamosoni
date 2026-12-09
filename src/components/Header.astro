@@ -3,8 +3,8 @@ import { getUi, languages, langFlags, langNames, type Lang } from "../i18n/ui";
 import { href, type Route } from "../i18n/utils";
 import { CONTACT } from "../data/site";
 
-interface Props { lang: Lang; route: Route }
-const { lang, route } = Astro.props;
+interface Props { lang: Lang; route: Route; altUrls?: Record<Lang, string> }
+const { lang, route, altUrls } = Astro.props;
 const s = getUi(lang);
 
 const links: { route: Route; label: string }[] = [
@@ -33,7 +33,7 @@ const links: { route: Route; label: string }[] = [
     <div class="header-right">
       <div class="lang-switch">
         {Object.keys(languages).map((code) => (
-          <a href={href(code as Lang, route)} class={code === lang ? "current" : ""} hreflang={code} title={langNames[code as Lang]} aria-label={langNames[code as Lang]}>
+          <a href={altUrls ? altUrls[code as Lang] : href(code as Lang, route)} class={code === lang ? "current" : ""} hreflang={code} title={langNames[code as Lang]} aria-label={langNames[code as Lang]}>
             <img src={`/images/flags/${langFlags[code as Lang]}.svg`} alt="" width="20" height="15" loading="eager" />
           </a>
         ))}

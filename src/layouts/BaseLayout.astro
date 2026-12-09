@@ -12,17 +12,27 @@ interface Props {
   description: string;
   /** true su pagine da non indicizzare (404, admin) */
   noindex?: boolean;
+  /** URL alternativi per pagine dinamiche (/marchi/[slug], /prodotti/[id]) */
+  altUrls?: Record<Lang, string>;
+  /** Immagine Open Graph specifica per la pagina */
+  ogImage?: string;
 }
-const { lang, route, title, description, noindex = false } = Astro.props;
+const { lang, route, title, description, noindex = false, altUrls, ogImage: ogImageProp } = Astro.props;
 
 /* ---------- SEO: canonical, hreflang, Open Graph ---------- */
-const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString();
-const ogImage = new URL("/images/negozio.jpg", Astro.site ?? Astro.url).toString();
+const siteOrigin = Astro.site ?? Astro.url;
+const canonical = new URL(Astro.url.pathname, siteOrigin).toString();
+const ogImage = new URL(ogImageProp ?? "/images/negozio.jpg", siteOrigin).toString();
 const ogLocale = { it: "it_IT", de: "de_DE", en: "en_GB", fr: "fr_FR" } satisfies Record<Lang, string>;
-const altLinks = Object.keys(languages).map((code) => ({
-  code: code as Lang,
-  url: new URL(href(code as Lang, route), Astro.site ?? Astro.url).toString(),
-}));
+const altLinks = Object.keys(languages).map((code) => {
+  const c = code as Lang;
+  const path = altUrls ? altUrls[c] : href(c, route);
+  return {
+    code: c,
+    url: new URL(path, siteOrigin).toString(),
+  };
+});
+const xDefaultUrl = new URL(altUrls ? altUrls[defaultLang] : href(defaultLang, route), siteOrigin).toString();
 
 /* ---------- SEO: dati strutturati LocalBusiness ---------- */
 const DAYS = [
@@ -31,7 +41,7 @@ const DAYS = [
 const localBusiness = {
   "@context": "https://schema.org",
   "@type": "HardwareStore",
-  "@id": canonical,
+  "@id": new URL("/#business", siteOrigin).toString(),
   name: CONTACT.name,
   alternateName: "Ferramenta Mosoni",
   url: Astro.site?.toString() ?? Astro.url.origin,
@@ -82,7 +92,7 @@ const localBusiness = {
   {altLinks.map((l) => (
     <link rel="alternate" hreflang={l.code} href={l.url} />
   ))}
-  <link rel="alternate" hreflang="x-default" href={new URL(href(defaultLang, route), Astro.site ?? Astro.url).toString()} />
+  <link rel="alternate" hreflang="x-default" href={xDefaultUrl} />
 
   {/* Open Graph + Twitter Card */}
   <meta property="og:type" content="website" />
@@ -140,7 +150,7 @@ const localBusiness = {
     })();
   </script>
   */}
-  <Header lang={lang} route={route} />
+  <Header lang={lang} route={route} altUrls={altUrls} />
   <slot />
   <Footer lang={lang} />
   {/* Netlify Identity: serve solo dopo un login/invite/recovery (token nel

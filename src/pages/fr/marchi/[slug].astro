@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import BrandPage from "../../../views/BrandPage.astro";
+import { FEATURED_BRANDS } from "../../../data/catalogs";
+import { brandAltUrls } from "../../../i18n/utils";
+
+export function getStaticPaths() {
+  return FEATURED_BRANDS.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+const lang = "fr";
+const { brand } = Astro.props;
+---
+<BaseLayout
+  lang={lang}
+  route="cataloghi"
+  title={brand.deep.seoTitle[lang]}
+  description={brand.deep.seoDesc[lang]}
+  altUrls={brandAltUrls(brand.slug)}
+  ogImage={brand.deep.heroImg}
+>
+  <BrandPage brand={brand} lang={lang} />
+</BaseLayout>

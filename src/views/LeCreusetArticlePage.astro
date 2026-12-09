@@ -1,0 +1,125 @@
+---
+import { getUi, type Lang } from "../i18n/ui";
+import { brandHref, href, leCreusetHref } from "../i18n/utils";
+import Icon from "../components/Icon.astro";
+import { LE_CREUSET_ARTICLE } from "../data/catalogs";
+import { CONTACT } from "../data/site";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = getUi(lang);
+const a = LE_CREUSET_ARTICLE;
+
+const origin = Astro.site ?? Astro.url;
+const pageUrl = new URL(leCreusetHref(lang), origin).toString();
+const waUrl = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(
+  lang === "de"
+    ? "Hallo Ferramenta Mosoni, ich suche eine Alternative zu Le Creuset."
+    : lang === "en"
+      ? "Hello Ferramenta Mosoni, I'm looking for a cookware alternative to Le Creuset."
+      : lang === "fr"
+        ? "Bonjour Ferramenta Mosoni, je cherche une alternative de cuisine à Le Creuset."
+        : "Ciao Ferramenta Mosoni, cerco un'alternativa a Le Creuset nel vostro reparto cucina."
+)}`;
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: a.headline[lang],
+  description: a.seoDesc[lang],
+  url: pageUrl,
+  datePublished: "2026-12-09",
+  dateModified: "2026-12-09",
+  author: {
+    "@type": "Organization",
+    name: CONTACT.name,
+    url: origin.toString(),
+  },
+  publisher: {
+    "@type": "Organization",
+    name: CONTACT.name,
+    logo: {
+      "@type": "ImageObject",
+      url: new URL("/images/logo.png", origin).toString(),
+    },
+  },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: s.nav.home, item: new URL(href(lang, ""), origin).toString() },
+    { "@type": "ListItem", position: 2, name: s.nav.cataloghi, item: new URL(href(lang, "cataloghi"), origin).toString() },
+    { "@type": "ListItem", position: 3, name: "Le Creuset", item: pageUrl },
+  ],
+};
+
+const alternatives = [
+  { name: "Lagostina", logo: "/images/brands/lagostina.png", href: `${href(lang, "cataloghi")}#lagostina` },
+  { name: "Alessi", logo: "/images/brands/alessi.png", href: `${href(lang, "cataloghi")}#alessi` },
+  { name: "Bialetti", logo: "/images/brands/bialetti.png", href: `${href(lang, "cataloghi")}#bialetti` },
+  { name: "Victorinox", logo: "/images/brands/victorinox.svg", href: `${href(lang, "cataloghi")}#victorinox` },
+  { name: "Fontana Forni", logo: "/images/brands/fontana.svg", href: brandHref(lang, "fontana-forni") },
+  { name: "Ooni", logo: "/images/brands/ooni.png", href: `${href(lang, "cataloghi")}#ooni` },
+];
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+
+<section class="page-hero brand-hero">
+  <div class="container">
+    <nav class="brand-crumbs" aria-label="breadcrumb">
+      <a href={href(lang, "cataloghi")}>
+        <Icon name="chevronL" size={16} />
+        {a.backToCatalogs[lang]}
+      </a>
+    </nav>
+    <span class="eyebrow" style="color:#9cccec">{a.eyebrow[lang]}</span>
+    <h1 style="margin-top:0.6rem; max-width:22ch">{a.headline[lang]}</h1>
+    <p style="margin:1rem 0 0; max-width:64ch">{a.lead[lang]}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container article-wrap">
+    <article class="article-body">
+      {a.sections.map((sec) => (
+        <section class="article-sec reveal">
+          <h2>{sec.heading[lang]}</h2>
+          {sec.paragraphs.map((p) => (
+            <p>{p[lang]}</p>
+          ))}
+        </section>
+      ))}
+    </article>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{s.nav.cataloghi}</span>
+      <h2>{a.alternativesTitle[lang]}</h2>
+    </div>
+    <div class="other-brands-grid">
+      {alternatives.map((alt) => (
+        <a class="other-brand-pill reveal" href={alt.href}>
+          <img src={alt.logo} alt={alt.name} loading="lazy" />
+          <span>{alt.name}</span>
+          <Icon name="arrow" size={15} />
+        </a>
+      ))}
+    </div>
+    <div class="brand-empty-actions" style="margin-top:2.2rem">
+      <a class="btn btn-whatsapp" href={waUrl} target="_blank" rel="noopener">
+        <Icon name="whatsapp" size={18} />
+        {a.askAdvice[lang]}
+      </a>
+      <a class="btn btn-outline" href={href(lang, "cataloghi")}>
+        {a.backToCatalogs[lang]}
+      </a>
+    </div>
+  </div>
+</section>

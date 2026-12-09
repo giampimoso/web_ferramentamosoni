@@ -1,0 +1,212 @@
+---
+import { getCollection } from "astro:content";
+import { getUi, type Lang } from "../i18n/ui";
+import { brandHref, href } from "../i18n/utils";
+import Icon from "../components/Icon.astro";
+import ProductCard from "../components/ProductCard.astro";
+import {
+  CATALOG_UI,
+  FEATURED_BRANDS,
+  type BrandDeepContent,
+  type CatBrand,
+  type LocalizedText,
+} from "../data/catalogs";
+import { CONTACT } from "../data/site";
+
+interface Props {
+  brand: CatBrand & { deep: BrandDeepContent; groupId: string; groupTitle: LocalizedText };
+  lang: Lang;
+}
+const { brand, lang } = Astro.props;
+const d = brand.deep;
+const s = getUi(lang);
+const ui = CATALOG_UI.brandPage;
+const badges = CATALOG_UI.badges;
+
+const allProducts = await getCollection("products");
+const brandProducts = d.productIds
+  ? allProducts.filter((p) => d.productIds!.includes(p.id))
+  : [];
+
+const otherBrands = FEATURED_BRANDS.filter((b) => b.slug !== brand.slug);
+
+const origin = Astro.site ?? Astro.url;
+const pageUrl = new URL(brandHref(lang, brand.slug), origin).toString();
+const waText = encodeURIComponent(ui.waBrandMsg[lang].replace("{brand}", brand.name));
+const waUrl = `https://wa.me/${CONTACT.whatsapp}?text=${waText}`;
+
+/* ---------- SEO: WebPage + Brand + BreadcrumbList ---------- */
+const brandSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: d.seoTitle[lang],
+  description: d.seoDesc[lang],
+  url: pageUrl,
+  mainEntity: {
+    "@type": "Brand",
+    name: brand.name,
+    description: brand.desc[lang],
+    ...(brand.logo ? { logo: new URL(brand.logo, origin).toString() } : {}),
+  },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: s.nav.home, item: new URL(href(lang, ""), origin).toString() },
+    { "@type": "ListItem", position: 2, name: s.nav.cataloghi, item: new URL(href(lang, "cataloghi"), origin).toString() },
+    { "@type": "ListItem", position: 3, name: brand.name, item: pageUrl },
+  ],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(brandSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+
+<!-- ============ HERO MARCHIO ============ -->
+<section class="page-hero brand-hero">
+  <div class="container">
+    <nav class="brand-crumbs" aria-label="breadcrumb">
+      <a href={href(lang, "cataloghi")}>
+        <Icon name="chevronL" size={16} />
+        {ui.backToCatalogs[lang]}
+      </a>
+    </nav>
+    <div class="brand-hero-grid">
+      <div class="brand-hero-copy">
+        <div class="brand-hero-meta">
+          {brand.logo && (
+            <div class="brand-hero-logo">
+              <img src={brand.logo} alt={brand.name} loading="eager" />
+            </div>
+          )}
+          <span class={`bc-badge bc-badge-${brand.badge}`}>{badges[brand.badge][lang]}</span>
+        </div>
+        <h1>{d.headline[lang]}</h1>
+        <p>{d.subheadline[lang]}</p>
+        <div class="brand-hero-actions">
+          <a class="btn btn-whatsapp" href={waUrl} target="_blank" rel="noopener">
+            <Icon name="whatsapp" size={18} />
+            {ui.askWa[lang]}
+          </a>
+          <a class="btn btn-ghost" href={href(lang, "contatti")}>
+            {ui.requestQuote[lang]}
+          </a>
+        </div>
+      </div>
+      <div class="brand-hero-media">
+        <img src={d.heroImg} alt={d.headline[lang]} loading="eager" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTENUTO SEO LOCALE + VANTAGGI ============ -->
+<section class="section">
+  <div class="container brand-story-grid">
+    <div class="brand-story-text reveal">
+      <span class="eyebrow">{brand.groupTitle[lang]}</span>
+      <h2>{ui.whyTitle[lang]}</h2>
+      {d.paragraphs.map((p) => (
+        <p>{p[lang]}</p>
+      ))}
+      {d.relatedRoute && (
+        <div style="margin-top:1.5rem">
+          <a class="btn btn-outline" href={href(lang, d.relatedRoute.route)}>
+            {d.relatedRoute.label[lang]}
+            <Icon name="arrow" size={18} />
+          </a>
+        </div>
+      )}
+    </div>
+
+    <aside class="brand-highlights-card reveal">
+      <div class="bh-head">
+        <Icon name="award" size={22} />
+        <strong>{brand.name} · Domodossola</strong>
+      </div>
+      <ul class="check-list">
+        {d.highlights.map((h) => (
+          <li>
+            <Icon name="check" size={20} />
+            <span>{h[lang]}</span>
+          </li>
+        ))}
+      </ul>
+      {d.contoTermico && (
+        <a
+          class="bh-incentive"
+          href="https://www.lanordica-extraflame.com/it/risparmio/conto-termico/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img src="/images/brands/conto-termico.png" alt="Conto Termico" loading="lazy" />
+          <span>Conto Termico</span>
+          <Icon name="external" size={15} />
+        </a>
+      )}
+    </aside>
+  </div>
+</section>
+
+<!-- ============ PRODOTTI IN OFFERTA IN NEGOZIO (es. Ambrogio) ============ -->
+{brandProducts.length > 0 && (
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">{s.featured.eyebrow}</span>
+        <h2>{ui.inStoreOffersTitle[lang]}</h2>
+      </div>
+      <div class="grid grid-4">
+        {brandProducts.map((p) => <ProductCard product={p} lang={lang} />)}
+      </div>
+    </div>
+  </section>
+)}
+
+<!-- ============ CATALOGHI & LINEE UFFICIALI ============ -->
+{brand.links.length > 0 && (
+  <section class={`section${brandProducts.length === 0 ? " section-alt" : ""}`}>
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">{brand.name}</span>
+        <h2>{ui.catalogsTitle[lang]}</h2>
+      </div>
+      <div class="cat-links">
+        {brand.links.map((l) => (
+          <a class="cat-link reveal" href={l.url} target="_blank" rel="noopener noreferrer">
+            {l.img && <img src={l.img} alt={l.label[lang]} loading="lazy" />}
+            <span>{l.label[lang]}</span>
+            <Icon name="external" size={16} />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<!-- ============ ALTRI TOP BRAND (INTERNAL LINKING SEO) ============ -->
+<section class={`section${brandProducts.length > 0 ? " section-alt" : ""}`}>
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{CATALOG_UI.hub.spotlightEyebrow[lang]}</span>
+      <h2>{ui.otherBrandsTitle[lang]}</h2>
+    </div>
+    <div class="other-brands-grid">
+      {otherBrands.map((b) => (
+        <a class="other-brand-pill reveal" href={brandHref(lang, b.slug)}>
+          {b.logo && <img src={b.logo} alt={b.name} loading="lazy" />}
+          <span>{b.name}</span>
+          <Icon name="arrow" size={15} />
+        </a>
+      ))}
+    </div>
+    <div style="text-align:center; margin-top:2rem" class="reveal">
+      <a class="btn btn-outline" href={href(lang, "cataloghi")}>
+        {ui.backToCatalogs[lang]}
+        <Icon name="arrow" size={18} />
+      </a>
+    </div>
+  </div>
+</section>

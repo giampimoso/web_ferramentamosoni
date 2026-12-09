@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import LeCreusetArticlePage from "../../views/LeCreusetArticlePage.astro";
+import { LE_CREUSET_ARTICLE } from "../../data/catalogs";
+import { leCreusetAltUrls } from "../../i18n/utils";
+
+const lang = "fr";
+---
+<BaseLayout
+  lang={lang}
+  route="cataloghi"
+  title={LE_CREUSET_ARTICLE.seoTitle[lang]}
+  description={LE_CREUSET_ARTICLE.seoDesc[lang]}
+  altUrls={leCreusetAltUrls()}
+>
+  <LeCreusetArticlePage lang={lang} />
+</BaseLayout>

@@ -1,97 +1,401 @@
 ---
 import { getUi, type Lang } from "../i18n/ui";
-import { href } from "../i18n/utils";
+import { brandHref, href, leCreusetHref, productHref } from "../i18n/utils";
 import Icon from "../components/Icon.astro";
-import { CAT_GROUPS } from "../data/catalogs";
+import {
+  ALL_BRANDS,
+  CAT_GROUPS,
+  CATALOG_FAQS,
+  CATALOG_UI,
+  FEATURED_BRANDS,
+  LE_CREUSET_ARTICLE,
+} from "../data/catalogs";
+import { CONTACT } from "../data/site";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = getUi(lang);
+const ui = CATALOG_UI.hub;
+const badges = CATALOG_UI.badges;
+
+const origin = Astro.site ?? Astro.url;
+const pageUrl = new URL(href(lang, "cataloghi"), origin).toString();
+const waUrl = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(ui.waGenericMsg[lang])}`;
+
+/* ---------- SEO: JSON-LD CollectionPage + ItemList (Brand) + Breadcrumb + FAQ ---------- */
+const collectionSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: ui.title[lang],
+  description: ui.lead[lang],
+  url: pageUrl,
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: ALL_BRANDS.length,
+    itemListElement: ALL_BRANDS.map((b, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "Brand",
+        name: b.name,
+        description: b.desc[lang],
+        url: b.deep
+          ? new URL(brandHref(lang, b.slug), origin).toString()
+          : `${pageUrl}#${b.slug}`,
+        ...(b.logo ? { logo: new URL(b.logo, origin).toString() } : {}),
+      },
+    })),
+  },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: s.nav.home, item: new URL(href(lang, ""), origin).toString() },
+    { "@type": "ListItem", position: 2, name: s.nav.cataloghi, item: pageUrl },
+  ],
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: CATALOG_FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.q[lang],
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: f.a[lang],
+    },
+  })),
+};
 ---
 
+<script type="application/ld+json" set:html={JSON.stringify(collectionSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+<!-- ============ HERO ============ -->
 <section class="page-hero">
   <div class="container">
-    <span class="eyebrow" style="color:#9cccec">{s.catalogsPage.eyebrow}</span>
-    <h1>{s.catalogsPage.title}</h1>
-    <p>{s.catalogsPage.lead}</p>
+    <span class="eyebrow" style="color:#9cccec">{ui.eyebrow[lang]}</span>
+    <h1>{ui.title[lang]}</h1>
+    <p>{ui.lead[lang]}</p>
   </div>
 </section>
 
-<!-- ============ CATALOGHI PER CATEGORIA ============ -->
-{CAT_GROUPS.map((g, gi) => (
-  <section class={`section${gi % 2 === 1 ? " section-alt" : ""}`}>
-    <div class="container">
-      <div class="section-head reveal">
-        <h2>{g.title[lang]}</h2>
-      </div>
-
-      {g.banner && (
-        <a class="cat-banner reveal" href={g.banner.url} target="_blank" rel="noopener">
-          {g.banner.img && <img src={g.banner.img} alt={g.banner.label[lang]} loading="lazy" />}
-          <strong>{g.banner.label[lang]}</strong>
-          <Icon name="external" size={18} />
+<!-- ============ TOP BRAND SPOTLIGHT (PROPOSTA 3) ============ -->
+<section class="section cat-spotlight">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{ui.spotlightEyebrow[lang]}</span>
+      <h2>{ui.spotlightTitle[lang]}</h2>
+    </div>
+    <div class="spotlight-grid">
+      {FEATURED_BRANDS.map((b) => (
+        <a class="spotlight-card reveal" href={brandHref(lang, b.slug)}>
+          <div class="spotlight-top">
+            {b.logo && (
+              <div class="spotlight-logo">
+                <img src={b.logo} alt={b.name} loading="lazy" />
+              </div>
+            )}
+            <span class={`bc-badge bc-badge-${b.badge}`}>{badges[b.badge][lang]}</span>
+          </div>
+          <h3>{b.name}</h3>
+          <p>{b.desc[lang]}</p>
+          <span class="spotlight-cta">
+            {ui.spotlightCta[lang]}
+            <Icon name="arrow" size={16} />
+          </span>
         </a>
-      )}
+      ))}
+    </div>
+  </div>
+</section>
 
-      <div class="cat-groups">
-        {g.brands.map((b, bi) => (
-          b.links.length === 0 ? (
-            <div class="cat-single reveal">
-              {b.logo ? <img class="cg-logo" src={b.logo} alt={b.name} loading="lazy" /> : <span class="cg-dot"></span>}
-              <span class="cg-name">{b.name}</span>
-            </div>
-          ) : (b.links.length > 1 || b.products) ? (
-            <details class="cat-group reveal" open={g.openFirst && bi === 0}>
-              <summary>
-                {b.logo ? <img class="cg-logo" src={b.logo} alt={b.name} loading="lazy" /> : <span class="cg-dot"></span>}
-                <span class="cg-name">{b.name}</span>
-                <Icon name="chevronL" size={18} />
-              </summary>
-              <div class="cg-body">
-                {b.products && (
-                  <div class="cat-products">
-                    {b.products.map((p) => (
-                      <a class="cat-prod" href={p.url} target="_blank" rel="noopener">
-                        <img src={p.img} alt={p.name} loading="lazy" />
-                        <strong>{p.name}</strong>
+<!-- ============ BARRA RICERCA & FILTRI CATEGORIA (PROPOSTA 1) ============ -->
+<div class="cat-toolbar-wrap" id="brand-hub">
+  <div class="container">
+    <div class="cat-toolbar">
+      <label class="cat-search">
+        <Icon name="search" size={18} />
+        <input
+          type="search"
+          id="brand-search"
+          placeholder={ui.searchPlaceholder[lang]}
+          autocomplete="off"
+        />
+      </label>
+      <div class="cat-pills" role="tablist" aria-label={ui.eyebrow[lang]}>
+        <button class="cat-pill active" type="button" data-cat-filter="all">
+          {ui.allFilter[lang]} <span>{ALL_BRANDS.length}</span>
+        </button>
+        {CAT_GROUPS.map((g) => (
+          <button class="cat-pill" type="button" data-cat-filter={g.id}>
+            {g.shortTitle[lang]} <span>{g.brands.length}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HUB MARCHI PER CATEGORIA ============ -->
+<div id="brand-sections">
+  {CAT_GROUPS.map((g, gi) => (
+    <section
+      class={`section brand-cat-section${gi % 2 === 0 ? " section-alt" : ""}`}
+      id={`cat-${g.id}`}
+      data-cat-section={g.id}
+    >
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>{g.title[lang]}</h2>
+          <p class="lead">{g.intro[lang]}</p>
+        </div>
+
+        {g.banner && (
+          <a class="cat-banner reveal" href={g.banner.url} target="_blank" rel="noopener noreferrer">
+            {g.banner.img && <img src={g.banner.img} alt={g.banner.label[lang]} loading="lazy" />}
+            <strong>{g.banner.label[lang]}</strong>
+            <Icon name="external" size={18} />
+          </a>
+        )}
+
+        <div class="brand-grid">
+          {g.brands.map((b) => {
+            const searchBlob = `${b.name} ${b.desc[lang]} ${b.keywords} ${g.title[lang]}`.toLowerCase();
+            const internalHref = b.internalLink?.productId
+              ? productHref(lang, b.internalLink.productId)
+              : b.internalLink?.route
+                ? href(lang, b.internalLink.route)
+                : null;
+            return (
+              <article
+                class={`brand-card reveal${b.products || b.links.length >= 4 ? " brand-card-wide" : ""}${b.secondary ? " brand-card-secondary" : ""}`}
+                id={b.slug}
+                data-brand-card
+                data-cat={g.id}
+                data-search={searchBlob}
+              >
+                <div class="bc-head">
+                  {b.logo ? (
+                    <div class="bc-logo-box">
+                      <img src={b.logo} alt={b.name} loading="lazy" />
+                    </div>
+                  ) : (
+                    <span class="cg-dot"></span>
+                  )}
+                  <div class="bc-title-wrap">
+                    <h3>
+                      {b.deep ? (
+                        <a href={brandHref(lang, b.slug)}>{b.name}</a>
+                      ) : (
+                        b.name
+                      )}
+                    </h3>
+                    <span class={`bc-badge bc-badge-${b.badge}`}>{badges[b.badge][lang]}</span>
+                  </div>
+                </div>
+
+                <p class="bc-desc">{b.desc[lang]}</p>
+
+                {b.products && b.products.length > 0 && (
+                  <div class="bc-products">
+                    {b.products.map((p) => {
+                      const pHref = p.productId ? productHref(lang, p.productId) : (p.url ?? "#");
+                      const isExternal = !p.productId;
+                      return (
+                        <a
+                          class="bc-prod"
+                          href={pHref}
+                          target={isExternal ? "_blank" : undefined}
+                          rel={isExternal ? "noopener noreferrer" : undefined}
+                        >
+                          <img src={p.img} alt={p.name} loading="lazy" />
+                          <strong>{p.name}</strong>
+                        </a>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {b.links.length > 0 && (
+                  <div class={`bc-links${b.links.length >= 4 ? " bc-links-compact" : ""}`}>
+                    {b.links.map((l) => (
+                      <a class="bc-link" href={l.url} target="_blank" rel="noopener noreferrer">
+                        {l.img && <img src={l.img} alt="" loading="lazy" />}
+                        <span>{l.label[lang]}</span>
+                        <Icon name="external" size={15} />
                       </a>
                     ))}
                   </div>
                 )}
-                <div class="cat-links">
-                  {b.links.map((l) => (
-                    <a class="cat-link" href={l.url} target="_blank" rel="noopener">
-                      {l.img && <img src={l.img} alt="" loading="lazy" />}
-                      <span>{l.label[lang]}</span>
-                      <Icon name="external" size={16} />
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </details>
-          ) : (
-            <a class="cat-single reveal" href={b.links[0].url} target="_blank" rel="noopener">
-              {b.logo ? <img class="cg-logo" src={b.logo} alt={b.name} loading="lazy" /> : <span class="cg-dot"></span>}
-              <span class="cg-name">{b.name}</span>
-              <span class="cs-label">{b.links[0].label[lang]}</span>
-              <Icon name="external" size={18} />
-            </a>
-          )
-        ))}
-      </div>
-    </div>
-  </section>
-))}
 
-<!-- ============ ALTRI MARCHI (CTA) ============ -->
-<section class="section section-alt">
+                {(b.deep || internalHref) && (
+                  <div class="bc-footer">
+                    {b.deep && (
+                      <a class="bc-action-primary" href={brandHref(lang, b.slug)}>
+                        {ui.brandPageLink[lang]}
+                        <Icon name="arrow" size={15} />
+                      </a>
+                    )}
+                    {internalHref && b.internalLink && (
+                      <a class="bc-action-secondary" href={internalHref}>
+                        <Icon name="tag" size={15} />
+                        {b.internalLink.label[lang]}
+                      </a>
+                    )}
+                  </div>
+                )}
+              </article>
+            );
+          })}
+        </div>
+
+        {g.leCreusetNotice && (
+          <aside
+            class="cat-notice reveal"
+            data-brand-card
+            data-cat={g.id}
+            data-search="le creuset cocotte ghisa pentola pentole smaltata rivenditore"
+          >
+            <div class="cat-notice-copy">
+              <strong>{LE_CREUSET_ARTICLE.banner.title[lang]}</strong>
+              <p>{LE_CREUSET_ARTICLE.banner.text[lang]}</p>
+            </div>
+            <a class="cat-notice-link" href={leCreusetHref(lang)}>
+              {LE_CREUSET_ARTICLE.banner.cta[lang]}
+              <Icon name="arrow" size={15} />
+            </a>
+          </aside>
+        )}
+      </div>
+    </section>
+  ))}
+</div>
+
+<!-- ============ NESSUN RISULTATO (RICERCA) ============ -->
+<section class="section" id="brand-empty" hidden>
   <div class="container">
-    <div class="reveal" style="text-align:center">
-      <p class="lead" style="margin-inline:auto">
-        {s.catalogsPage.moreBrands}{" "}
-        <a href={href(lang, "contatti")} style="color:var(--brand-2); font-weight:600">{s.catalogsPage.moreBrandsCta}</a>{" "}
-        {s.catalogsPage.moreBrandsSuffix}
-      </p>
+    <div class="brand-empty-box">
+      <h3>{ui.noResultsTitle[lang]}</h3>
+      <p class="lead" style="margin-inline:auto">{ui.noResultsText[lang]}</p>
+      <div class="brand-empty-actions">
+        <button class="btn btn-outline" type="button" id="brand-reset">{ui.resetFilter[lang]}</button>
+        <a class="btn btn-whatsapp" href={waUrl} target="_blank" rel="noopener">
+          <Icon name="whatsapp" size={18} />
+          {ui.ctaWa[lang]}
+        </a>
+      </div>
     </div>
   </div>
 </section>
+
+<!-- ============ FAQ SEO ============ -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{ui.faqEyebrow[lang]}</span>
+      <h2>{ui.faqTitle[lang]}</h2>
+    </div>
+    <div class="faq-list">
+      {CATALOG_FAQS.map((f, idx) => (
+        <details class="faq-item reveal" open={idx === 0}>
+          <summary>
+            <span>{f.q[lang]}</span>
+            <Icon name="chevronL" size={18} />
+          </summary>
+          <p>{f.a[lang]}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINALE ============ -->
+<section class="section">
+  <div class="container">
+    <div class="cta-banner reveal">
+      <div>
+        <h2>{ui.ctaTitle[lang]}</h2>
+        <p>{ui.ctaLead[lang]}</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-whatsapp" href={waUrl} target="_blank" rel="noopener">
+          <Icon name="whatsapp" size={18} />
+          {ui.ctaWa[lang]}
+        </a>
+        <a class="btn btn-ghost" href={href(lang, "contatti")}>{ui.ctaContact[lang]}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var search = document.getElementById("brand-search");
+    var pills = document.querySelectorAll("[data-cat-filter]");
+    var sections = document.querySelectorAll("[data-cat-section]");
+    var cards = document.querySelectorAll("[data-brand-card]");
+    var empty = document.getElementById("brand-empty");
+    var resetBtn = document.getElementById("brand-reset");
+    if (!search || !pills.length) return;
+
+    var activeCat = "all";
+
+    function applyFilter() {
+      var q = (search.value || "").trim().toLowerCase();
+      var totalVisible = 0;
+
+      sections.forEach(function (sec) {
+        var secCat = sec.getAttribute("data-cat-section");
+        var secMatches = activeCat === "all" || activeCat === secCat;
+        var visibleInSec = 0;
+
+        sec.querySelectorAll("[data-brand-card]").forEach(function (card) {
+          var blob = card.getAttribute("data-search") || "";
+          var show = secMatches && (!q || blob.indexOf(q) !== -1);
+          card.hidden = !show;
+          if (show) {
+            visibleInSec++;
+            totalVisible++;
+          }
+        });
+
+        sec.hidden = visibleInSec === 0;
+      });
+
+      if (empty) empty.hidden = totalVisible > 0;
+    }
+
+    var hub = document.getElementById("brand-hub");
+
+    pills.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activeCat = btn.getAttribute("data-cat-filter") || "all";
+        pills.forEach(function (p) {
+          p.classList.toggle("active", p === btn);
+        });
+        applyFilter();
+        if (hub && hub.getBoundingClientRect().top < 80) {
+          hub.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+
+    search.addEventListener("input", applyFilter);
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        search.value = "";
+        activeCat = "all";
+        pills.forEach(function (p) {
+          p.classList.toggle("active", p.getAttribute("data-cat-filter") === "all");
+        });
+        applyFilter();
+      });
+    }
+  })();
+</script>
