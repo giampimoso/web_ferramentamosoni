@@ -4,6 +4,7 @@ import { href } from "../i18n/utils";
 import { CONTACT } from "../data/site";
 import Icon from "../components/Icon.astro";
 import HoursTable from "../components/HoursTable.astro";
+import MapConsent from "../components/MapConsent.astro";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -57,12 +58,7 @@ const s = getUi(lang);
         </div>
       </div>
 
-      <div class="map-frame reveal">
-        <iframe
-          title={`Mappa — ${CONTACT.name}, ${CONTACT.address}`}
-          src={`https://www.google.com/maps?q=${CONTACT.mapsQuery}&hl=${lang}&z=16&output=embed`}
-          loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
+      <MapConsent lang={lang} />
     </div>
 
     <div>

@@ -35,6 +35,12 @@ const pageUrl = new URL(brandHref(lang, brand.slug), origin).toString();
 const waText = encodeURIComponent(ui.waBrandMsg[lang].replace("{brand}", brand.name));
 const waUrl = `https://wa.me/${CONTACT.whatsapp}?text=${waText}`;
 
+const heroAltText = d.heroAlt ? d.heroAlt[lang] : `${brand.name} — Ferramenta Mosoni, Domodossola`;
+const heroFitClass =
+  d.heroFit === "contain" ? " brand-hero-media-contain" :
+  d.heroFit === "containDark" ? " brand-hero-media-dark" : "";
+const ctaTitle = ui.ctaTitle[lang].replace("{brand}", brand.name);
+
 /* ---------- SEO: WebPage + Brand + BreadcrumbList ---------- */
 const brandSchema = {
   "@context": "https://schema.org",
@@ -59,6 +65,7 @@ const breadcrumbSchema = {
     { "@type": "ListItem", position: 3, name: brand.name, item: pageUrl },
   ],
 };
+
 ---
 
 <script type="application/ld+json" set:html={JSON.stringify(brandSchema)} />
@@ -95,9 +102,10 @@ const breadcrumbSchema = {
           </a>
         </div>
       </div>
-      <div class="brand-hero-media">
-        <img src={d.heroImg} alt={d.headline[lang]} loading="eager" />
-      </div>
+      <figure class={`brand-hero-media${heroFitClass}`}>
+        <img src={d.heroImg} alt={heroAltText} loading="eager" />
+        {d.heroCaption && <figcaption>{d.heroCaption[lang]}</figcaption>}
+      </figure>
     </div>
   </div>
 </section>
@@ -173,12 +181,21 @@ const breadcrumbSchema = {
         <span class="eyebrow">{brand.name}</span>
         <h2>{ui.catalogsTitle[lang]}</h2>
       </div>
-      <div class="cat-links">
+      <div class="brand-cat-grid">
         {brand.links.map((l) => (
-          <a class="cat-link reveal" href={l.url} target="_blank" rel="noopener noreferrer">
-            {l.img && <img src={l.img} alt={l.label[lang]} loading="lazy" />}
-            <span>{l.label[lang]}</span>
-            <Icon name="external" size={16} />
+          <a class="bcc-card reveal" href={l.url} target="_blank" rel="noopener noreferrer">
+            {l.img && (
+              <div class="bcc-media">
+                <img src={l.img} alt={l.label[lang]} loading="lazy" />
+              </div>
+            )}
+            <div class="bcc-body">
+              <strong>{l.label[lang]}</strong>
+              <span class="bcc-cta">
+                <Icon name="external" size={14} />
+                {CATALOG_UI.hub.spotlightCta[lang]}
+              </span>
+            </div>
           </a>
         ))}
       </div>
@@ -207,6 +224,27 @@ const breadcrumbSchema = {
         {ui.backToCatalogs[lang]}
         <Icon name="arrow" size={18} />
       </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINALE ============ -->
+<section class="section">
+  <div class="container">
+    <div class="cta-banner reveal">
+      <div>
+        <h2>{ctaTitle}</h2>
+        <p>{ui.ctaLead[lang]}</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-whatsapp" href={waUrl} target="_blank" rel="noopener">
+          <Icon name="whatsapp" size={18} />
+          {ui.askWa[lang]}
+        </a>
+        <a class="btn btn-ghost" href={href(lang, "contatti")}>
+          {ui.requestQuote[lang]}
+        </a>
+      </div>
     </div>
   </div>
 </section>

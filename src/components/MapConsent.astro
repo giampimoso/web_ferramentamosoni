@@ -1,0 +1,38 @@
+---
+import { getUi, type Lang } from "../i18n/ui";
+import { href } from "../i18n/utils";
+import { CONTACT } from "../data/site";
+import Icon from "./Icon.astro";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = getUi(lang);
+const mapSrc = `https://www.google.com/maps?q=${CONTACT.mapsQuery}&hl=${lang}&z=16&output=embed`;
+---
+
+{/* Mappa caricata solo dopo consenso esplicito (GDPR).
+    L'iframe non ha src: viene impostato da main.js (initMapConsent)
+    quando esiste un consenso valido in localStorage. */}
+<div class="map-frame map-consent reveal" data-map-consent>
+  <div class="map-consent-card" data-map-consent-off>
+    <div class="card-icon"><Icon name="pin" size={22} /></div>
+    <h3>{s.mapConsent.title}</h3>
+    <p>{s.mapConsent.text}</p>
+    <div class="map-consent-actions">
+      <button type="button" class="btn btn-primary" data-map-accept>
+        {s.mapConsent.accept}
+      </button>
+      <a class="map-consent-privacy" href={href(lang, "privacy")}>{s.mapConsent.privacy}</a>
+    </div>
+  </div>
+  <iframe
+    hidden
+    title={`Mappa — ${CONTACT.name}, ${CONTACT.address}`}
+    data-src={mapSrc}
+    loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen></iframe>
+  <button type="button" class="map-revoke" data-map-revoke hidden>
+    {s.mapConsent.revoke}
+  </button>
+</div>

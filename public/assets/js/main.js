@@ -9,6 +9,9 @@
    - lightbox galleria installazioni
    - timeline storia: anteprima foto su hover/focus/scroll
    - smooth scroll (Lenis, disattivato con prefers-reduced-motion)
+   - mappa Google caricata solo dopo consenso (GDPR)
+   - statistiche home: count-up animato allo scroll
+   - home: foto installazioni a "mazzo" sfogliabile
    ============================================================ */
 
 "use strict";
@@ -33,6 +36,9 @@ document.addEventListener("DOMContentLoaded", () => {
   initTimeline();
   initSvcCarousel();
   initHeroChips();
+  initMapConsent();
+  initStats();
+  initPhotoDeck();
   initSmoothScroll();
 
   const yearEl = document.getElementById("year");
@@ -118,13 +124,18 @@ function initFilters() {
   const emptyMsg = document.getElementById("products-empty");
   let cat = "tutte";
 
+  /* normalizza: minuscolo + senza accenti, così "creuset" trova "Le Creuset",
+     "scala" trova "scàla" ecc. */
+  const norm = (t) =>
+    (t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
   const apply = () => {
-    const q = search ? search.value.trim().toLowerCase() : "";
+    const q = norm(search ? search.value.trim() : "");
     let visible = 0;
     grid.querySelectorAll(".product-card").forEach((card) => {
       const show =
         (cat === "tutte" || card.dataset.cat === cat) &&
-        (!q || (card.dataset.search || "").includes(q));
+        (!q || norm(card.dataset.search).includes(q));
       card.style.display = show ? "" : "none";
       if (show) visible++;
     });
@@ -388,23 +399,242 @@ function initSvcCarousel() {
   startAuto();
 }
 
-/* ---------- Hero chips: su mobile sono pallini tondi; al tap si
-   espande la pill completa. Fisarmonica: massimo una aperta. ---------- */
+/* ---------- Hero chips: pallini tondi; al tap si espande la pill.
+   Fisarmonica: massimo una aperta. Quando una è aperta il contenitore
+   prende .has-open e le altre collassano dietro di lei (vedi CSS);
+   un tap fuori richiude tutto. ---------- */
 function initHeroChips() {
-  const chips = document.querySelectorAll(".hero-chips .chip");
+  const wrap = document.querySelector(".hero-chips");
+  if (!wrap) return;
+  const chips = wrap.querySelectorAll(".chip");
   if (!chips.length) return;
+  const closeAll = () => {
+    chips.forEach((c) => {
+      c.classList.remove("open");
+      c.setAttribute("aria-expanded", "false");
+    });
+    wrap.classList.remove("has-open");
+  };
   chips.forEach((chip) => {
     chip.addEventListener("click", () => {
       const wasOpen = chip.classList.contains("open");
-      chips.forEach((c) => {
-        c.classList.remove("open");
-        c.setAttribute("aria-expanded", "false");
-      });
+      closeAll();
       if (!wasOpen) {
+        // ogni puntino scivola fino al centro della chip aperta
+        const t = chip.getBoundingClientRect();
+        const tx = t.left + t.width / 2;
+        chips.forEach((c) => {
+          if (c === chip) { c.style.removeProperty("--slide"); return; }
+          const r = c.getBoundingClientRect();
+          c.style.setProperty("--slide", `${tx - (r.left + r.width / 2)}px`);
+        });
         chip.classList.add("open");
         chip.setAttribute("aria-expanded", "true");
+        wrap.classList.add("has-open");
       }
     });
+  });
+  document.addEventListener("click", (e) => {
+    if (wrap.classList.contains("has-open") && !e.target.closest(".hero-chips")) closeAll();
+  });
+}
+
+/* ---------- Mappa Google: caricamento solo dopo consenso (GDPR) ----------
+   Consenso in localStorage: { granted, v, at, exp } con TTL 180 giorni.
+   Se cambia la versione (v) i consensi precedenti vengono invalidati.
+   L'iframe non ha src nell'HTML: nessuna richiesta a Google prima del
+   consenso. Revoca da «Disattiva mappa» o dal toggle nel footer. */
+const MAP_CONSENT_KEY = "fm:google-maps-consent";
+const MAP_CONSENT_VERSION = 1;
+const MAP_CONSENT_TTL = 180 * 24 * 60 * 60 * 1000; // 180 giorni
+
+function mapConsentValid() {
+  try {
+    const raw = localStorage.getItem(MAP_CONSENT_KEY);
+    if (!raw) return false;
+    const c = JSON.parse(raw);
+    return !!c && c.granted === true && c.v === MAP_CONSENT_VERSION && Date.now() < c.exp;
+  } catch (_) { return false; }
+}
+
+function setMapConsent(granted) {
+  try {
+    if (granted) {
+      localStorage.setItem(MAP_CONSENT_KEY, JSON.stringify({
+        granted: true, v: MAP_CONSENT_VERSION, at: Date.now(), exp: Date.now() + MAP_CONSENT_TTL,
+      }));
+    } else {
+      localStorage.removeItem(MAP_CONSENT_KEY);
+    }
+  } catch (_) { /* localStorage non disponibile: il consenso vale solo per la sessione visiva */ }
+}
+
+function renderMapConsent() {
+  const granted = mapConsentValid();
+  document.querySelectorAll("[data-map-consent]").forEach((frame) => {
+    const off = frame.querySelector("[data-map-consent-off]");
+    const iframe = frame.querySelector("iframe");
+    const revoke = frame.querySelector("[data-map-revoke]");
+    if (granted) {
+      if (iframe) {
+        if (!iframe.src && iframe.dataset.src) iframe.src = iframe.dataset.src;
+        iframe.hidden = false;
+      }
+      if (off) off.hidden = true;
+      if (revoke) revoke.hidden = false;
+    } else {
+      if (iframe) { iframe.hidden = true; iframe.removeAttribute("src"); }
+      if (off) off.hidden = false;
+      if (revoke) revoke.hidden = true;
+    }
+  });
+  // toggle preferenze nel footer (o ovunque con data-map-prefs)
+  document.querySelectorAll("[data-map-prefs]").forEach((btn) => {
+    btn.textContent = granted ? btn.dataset.on : btn.dataset.off;
+    btn.setAttribute("aria-pressed", String(granted));
+  });
+}
+
+function initMapConsent() {
+  renderMapConsent();
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-map-accept]")) {
+      setMapConsent(true); renderMapConsent();
+    } else if (e.target.closest("[data-map-revoke]")) {
+      setMapConsent(false); renderMapConsent();
+    } else if (e.target.closest("[data-map-prefs]")) {
+      setMapConsent(!mapConsentValid()); renderMapConsent();
+    }
+  });
+}
+
+/* ---------- Statistiche home: count-up animato ---------- */
+function initStats() {
+  const els = document.querySelectorAll("[data-stat-value]");
+  if (!els.length) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!("IntersectionObserver" in window)) return;
+
+  const run = (el) => {
+    const m = (el.dataset.statValue || "").match(/^(\d+)(.*)$/);
+    if (!m) return;
+    const target = parseInt(m[1], 10);
+    const suffix = m[2] || "";
+    const dur = 1400;
+    const t0 = performance.now();
+    const tick = (t) => {
+      const p = Math.min((t - t0) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3); // ease-out cubico
+      el.textContent = Math.round(target * eased) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { run(e.target); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.4 });
+  els.forEach((el) => io.observe(el));
+}
+
+/* ---------- Home: foto installazioni a "mazzo" ----------
+   Le carte sono impilate con offset/rotazione; click, frecce, swipe o
+   tastiera sfogliano il mazzo: la foto in cima esce e torna in fondo. */
+function initPhotoDeck() {
+  document.querySelectorAll("[data-deck]").forEach((wrap) => {
+    const deck = wrap.querySelector(".photo-deck");
+    const cards = deck ? Array.from(deck.querySelectorAll(".deck-card")) : [];
+    if (cards.length < 2) return;
+    const count = deck.querySelector(".deck-count");
+
+    // strati visibili: posizione 0 = carta in cima
+    const LAYERS = [
+      { x: 0, y: 0, r: -1.5, s: 1 },
+      { x: 4, y: 3, r: 2.5, s: 0.95 },
+      { x: -4, y: 6, r: -4, s: 0.9 },
+      { x: 3, y: 9, r: 5, s: 0.85 },
+    ];
+    let order = cards.map((_, i) => i);
+    let busy = false;
+    let swiped = false;
+
+    const render = () => {
+      order.forEach((ci, pos) => {
+        const card = cards[ci];
+        const p = LAYERS[Math.min(pos, LAYERS.length - 1)];
+        const hidden = pos >= LAYERS.length;
+        card.style.zIndex = String(50 - pos);
+        card.style.opacity = hidden ? "0" : "1";
+        card.style.transform =
+          `translate(${p.x}%, ${p.y}%) rotate(${p.r}deg) scale(${hidden ? p.s * 0.95 : p.s})`;
+        card.setAttribute("aria-hidden", pos === 0 ? "false" : "true");
+      });
+      if (count) count.textContent = `${order[0] + 1} / ${cards.length}`;
+    };
+
+    const next = () => {
+      if (busy) return;
+      busy = true;
+      const front = cards[order[0]];
+      front.classList.add("deck-exit");
+      setTimeout(() => {
+        order.push(order.shift());
+        front.classList.remove("deck-exit");
+        render();
+        setTimeout(() => { busy = false; }, 380);
+      }, 340);
+    };
+
+    const prev = () => {
+      if (busy) return;
+      busy = true;
+      const idx = order[order.length - 1];
+      const card = cards[idx];
+      order.unshift(order.pop());
+      // posiziona la carta "fuori scena" senza transizione, poi rientra
+      card.style.transition = "none";
+      card.classList.add("deck-exit");
+      void card.offsetHeight; // reflow
+      card.style.transition = "";
+      render();
+      card.classList.remove("deck-exit");
+      setTimeout(() => { busy = false; }, 420);
+    };
+
+    wrap.addEventListener("click", (e) => {
+      if (swiped) return;
+      if (e.target.closest("[data-deck-prev]")) { prev(); return; }
+      if (e.target.closest("[data-deck-next]")) { next(); return; }
+      if (e.target.closest(".photo-deck")) next();
+    });
+
+    deck.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " " || e.key === "ArrowRight") {
+        e.preventDefault(); next();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault(); prev();
+      }
+    });
+
+    // swipe orizzontale per sfogliare (il tap resta "avanti")
+    let sx = 0, sy = 0;
+    deck.addEventListener("touchstart", (e) => {
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+    }, { passive: true });
+    deck.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        swiped = true;
+        setTimeout(() => { swiped = false; }, 60);
+        if (dx < 0) next(); else prev();
+      }
+    }, { passive: true });
+
+    render();
   });
 }
 
@@ -413,16 +643,19 @@ function initSmoothScroll() {
   if (typeof Lenis !== "function") return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 1 });
+  const lenis = new Lenis({
+    autoRaf: true,      // rAF gestito internamente: niente loop persi
+    lerp: 0.16,         // più reattivo di 0.11: scroll fluido ma meno "melmoso"
+    wheelMultiplier: 1,
+    syncTouch: false,   // su touch si usa lo scroll nativo (più affidabile)
+  });
   window.__lenis = lenis; // usato dalla lightbox per fermare/riprendere lo scroll
-  const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
-  requestAnimationFrame(raf);
 
-  // anchor interni: delega a lenis
+  // anchor interni: delega a lenis, con offset per l'header sticky
   document.querySelectorAll('a[href^="#"]').forEach((a) => {
     a.addEventListener("click", (e) => {
       const el = document.querySelector(a.getAttribute("href"));
-      if (el) { e.preventDefault(); lenis.scrollTo(el); }
+      if (el) { e.preventDefault(); lenis.scrollTo(el, { offset: -84 }); }
     });
   });
 }

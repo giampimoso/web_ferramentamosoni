@@ -273,6 +273,23 @@ const faqSchema = {
               );
             }
 
+            /* 3a) Marchio senza link → card informativa non cliccabile */
+            if (b.links.length === 0) {
+              return (
+                <div
+                  class={`cat-single reveal${b.secondary ? " cat-single-secondary" : ""}`}
+                  id={b.slug}
+                  data-brand-card
+                  data-cat={g.id}
+                  data-search={searchBlob}
+                >
+                  {b.logo ? <img class="cg-logo" src={b.logo} alt={b.name} loading="lazy" /> : <span class="cg-dot"></span>}
+                  <h3 class="cg-name">{b.name}</h3>
+                  <span class="cs-label">{b.desc[lang]}</span>
+                </div>
+              );
+            }
+
             /* 3) Marchio con un solo link → riga singola pulita */
             return (
               <a

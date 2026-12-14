@@ -36,6 +36,11 @@ export interface CatProduct {
 
 export interface BrandDeepContent {
   heroImg: string;
+  /** "cover" (default): la foto riempie il riquadro · "contain": prodotto su fondo chiaro · "containDark": render su fondo scuro */
+  heroFit?: "cover" | "contain" | "containDark";
+  heroAlt?: LocalizedText;
+  /** didascalia sotto l'immagine hero (es. crediti fotografici) */
+  heroCaption?: LocalizedText;
   seoTitle: LocalizedText;
   seoDesc: LocalizedText;
   headline: LocalizedText;
@@ -140,7 +145,14 @@ export const CAT_GROUPS: CatGroup[] = [
           { label: L("Camini a legna", "Holz-Kamine", "Wood fireplaces", "Cheminées à bois"), url: "https://www.lanordica-extraflame.com/it/la-nordica/camini-legna", img: "/images/brands/nordica-camini-legna.webp" },
         ],
         deep: {
-          heroImg: "/images/Installazioni.jpg",
+          heroImg: "/images/brands/nordica-cucine-legna.webp",
+          heroFit: "contain",
+          heroAlt: L(
+            "Cucina a legna La Nordica in vendita da Ferramenta Mosoni a Domodossola",
+            "La Nordica Holzherd bei Ferramenta Mosoni in Domodossola",
+            "La Nordica wood cooker at Ferramenta Mosoni in Domodossola",
+            "Cuisinière à bois La Nordica chez Ferramenta Mosoni à Domodossola"
+          ),
           seoTitle: L(
             "La Nordica Extraflame a Domodossola — Rivenditore e installazione | Ferramenta Mosoni",
             "La Nordica Extraflame in Domodossola — Fachhändler & Installation | Ferramenta Mosoni",
@@ -215,6 +227,12 @@ export const CAT_GROUPS: CatGroup[] = [
         ],
         deep: {
           heroImg: "/images/stufa-rizzoli.jpg",
+          heroAlt: L(
+            "Cucina a legna Rizzoli installata — Ferramenta Mosoni Domodossola",
+            "Installierter Rizzoli Holzherd — Ferramenta Mosoni Domodossola",
+            "Installed Rizzoli wood cooker — Ferramenta Mosoni Domodossola",
+            "Cuisinière à bois Rizzoli installée — Ferramenta Mosoni Domodossola"
+          ),
           seoTitle: L(
             "Rizzoli Cucine a legna a Domodossola — Rivenditore ufficiale | Ferramenta Mosoni",
             "Rizzoli Holzherde in Domodossola — Fachhändler | Ferramenta Mosoni",
@@ -310,10 +328,10 @@ export const CAT_GROUPS: CatGroup[] = [
     id: "elettroutensili",
     shortTitle: L("Elettroutensili", "Elektrowerkzeuge", "Power Tools", "Outillage"),
     title: L(
-      "Elettroutensili, batterie e idropulitrici",
-      "Elektrowerkzeuge, Akkus und Hochdruckreiniger",
-      "Power tools, cordless systems & pressure washers",
-      "Outillage électrique, batteries & nettoyeurs"
+      "Elettroutensili, utensileria e idropulitrici",
+      "Elektro- & Handwerkzeuge und Hochdruckreiniger",
+      "Power & hand tools and pressure washers",
+      "Outillage électrique, à main & nettoyeurs"
     ),
     intro: L(
       "Trapani, avvitatori, smerigliatrici, seghetti e idropulitrici per artigiani e fai-da-te, con assistenza tecnica e ricambi in negozio a Domodossola.",
@@ -338,7 +356,13 @@ export const CAT_GROUPS: CatGroup[] = [
           { label: L("Cataloghi e volantini ufficiali", "Offizielle Kataloge & Aktionen", "Official catalogues & flyers", "Catalogues & brochures officiels"), url: "https://www.makita.it/cataloghi.html", img: "/images/brands/makita-dtd173.png" },
         ],
         deep: {
-          heroImg: "/images/elettroutensili.jpg",
+          heroImg: "/images/brands/makita-dtd173.jpg",
+          heroAlt: L(
+            "Avvitatore a impulsi Makita DTD173 LXT 18V — Ferramenta Mosoni Domodossola",
+            "Makita DTD173 LXT 18V Schlagschrauber — Ferramenta Mosoni Domodossola",
+            "Makita DTD173 LXT 18V impact driver — Ferramenta Mosoni Domodossola",
+            "Visseuse à chocs Makita DTD173 LXT 18V — Ferramenta Mosoni Domodossola"
+          ),
           seoTitle: L(
             "Makita a Domodossola — Elettroutensili professionali e assistenza | Ferramenta Mosoni",
             "Makita in Domodossola — Profi-Elektrowerkzeuge & Service | Ferramenta Mosoni",
@@ -406,7 +430,14 @@ export const CAT_GROUPS: CatGroup[] = [
           { label: L("Bosch Fai-da-te — linea verde", "Bosch Heimwerken — grüne Linie", "Bosch DIY — green line", "Bosch bricolage — gamme verte"), url: "https://www.bosch-diy.com/it/it/elettroutensili", img: "/images/brands/bosch-diy.png" },
         ],
         deep: {
-          heroImg: "/images/elettroutensili.jpg",
+          heroImg: "/images/brands/bosch-pro.png",
+          heroFit: "containDark",
+          heroAlt: L(
+            "Elettroutensili Bosch Professional linea blu — Ferramenta Mosoni Domodossola",
+            "Bosch Professional Elektrowerkzeuge blaue Linie — Ferramenta Mosoni Domodossola",
+            "Bosch Professional blue-line power tools — Ferramenta Mosoni Domodossola",
+            "Outillage Bosch Professional gamme bleue — Ferramenta Mosoni Domodossola"
+          ),
           seoTitle: L(
             "Bosch Professional e Fai-da-te a Domodossola | Ferramenta Mosoni",
             "Bosch Professional & DIY in Domodossola | Ferramenta Mosoni",
@@ -493,6 +524,38 @@ export const CAT_GROUPS: CatGroup[] = [
           { label: L("Catalogo idropulitrici e pulizia", "Katalog Hochdruckreiniger & Reinigung", "Pressure washers & cleaning catalogue", "Catalogue nettoyeurs haute pression"), url: "https://www.kaercher.com/it/home-garden.html", img: "/images/karcher-k3.jpg" },
         ],
       },
+      {
+        slug: "usag",
+        name: "Usag",
+        logo: "/images/brands/usag.svg",
+        badge: "instore",
+        desc: L(
+          "Utensileria a mano professionale Made in Italy dal 1926: chiavi, bussole, cricchetti, carrelli e cassette porta utensili per officine e artigiani.",
+          "Professionelles Handwerkzeug Made in Italy seit 1926: Schlüssel, Stecknüsse, Ratschen, Werkstattwagen und Werkzeugkästen.",
+          "Professional Made-in-Italy hand tools since 1926: wrenches, sockets, ratchets, tool trolleys and chests for workshops.",
+          "Outillage à main professionnel Made in Italy depuis 1926 : clés, douilles, cliquets, servantes et coffres pour ateliers."
+        ),
+        keywords: "usag utensili chiavi bussole cricchetti carrello officina utensileria professionale",
+        links: [
+          { label: L("Utensileria professionale e catalogo", "Professionelles Handwerkzeug & Katalog", "Professional hand tools & catalogue", "Outillage à main professionnel & catalogue"), url: "https://usag.it/" },
+        ],
+      },
+      {
+        slug: "stanley",
+        name: "Stanley",
+        logo: "/images/brands/stanley.svg",
+        badge: "instore",
+        desc: L(
+          "Utensili manuali ed elettroutensili per cantiere e fai-da-te: metri, coltelli, livelle, avvitatori e sistemi a batteria.",
+          "Hand- und Elektrowerkzeuge für Baustelle und Heimwerken: Maßbänder, Cuttermesser, Wasserwaagen und Akkuschrauber.",
+          "Hand and power tools for the jobsite and DIY: tape measures, knives, levels, drills and cordless systems.",
+          "Outillage à main et électrique pour chantier et bricolage : mètres, cutters, niveaux et visseuses sans fil."
+        ),
+        keywords: "stanley utensili metro livella cutter avvitatore trapano fai da te cantiere",
+        links: [
+          { label: L("Utensili manuali ed elettroutensili", "Hand- und Elektrowerkzeuge", "Hand & power tools", "Outillage à main et électrique"), url: "https://www.stanleytools.it/" },
+        ],
+      },
     ],
   },
 
@@ -534,6 +597,13 @@ export const CAT_GROUPS: CatGroup[] = [
         ],
         deep: {
           heroImg: "/images/gusto-cover.jpg",
+          heroFit: "contain",
+          heroAlt: L(
+            "Forno a legna da esterno Fontana Forni — Ferramenta Mosoni Domodossola",
+            "Fontana Forni Outdoor-Holzofen — Ferramenta Mosoni Domodossola",
+            "Fontana Forni outdoor wood oven — Ferramenta Mosoni Domodossola",
+            "Four à bois d'extérieur Fontana Forni — Ferramenta Mosoni Domodossola"
+          ),
           seoTitle: L(
             "Fontana Forni a Domodossola — Forni a legna, gas e pizza | Ferramenta Mosoni",
             "Fontana Forni in Domodossola — Holz-, Gas- & Pizzaöfen | Ferramenta Mosoni",
@@ -759,19 +829,19 @@ export const CAT_GROUPS: CatGroup[] = [
         ],
       },
       {
-        slug: "alessi",
-        name: "Alessi",
-        logo: "/images/brands/alessi.png",
+        slug: "pentole-agnelli",
+        name: "Pentole Agnelli",
+        logo: "/images/brands/agnelli.png",
         badge: "instore",
         desc: L(
-          "Icone del design italiano prodotte sul Lago d'Orta: bollitori, caffettiere, spremiagrumi e accessori per la tavola e la cucina.",
-          "Italienische Designikonen vom Ortasee: Wasserkessel, Kaffeemaschinen, Zitruspressen und Tischaccessoires.",
-          "Italian design icons crafted near Lake Orta: kettles, coffee makers, citrus squeezers and table accessories.",
-          "Icônes du design italien fabriquées près du lac d'Orta : bouilloires, cafetières, presse-agrumes et accessoires de table."
+          "Pentole, padelle e utensili da cucina professionali in alluminio dal 1907: lo standard delle cucine professionali, disponibile anche per casa.",
+          "Professionelle Töpfe, Pfannen und Küchenutensilien aus Aluminium seit 1907: der Standard der Profiküchen, auch für zu Hause.",
+          "Professional aluminium pots, pans and kitchen utensils since 1907: the standard of professional kitchens, also for home.",
+          "Casseroles, poêles et ustensiles de cuisine professionnels en aluminium depuis 1907 : la référence des cuisines pro, aussi pour la maison."
         ),
-        keywords: "alessi design italiano bollitore regalo tavola cucina lago orta",
+        keywords: "agnelli pentole padelle alluminio teglie casseruole cucina professionale",
         links: [
-          { label: L("Catalogo design per la cucina", "Design-Katalog Küche", "Kitchen design catalogue", "Catalogue design cuisine"), url: "https://alessi.com/", img: "/images/brands/alessi-prodotto.png" },
+          { label: L("Pentole e utensili professionali dal 1907", "Professionelle Töpfe & Utensilien seit 1907", "Professional pots & utensils since 1907", "Casseroles et ustensiles professionnels depuis 1907"), url: "https://www.pentoleagnelli.it/" },
         ],
       },
       {
@@ -856,7 +926,14 @@ export const CAT_GROUPS: CatGroup[] = [
           { label: L("Tutti i modelli Ambrogio", "Alle Ambrogio-Modelle", "All Ambrogio models", "Tous les modèles Ambrogio"), url: "https://www.ambrogiorobot.com/it/modelli-tagliaerba", img: "/images/brands/ambrogio-zeta.webp" },
         ],
         deep: {
-          heroImg: "/images/giardino.jpg",
+          heroImg: "/images/brands/ambrogio-twenty.webp",
+          heroFit: "containDark",
+          heroAlt: L(
+            "Robot tagliaerba Ambrogio Twenty ZR EVO senza filo perimetrale — Ferramenta Mosoni Domodossola",
+            "Ambrogio Twenty ZR EVO Mähroboter ohne Begrenzungsdraht — Ferramenta Mosoni Domodossola",
+            "Ambrogio Twenty ZR EVO wire-free robotic mower — Ferramenta Mosoni Domodossola",
+            "Robot tondeuse Ambrogio Twenty ZR EVO sans fil — Ferramenta Mosoni Domodossola"
+          ),
           seoTitle: L(
             "Ambrogio Robot tagliaerba a Domodossola — Vendita e installazione | Ferramenta Mosoni",
             "Ambrogio Mähroboter in Domodossola — Verkauf & Installation | Ferramenta Mosoni",
@@ -988,6 +1065,38 @@ export const CAT_GROUPS: CatGroup[] = [
         ],
       },
       {
+        slug: "bostik",
+        name: "Bostik",
+        logo: "/images/brands/bostik.png",
+        badge: "instore",
+        desc: L(
+          "Colle e adesivi per il fai da te e il professionale: montaggio, sigillanti, siliconi e adesivi di contatto per ogni materiale.",
+          "Klebstoffe für Heimwerker & Profis: Montagekleber, Dichtstoffe, Silikone und Kontaktkleber für jedes Material.",
+          "DIY & professional adhesives: mounting glues, sealants, silicones and contact adhesives for every material.",
+          "Colles pour bricolage et professionnels : fixation, mastics, silicones et colles de contact pour tous matériaux."
+        ),
+        keywords: "bostik colle adesivi sigillanti silicone montaggio edilizia fai da te",
+        links: [
+          { label: L("Colle e adesivi per il fai da te e il professionale", "Klebstoffe für Heimwerker & Profis", "DIY & professional adhesives", "Colles pour bricolage et professionnels"), url: "https://www.bostik.com/italy/it/" },
+        ],
+      },
+      {
+        slug: "uhu",
+        name: "UHU",
+        logo: "/images/brands/uhu.svg",
+        badge: "instore",
+        desc: L(
+          "Adesivi universali e speciali per ogni materiale: dalla classica colla stick agli epossidici bicomponenti per riparazioni rapide.",
+          "Universal- & Spezialklebstoffe für jedes Material: vom klassischen Klebestift bis zum Zweikomponenten-Epoxid.",
+          "Universal & specialty adhesives for every material: from the classic glue stick to two-component epoxies.",
+          "Colles universelles et spéciales pour tous matériaux : du stick classique aux époxydes bi-composants."
+        ),
+        keywords: "uhu colla adesivo universale stick epossidico riparazione",
+        links: [
+          { label: L("Adesivi universali e prodotti", "Universal- & Spezialklebstoffe", "Universal & specialty adhesives", "Colles universelles et spéciales"), url: "https://www.uhu.com/it-it/" },
+        ],
+      },
+      {
         slug: "birra-ferrari",
         name: "Ferrari Group — Enologia & Birra",
         logo: "/images/brands/birra-ferrari.png",
@@ -1093,6 +1202,101 @@ export const CAT_GROUPS: CatGroup[] = [
         links: [
           { label: L("Maniglie di design", "Design-Türgriffe entdecken", "Discover designer handles", "Découvrir les poignées design"), url: "https://www.lineacali.it/", img: "/images/brands/lineacali-maniglia.png" },
           { label: L("Catalogo collezioni", "Kollektionskatalog", "Collections catalogue", "Catalogue collections"), url: "https://www.lineacali.it/maniglie/", img: "/images/brands/lineacali-maniglie.jpg" },
+        ],
+      },
+      {
+        slug: "cottali",
+        name: "Cottali",
+        logo: "/images/brands/cottali.jpg",
+        badge: "order",
+        desc: L(
+          "Maniglie e accessori per porte e mobili: soluzioni classiche e moderne ordinabili con consegna in negozio.",
+          "Türgriffe & Möbelzubehör: klassische und moderne Lösungen auf Bestellung mit Lieferung ins Geschäft.",
+          "Door & furniture handles and accessories: classic and modern solutions available to order.",
+          "Poignées de portes et de meubles : solutions classiques et modernes disponibles sur commande."
+        ),
+        keywords: "cottali maniglie porte mobili accessori pomelli maniglioni",
+        links: [
+          { label: L("Maniglie e accessori per porte e mobili", "Türgriffe & Möbelzubehör", "Door & furniture handles and accessories", "Poignées de portes et de meubles"), url: "http://www.cottali.it/ita/Maniglie/" },
+        ],
+      },
+      {
+        slug: "galbusera",
+        name: "Galbusera",
+        logo: "/images/brands/galbusera.jpg",
+        badge: "order",
+        desc: L(
+          "Ferramenta artistica in ferro battuto: cerniere, catenacci e accessori per serramenti realizzati artigianalmente.",
+          "Künstlerisches Schmiedeeisen: Scharniere, Riegel und Beschläge für Fenster und Türen in Handarbeit.",
+          "Artistic wrought-iron hardware: handcrafted hinges, bolts and accessories for doors and windows.",
+          "Quincaillerie artistique en fer forgé : charnières, verrous et accessoires artisanaux pour menuiseries."
+        ),
+        keywords: "galbusera ferro battuto ferramenta artistica cerniere catenacci serramenti",
+        links: [
+          { label: L("Ferramenta artistica in ferro battuto", "Künstlerisches Schmiedeeisen", "Artistic wrought-iron hardware", "Quincaillerie artistique en fer forgé"), url: "https://www.galbuseragg.it/" },
+        ],
+      },
+      {
+        slug: "fissore-domenico",
+        name: "Fissore Domenico",
+        logo: "/images/brands/fissore.jpg",
+        badge: "order",
+        desc: L(
+          "Grossista di ferramenta, edilizia e giardinaggio: vasto assortimento ordinabile con consegna in negozio.",
+          "Großhändler für Eisenwaren, Bau & Garten: großes Sortiment auf Bestellung mit Lieferung ins Geschäft.",
+          "Hardware, building & garden wholesaler: wide assortment available to order with store delivery.",
+          "Grossiste quincaillerie, bâtiment & jardin : large assortiment disponible sur commande."
+        ),
+        keywords: "fissore grossista ingrosso ferramenta edilizia giardinaggio ordinazione",
+        links: [
+          { label: L("Ferramenta, edilizia e giardinaggio all'ingrosso", "Großhandel Eisenwaren, Bau & Garten", "Hardware, building & garden wholesale", "Gros quincaillerie, bâtiment & jardin"), url: "https://www.fissoredomenico.it/" },
+        ],
+      },
+      {
+        slug: "vuemme",
+        name: "Vuemme",
+        logo: "/images/brands/vuemme.svg",
+        badge: "order",
+        secondary: true,
+        desc: L(
+          "Articoli tecnici e ferramenta specializzata ordinabili tramite il nostro canale fornitori: chiedi disponibilità in negozio.",
+          "Technische Artikel und Spezial-Eisenwaren über unsere Lieferanten bestellbar — Verfügbarkeit im Geschäft erfragen.",
+          "Technical items and specialist hardware available to order through our supplier channel: ask in store.",
+          "Articles techniques et quincaillerie spécialisée sur commande via nos fournisseurs : demandez en magasin."
+        ),
+        keywords: "vuemme ferramenta articoli tecnici ordinazione",
+        links: [],
+      },
+      {
+        slug: "malfatti-tacchini",
+        name: "Malfatti & Tacchini",
+        logo: "/images/brands/malfatti.jpg",
+        badge: "order",
+        desc: L(
+          "Gruppo specializzato in sicurezza sul lavoro e ferramenta professionale con catalogo online consultabile e ordinabile da noi.",
+          "Spezialist für Arbeitssicherheit und professionelle Eisenwaren mit Online-Katalog — Bestellung über uns.",
+          "Group specialised in work safety and professional hardware with an online catalogue you can order through us.",
+          "Groupe spécialisé en sécurité au travail et quincaillerie professionnelle avec catalogue en ligne commandable via nous."
+        ),
+        keywords: "malfatti tacchini sicurezza dpi antinfortunistica ferramenta catalogo",
+        links: [
+          { label: L("Catalogo online sicurezza e ferramenta", "Online-Katalog Sicherheit & Eisenwaren", "Security & hardware online catalogue", "Catalogue en ligne sécurité & quincaillerie"), url: "https://www.malfattitacchinigroup.it/" },
+        ],
+      },
+      {
+        slug: "vigor",
+        name: "Vigor",
+        logo: "/images/brands/vigor.svg",
+        badge: "order",
+        desc: L(
+          "Vasta gamma di articoli per ferramenta, giardino ed edilizia del gruppo Viglietta Matteo: sfoglia il catalogo e ordina in negozio.",
+          "Große Auswahl an Eisenwaren, Garten- und Bauartikeln der Viglietta-Matteo-Gruppe: Katalog durchstöbern und im Laden bestellen.",
+          "Wide range of hardware, garden and building items from the Viglietta Matteo group: browse the catalogue and order in store.",
+          "Large gamme d'articles de quincaillerie, jardin et bâtiment du groupe Viglietta Matteo : parcourez le catalogue et commandez en magasin."
+        ),
+        keywords: "vigor ferramenta utensili giardino edilizia viglietta catalogo ordinazione",
+        links: [
+          { label: L("Catalogo prodotti Vigor", "Vigor Produktkatalog", "Vigor product catalogue", "Catalogue produits Vigor"), url: "https://www.vigoritalia.it/prodotti.php?m=prodotti" },
         ],
       },
     ],
@@ -1222,6 +1426,18 @@ export const CATALOG_UI = {
       "Hello Ferramenta Mosoni, I would like information about {brand} products.",
       "Bonjour Ferramenta Mosoni, je souhaiterais des renseignements sur les produits {brand}."
     ),
+    ctaTitle: L(
+      "Hai domande su {brand} o cerchi un modello specifico?",
+      "Fragen zu {brand} oder ein bestimmtes Modell gesucht?",
+      "Questions about {brand} or looking for a specific model?",
+      "Des questions sur {brand} ou un modèle précis ?"
+    ),
+    ctaLead: L(
+      "Scrivici su WhatsApp o passa in Via Romita 20 a Domodossola: verifichiamo subito disponibilità, prezzi e tempi di consegna.",
+      "Schreiben Sie uns per WhatsApp oder besuchen Sie uns in der Via Romita 20 in Domodossola: Wir prüfen sofort Verfügbarkeit, Preise und Lieferzeiten.",
+      "Message us on WhatsApp or visit us in Via Romita 20, Domodossola: we will check stock, prices and delivery times right away.",
+      "Écrivez-nous sur WhatsApp ou passez Via Romita 20 à Domodossola : nous vérifions immédiatement disponibilité, prix et délais."
+    ),
   },
 };
 
@@ -1320,10 +1536,10 @@ export const LE_CREUSET_ARTICLE = {
       ),
       paragraphs: [
         L(
-          "Da Ferramenta Mosoni continuiamo a puntare sui grandi marchi che credono nel rapporto diretto con il negozio specializzato, nella consulenza al banco e nella disponibilità reale di ricambi: pentole in acciaio inox e a pressione Lagostina, design italiano Alessi, caffettiere Bialetti, coltelleria Victorinox e forni per pizza Fontana Forni e Ooni.",
-          "Bei Ferramenta Mosoni setzen wir weiterhin auf starke Marken, die den Fachhandel, persönliche Beratung und echte Ersatzteilverfügbarkeit schätzen: Lagostina Edelstahl- und Schnellkochtöpfe, Alessi Design, Bialetti Moka, Victorinox Messer sowie Fontana Forni und Ooni Pizzaöfen.",
-          "At Ferramenta Mosoni we continue to partner with respected brands that value specialist local retail, in-person advice and genuine spare parts: Lagostina stainless steel and pressure cookware, Alessi Italian design, Bialetti coffee makers, Victorinox cutlery, and Fontana Forni & Ooni pizza ovens.",
-          "Chez Ferramenta Mosoni, nous privilégions les grandes marques qui soutiennent le commerce spécialisé, le conseil personnalisé et les pièces détachées : batteries inox et autocuiseurs Lagostina, design italien Alessi, cafetières Bialetti, couteaux Victorinox et fours Fontana Forni et Ooni."
+          "Da Ferramenta Mosoni continuiamo a puntare sui grandi marchi che credono nel rapporto diretto con il negozio specializzato, nella consulenza al banco e nella disponibilità reale di ricambi: pentole in acciaio inox e a pressione Lagostina, pentole e utensili professionali Pentole Agnelli, caffettiere Bialetti, coltelleria Victorinox e forni per pizza Fontana Forni e Ooni.",
+          "Bei Ferramenta Mosoni setzen wir weiterhin auf starke Marken, die den Fachhandel, persönliche Beratung und echte Ersatzteilverfügbarkeit schätzen: Lagostina Edelstahl- und Schnellkochtöpfe, Agnelli Profi-Töpfe und -Utensilien, Bialetti Moka, Victorinox Messer sowie Fontana Forni und Ooni Pizzaöfen.",
+          "At Ferramenta Mosoni we continue to partner with respected brands that value specialist local retail, in-person advice and genuine spare parts: Lagostina stainless steel and pressure cookware, Pentole Agnelli professional pots & utensils, Bialetti coffee makers, Victorinox cutlery, and Fontana Forni & Ooni pizza ovens.",
+          "Chez Ferramenta Mosoni, nous privilégions les grandes marques qui soutiennent le commerce spécialisé, le conseil personnalisé et les pièces détachées : batteries inox et autocuiseurs Lagostina, casseroles et ustensiles professionnels Pentole Agnelli, cafetières Bialetti, couteaux Victorinox et fours Fontana Forni et Ooni."
         ),
       ],
     },
@@ -1361,18 +1577,27 @@ export const BRAND_STRIP: { name: string; logo: string }[] = [
   { name: "La Germania", logo: "/images/brands/lagermania.svg" },
   { name: "Candy", logo: "/images/brands/candy.svg" },
   { name: "Bialetti", logo: "/images/brands/bialetti.png" },
-  { name: "Alessi", logo: "/images/brands/alessi.png" },
+  { name: "Pentole Agnelli", logo: "/images/brands/agnelli.png" },
   { name: "Lagostina", logo: "/images/brands/lagostina.png" },
   { name: "Makita", logo: "/images/brands/makita.png" },
   { name: "Ryobi", logo: "/images/brands/ryobi.jpg" },
   { name: "Bosch", logo: "/images/brands/bosch-diy.png" },
+  { name: "Usag", logo: "/images/brands/usag.svg" },
+  { name: "Stanley", logo: "/images/brands/stanley.svg" },
   { name: "Ambrogio Robot", logo: "/images/brands/ambrogio.png" },
   { name: "Kärcher", logo: "/images/brands/kaercher.svg" },
   { name: "Machieraldo", logo: "/images/brands/machieraldo.png" },
   { name: "Viglietta Guido", logo: "/images/brands/viglietta.webp" },
+  { name: "Fissore Domenico", logo: "/images/brands/fissore.jpg" },
+  { name: "Vigor", logo: "/images/brands/vigor.svg" },
+  { name: "Malfatti & Tacchini", logo: "/images/brands/malfatti.jpg" },
   { name: "Friulsider", logo: "/images/brands/friulsider.png" },
   { name: "Cera Novecento", logo: "/images/brands/cera-novecento.png" },
   { name: "Linea Calì", logo: "/images/brands/lineacali.jpg" },
+  { name: "Cottali", logo: "/images/brands/cottali.jpg" },
+  { name: "Galbusera", logo: "/images/brands/galbusera.jpg" },
+  { name: "Bostik", logo: "/images/brands/bostik.png" },
+  { name: "UHU", logo: "/images/brands/uhu.svg" },
   { name: "Eco Service", logo: "/images/brands/ecoservice.png" },
   { name: "De Marinis", logo: "/images/brands/demarinis.png" },
   { name: "Delta Plus", logo: "/images/brands/deltaplus.svg" },

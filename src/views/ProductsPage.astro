@@ -1,11 +1,12 @@
 ---
 import { getCollection } from "astro:content";
 import { getUi, type Lang } from "../i18n/ui";
-import { productHref } from "../i18n/utils";
+import { productHref, href } from "../i18n/utils";
 import { schemaAvailability } from "../lib/products";
 import { CONTACT } from "../data/site";
 import ProductCard from "../components/ProductCard.astro";
 import CtaBanner from "../components/CtaBanner.astro";
+import Icon from "../components/Icon.astro";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -58,6 +59,10 @@ const listSchema = {
 
 <section class="section">
   <div class="container">
+    <div class="vetrina-note reveal">
+      <Icon name="info" size={20} />
+      <p>{s.productsPage.showcase} <a href={href(lang, "cataloghi")}><strong>{s.productsPage.showcaseCta}</strong></a></p>
+    </div>
     <div class="product-toolbar">
       <input
         type="search"
