@@ -51,6 +51,41 @@
 /de/cataloghi-e-volantini-prodotti            /de/cataloghi     301
 /de/cataloghi-e-volantini-prodotti/           /de/cataloghi/    301
 
+# --- Schede marchio dedicate rimosse → hub cataloghi (card #slug) ---
+# Restano solo /marchi/la-nordica-extraflame e /marchi/rizzoli
+/marchi/makita              /cataloghi#makita            301
+/marchi/makita/             /cataloghi#makita            301
+/marchi/bosch               /cataloghi#bosch             301
+/marchi/bosch/              /cataloghi#bosch             301
+/marchi/fontana-forni       /cataloghi#fontana-forni     301
+/marchi/fontana-forni/      /cataloghi#fontana-forni     301
+/marchi/ambrogio-robot      /cataloghi#ambrogio-robot    301
+/marchi/ambrogio-robot/     /cataloghi#ambrogio-robot    301
+/de/marchi/makita           /de/cataloghi#makita         301
+/de/marchi/makita/          /de/cataloghi#makita         301
+/de/marchi/bosch            /de/cataloghi#bosch          301
+/de/marchi/bosch/           /de/cataloghi#bosch          301
+/de/marchi/fontana-forni    /de/cataloghi#fontana-forni  301
+/de/marchi/fontana-forni/   /de/cataloghi#fontana-forni  301
+/de/marchi/ambrogio-robot   /de/cataloghi#ambrogio-robot 301
+/de/marchi/ambrogio-robot/  /de/cataloghi#ambrogio-robot 301
+/en/marchi/makita           /en/cataloghi#makita         301
+/en/marchi/makita/          /en/cataloghi#makita         301
+/en/marchi/bosch            /en/cataloghi#bosch          301
+/en/marchi/bosch/           /en/cataloghi#bosch          301
+/en/marchi/fontana-forni    /en/cataloghi#fontana-forni  301
+/en/marchi/fontana-forni/   /en/cataloghi#fontana-forni  301
+/en/marchi/ambrogio-robot   /en/cataloghi#ambrogio-robot 301
+/en/marchi/ambrogio-robot/  /en/cataloghi#ambrogio-robot 301
+/fr/marchi/makita           /fr/cataloghi#makita         301
+/fr/marchi/makita/          /fr/cataloghi#makita         301
+/fr/marchi/bosch            /fr/cataloghi#bosch          301
+/fr/marchi/bosch/           /fr/cataloghi#bosch          301
+/fr/marchi/fontana-forni    /fr/cataloghi#fontana-forni  301
+/fr/marchi/fontana-forni/   /fr/cataloghi#fontana-forni  301
+/fr/marchi/ambrogio-robot   /fr/cataloghi#ambrogio-robot 301
+/fr/marchi/ambrogio-robot/  /fr/cataloghi#ambrogio-robot 301
+
 # --- Pagine di sistema WordPress ---
 /feed              /  301
 /feed/             /  301

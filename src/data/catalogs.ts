@@ -355,63 +355,6 @@ export const CAT_GROUPS: CatGroup[] = [
         links: [
           { label: L("Cataloghi e volantini ufficiali", "Offizielle Kataloge & Aktionen", "Official catalogues & flyers", "Catalogues & brochures officiels"), url: "https://www.makita.it/cataloghi.html", img: "/images/brands/makita-dtd173.png" },
         ],
-        deep: {
-          heroImg: "/images/brands/makita-dtd173.jpg",
-          heroAlt: L(
-            "Avvitatore a impulsi Makita DTD173 LXT 18V — Ferramenta Mosoni Domodossola",
-            "Makita DTD173 LXT 18V Schlagschrauber — Ferramenta Mosoni Domodossola",
-            "Makita DTD173 LXT 18V impact driver — Ferramenta Mosoni Domodossola",
-            "Visseuse à chocs Makita DTD173 LXT 18V — Ferramenta Mosoni Domodossola"
-          ),
-          seoTitle: L(
-            "Makita a Domodossola — Elettroutensili professionali e assistenza | Ferramenta Mosoni",
-            "Makita in Domodossola — Profi-Elektrowerkzeuge & Service | Ferramenta Mosoni",
-            "Makita in Domodossola — Professional Power Tools & Support | Ferramenta Mosoni",
-            "Makita à Domodossola — Outillage professionnel et SAV | Ferramenta Mosoni"
-          ),
-          seoDesc: L(
-            "Rivenditore Makita a Domodossola (VB): elettroutensili professionali LXT 18V e XGT 40V, batterie, accessori originali e assistenza tecnica da Ferramenta Mosoni.",
-            "Makita-Händler in Domodossola (VB): Profi-Werkzeuge LXT 18V & XGT 40V, Akkus, Originalzubehör und technischer Service bei Ferramenta Mosoni.",
-            "Makita dealer in Domodossola (VB): LXT 18V & XGT 40V professional tools, batteries, genuine accessories and technical service at Ferramenta Mosoni.",
-            "Revendeur Makita à Domodossola (VB) : outils professionnels LXT 18V & XGT 40V, batteries, accessoires d'origine et SAV chez Ferramenta Mosoni."
-          ),
-          headline: L(
-            "Makita a Domodossola — Elettroutensili professionali",
-            "Makita in Domodossola — Profi-Elektrowerkzeuge",
-            "Makita in Domodossola — Professional Power Tools",
-            "Makita à Domodossola — Outillage professionnel"
-          ),
-          subheadline: L(
-            "Piattaforme a batteria LXT 18V e XGT 40V, utensili a filo, accessori e assistenza tecnica per artigiani, imprese ed esigenti appassionati.",
-            "Akku-Plattformen LXT 18V und XGT 40V, kabelgebundene Werkzeuge, Zubehör und Service für Handwerk und anspruchsvolle Anwender.",
-            "LXT 18V and XGT 40V cordless platforms, corded tools, accessories and technical support for tradespeople and demanding users.",
-            "Plateformes sans fil LXT 18V et XGT 40V, outils filaires, accessoires et assistance technique pour artisans et passionnés."
-          ),
-          paragraphs: [
-            L(
-              "Makita è il punto di riferimento per falegnami, elettricisti, installatori e imprese dell'Ossola. Nel nostro negozio a Domodossola trovi i modelli più richiesti in pronta consegna e puoi ordinare l'intero catalogo Makita Italia in tempi rapidi.",
-              "Makita ist die erste Wahl für Schreiner, Elektriker, Monteure und Betriebe im Ossolatal. In unserem Geschäft in Domodossola finden Sie die gefragtesten Modelle ab Lager sowie schnelle Bestellung aus dem gesamten Makita-Katalog.",
-              "Makita is the go-to choice for carpenters, electricians, installers and contractors across Ossola. In our Domodossola store you will find popular models ready in stock and fast ordering across the full Makita catalogue.",
-              "Makita est la référence pour les menuisiers, électriciens, installateurs et entreprises d'Ossola. Retrouvez les modèles phares en magasin et la commande rapide sur tout le catalogue Makita."
-            ),
-            L(
-              "Offriamo consulenza sulla scelta di batterie, caricabatterie e kit combinati, oltre al servizio di assistenza tecnica e riparazione in negozio.",
-              "Wir beraten Sie bei Akkus, Ladegeräten und Kombi-Sets und bieten technischen Service und Reparaturannahme direkt im Geschäft.",
-              "We advise on batteries, chargers and combo kits, and provide technical assistance and repair handling directly in store.",
-              "Nous vous conseillons sur les batteries, chargeurs et kits combinés, avec service technique et prise en charge des réparations en magasin."
-            ),
-          ],
-          highlights: [
-            L("Gamma completa LXT 18V, XGT 40V e utensili a filo", "Komplettes Sortiment LXT 18V, XGT 40V & Netzgeräte", "Full LXT 18V, XGT 40V and corded range", "Gamme complète LXT 18V, XGT 40V et filaire"),
-            L("Accessori, punte, lame e batterie originali", "Originalzubehör, Bohrer, Sägeblätter und Akkus", "Genuine accessories, bits, blades and batteries", "Accessoires, forets, lames et batteries d'origine"),
-            L("Assistenza tecnica e gestione riparazioni in negozio", "Technischer Service und Reparaturservice im Laden", "In-store technical support and repair service", "Assistance technique et réparations en magasin"),
-            L("Ordini rapidi su tutto il catalogo Makita Italia", "Schnellbestellung aus dem gesamten Makita-Katalog", "Fast ordering from the entire Makita catalogue", "Commande rapide sur tout le catalogue Makita"),
-          ],
-          relatedRoute: {
-            route: "prodotti",
-            label: L("Scopri le offerte utensileria", "Werkzeug-Angebote ansehen", "Browse tool offers", "Voir les offres outillage"),
-          },
-        },
       },
       {
         slug: "bosch",
@@ -429,64 +372,6 @@ export const CAT_GROUPS: CatGroup[] = [
           { label: L("Bosch Professional — linea blu", "Bosch Professional — blaue Linie", "Bosch Professional — blue line", "Bosch Professional — gamme bleue"), url: "https://www.bosch-professional.com/it/it/artigianato-industria-101271-ocs-c/", img: "/images/brands/bosch-pro.png" },
           { label: L("Bosch Fai-da-te — linea verde", "Bosch Heimwerken — grüne Linie", "Bosch DIY — green line", "Bosch bricolage — gamme verte"), url: "https://www.bosch-diy.com/it/it/elettroutensili", img: "/images/brands/bosch-diy.png" },
         ],
-        deep: {
-          heroImg: "/images/brands/bosch-pro.png",
-          heroFit: "containDark",
-          heroAlt: L(
-            "Elettroutensili Bosch Professional linea blu — Ferramenta Mosoni Domodossola",
-            "Bosch Professional Elektrowerkzeuge blaue Linie — Ferramenta Mosoni Domodossola",
-            "Bosch Professional blue-line power tools — Ferramenta Mosoni Domodossola",
-            "Outillage Bosch Professional gamme bleue — Ferramenta Mosoni Domodossola"
-          ),
-          seoTitle: L(
-            "Bosch Professional e Fai-da-te a Domodossola | Ferramenta Mosoni",
-            "Bosch Professional & DIY in Domodossola | Ferramenta Mosoni",
-            "Bosch Professional & DIY Power Tools in Domodossola | Ferramenta Mosoni",
-            "Bosch Professional et Bricolage à Domodossola | Ferramenta Mosoni"
-          ),
-          seoDesc: L(
-            "Elettroutensili Bosch Professional (linea blu) e Bosch DIY (linea verde) a Domodossola: trapani, livelle laser, batterie e accessori originali da Ferramenta Mosoni.",
-            "Bosch Professional (blau) und Bosch DIY (grün) in Domodossola: Bohrer, Laser-Nivelliere, Akkus und Originalzubehör bei Ferramenta Mosoni.",
-            "Bosch Professional (blue) and Bosch DIY (green) tools in Domodossola: drills, laser levels, batteries and genuine accessories at Ferramenta Mosoni.",
-            "Outils Bosch Professional (bleu) et Bricolage (vert) à Domodossola : perceuses, niveaux laser, batteries et accessoires chez Ferramenta Mosoni."
-          ),
-          headline: L(
-            "Bosch Professional & Fai-da-te a Domodossola",
-            "Bosch Professional & Heimwerken in Domodossola",
-            "Bosch Professional & DIY in Domodossola",
-            "Bosch Professional & Bricolage à Domodossola"
-          ),
-          subheadline: L(
-            "Dalla linea blu 18V per il lavoro quotidiano in cantiere alla linea verde per la casa: consulenza, accessori e assistenza in via Romita 20.",
-            "Von der blauen 18V-Profi-Serie bis zur grünen Heimwerker-Linie: Beratung, Zubehör und Service in der Via Romita 20.",
-            "From the 18V blue professional line for daily jobsite use to the green DIY range for home projects: advice, accessories and support in Via Romita 20.",
-            "De la gamme bleue 18V pour le chantier à la gamme verte pour la maison : conseils, accessoires et SAV Via Romita 20."
-          ),
-          paragraphs: [
-            L(
-              "Che tu stia cercando un tassellatore Bosch Professional, una livella laser di precisione o un avvitatore compatto per i lavori di casa, da Ferramenta Mosoni puoi confrontare dal vivo le due linee Bosch e ricevere un consiglio onesto in base all'uso reale.",
-              "Ob Bosch Professional Bohrhammer, Präzisions-Linienlaser oder kompakter Akkuschrauber für zu Hause: bei Ferramenta Mosoni vergleichen Sie beide Bosch-Linien direkt vor Ort.",
-              "Whether you need a Bosch Professional rotary hammer, a precision laser level or a compact cordless drill for home projects, at Ferramenta Mosoni you can compare both Bosch ranges in person.",
-              "Que vous cherchiez un perforateur Bosch Professional, un niveau laser ou une visseuse compacte pour la maison, comparez les deux gammes Bosch directement en magasin."
-            ),
-            L(
-              "Disponiamo di un vasto assortimento di consumabili Bosch (punte SDS, dischi da taglio, lame per seghetto alternativo, abrasivi) e gestiamo ordini rapidi e assistenza post-vendita.",
-              "Wir führen ein großes Sortiment an Bosch-Verbrauchsmaterial (SDS-Bohrer, Trennscheiben, Stichsägeblätter, Schleifmittel) sowie schnelle Bestellungen und Kundendienst.",
-              "We stock a wide range of Bosch consumables (SDS bits, cutting discs, jigsaw blades, abrasives) and handle fast special orders and after-sales support.",
-              "Nous proposons un large choix de consommables Bosch (forets SDS, disques, lames de scie sauteuse, abrasifs) ainsi que des commandes rapides et le SAV."
-            ),
-          ],
-          highlights: [
-            L("Bosch Professional linea blu 18V e strumenti di misura", "Bosch Professional 18V blau & Messtechnik", "Bosch Professional 18V blue line & measuring tools", "Bosch Professional gamme bleue 18V & mesure"),
-            L("Bosch DIY linea verde Power for ALL per casa e giardino", "Bosch DIY grün Power for ALL für Haus & Garten", "Bosch DIY green Power for ALL for home & garden", "Bosch bricolage gamme verte Power for ALL"),
-            L("Ricco assortimento di punte, dischi e lame originali", "Große Auswahl an Original-Bohrern, Scheiben & Blättern", "Wide stock of genuine drill bits, discs & blades", "Large stock de forets, disques et lames d'origine"),
-            L("Assistenza tecnica e ricambi direttamente in negozio", "Technischer Service und Ersatzteile direkt im Laden", "Technical support and spare parts in store", "Assistance technique et pièces détachées en magasin"),
-          ],
-          relatedRoute: {
-            route: "prodotti",
-            label: L("Vai ai prodotti in offerta", "Zu den Angeboten", "Go to products on offer", "Voir les produits en promotion"),
-          },
-        },
       },
       {
         slug: "ryobi",
@@ -595,64 +480,6 @@ export const CAT_GROUPS: CatGroup[] = [
           { label: L("Forno a legna — E-Gusto & Rosso", "Holzofen — E-Gusto & Rosso", "Wood oven — E-Gusto & Rosso", "Four à bois — E-Gusto & Rosso"), url: "https://fontanaforni.com/prodotti/e-gusto-and-rosso/", img: "/images/gusto-cover.png" },
           { label: L("Forno Pizza — Maestro 60", "Pizzaofen — Maestro 60", "Pizza oven — Maestro 60", "Four à pizza — Maestro 60"), url: "https://fontanaforni.com/prodotti/maestro-60/", img: "/images/brands/fontanaLegno.png" },
         ],
-        deep: {
-          heroImg: "/images/gusto-cover.jpg",
-          heroFit: "contain",
-          heroAlt: L(
-            "Forno a legna da esterno Fontana Forni — Ferramenta Mosoni Domodossola",
-            "Fontana Forni Outdoor-Holzofen — Ferramenta Mosoni Domodossola",
-            "Fontana Forni outdoor wood oven — Ferramenta Mosoni Domodossola",
-            "Four à bois d'extérieur Fontana Forni — Ferramenta Mosoni Domodossola"
-          ),
-          seoTitle: L(
-            "Fontana Forni a Domodossola — Forni a legna, gas e pizza | Ferramenta Mosoni",
-            "Fontana Forni in Domodossola — Holz-, Gas- & Pizzaöfen | Ferramenta Mosoni",
-            "Fontana Forni in Domodossola — Wood, Gas & Pizza Ovens | Ferramenta Mosoni",
-            "Fontana Forni à Domodossola — Fours à bois, gaz et pizza | Ferramenta Mosoni"
-          ),
-          seoDesc: L(
-            "Rivenditore Fontana Forni a Domodossola (VB): forni a legna, forni pizza Maestro 60, E-Gusto e barbecue Made in Italy. Consulenza, accessori e Tax-Free per la Svizzera.",
-            "Fontana Forni Händler in Domodossola (VB): Holzöfen, Maestro 60 Pizzaöfen, E-Gusto und Grills Made in Italy. Beratung, Zubehör & Tax-Free für die Schweiz.",
-            "Fontana Forni dealer in Domodossola (VB): Made-in-Italy wood ovens, Maestro 60 pizza ovens, E-Gusto and BBQs. Advice, accessories & Tax-Free for Switzerland.",
-            "Revendeur Fontana Forni à Domodossola (VB) : fours à bois, fours à pizza Maestro 60, E-Gusto et barbecues Made in Italy. Conseil et Tax-Free Suisse."
-          ),
-          headline: L(
-            "Fontana Forni a Domodossola",
-            "Fontana Forni in Domodossola",
-            "Fontana Forni in Domodossola",
-            "Fontana Forni à Domodossola"
-          ),
-          subheadline: L(
-            "Forni a legna, a gas, forni pizza e barbecue 100% Made in Italy: porta in giardino la vera cottura ad alta temperatura.",
-            "Holzöfen, Gasöfen, Pizzaöfen und Grills 100 % Made in Italy: authentisches Backen und Grillen im eigenen Garten.",
-            "100% Made-in-Italy wood ovens, gas ovens, pizza ovens and barbecues: bring true high-temperature cooking to your garden.",
-            "Fours à bois, à gaz, fours à pizza et barbecues 100 % Made in Italy : la vraie cuisson haute température dans votre jardin."
-          ),
-          paragraphs: [
-            L(
-              "Fontana Forni è sinonimo di eccellenza italiana nei forni da esterno: camere di cottura in acciaio inox, isolamento ad alto spessore, raggiungimento rapido della temperatura e bassi consumi di legna o gas.",
-              "Fontana Forni steht für italienische Spitzenqualität bei Outdoor-Öfen: Edelstahl-Backkammern, starke Isolierung, schnelles Aufheizen und geringer Holz- oder Gasverbrauch.",
-              "Fontana Forni stands for Italian excellence in outdoor ovens: stainless-steel cooking chambers, thick insulation, rapid heat-up and low wood or gas consumption.",
-              "Fontana Forni incarne l'excellence italienne des fours d'extérieur : chambres de cuisson en inox, isolation renforcée, montée en température rapide et faible consommation."
-            ),
-            L(
-              "Da Ferramenta Mosoni ti aiutiamo a scegliere tra i modelli a legna, a gas o ibridi (come Maestro 60, E-Gusto e Pizza & Cucina), con tutti gli accessori originali (pale, pirometri, carrelli, teli copriforno) e Tax-Free immediato per la clientela svizzera.",
-              "Bei Ferramenta Mosoni helfen wir Ihnen bei der Wahl zwischen Holz-, Gas- oder Hybridmodellen (Maestro 60, E-Gusto, Pizza & Cucina) inklusive Originalzubehör und Tax-Free für Schweizer Kunden.",
-              "At Ferramenta Mosoni we help you choose between wood, gas or hybrid models (such as Maestro 60, E-Gusto and Pizza & Cucina), complete with genuine accessories and immediate Tax-Free for Swiss customers.",
-              "Chez Ferramenta Mosoni, nous vous guidons entre les modèles bois, gaz ou hybrides (Maestro 60, E-Gusto, Pizza & Cucina) avec accessoires d'origine et Tax-Free pour la Suisse."
-            ),
-          ],
-          highlights: [
-            L("Forni pizza a legna e a gas 100% Made in Italy", "Holz- und Gas-Pizzaöfen 100 % Made in Italy", "100% Made-in-Italy wood & gas pizza ovens", "Fours à pizza bois et gaz 100 % Made in Italy"),
-            L("Accessori originali: pale, carrelli, teglie e teli", "Originalzubehör: Pizzaschieber, Wagen, Bleche & Hüllen", "Genuine accessories: peels, carts, trays & covers", "Accessoires d'origine : pelles, chariots, plats & housses"),
-            L("Consulenza su posizionamento e canna fumaria", "Beratung zu Aufstellung und Rauchabzug", "Advice on placement and flue setup", "Conseil d'installation et d'évacuation des fumées"),
-            L("Fatturazione Tax-Free immediata per la Svizzera", "Sofortiges Tax-Free für Kunden aus der Schweiz", "Immediate Tax-Free invoicing for Switzerland", "Facturation Tax-Free immédiate pour la Suisse"),
-          ],
-          relatedRoute: {
-            route: "contatti",
-            label: L("Richiedi un preventivo Fontana Forni", "Angebot für Fontana Forni anfragen", "Request a Fontana Forni quote", "Demander un devis Fontana Forni"),
-          },
-        },
       },
       {
         slug: "ooni",
@@ -925,70 +752,6 @@ export const CAT_GROUPS: CatGroup[] = [
           { label: L("Catalogo 2025 PDF", "Katalog 2025 PDF", "2025 Catalogue PDF", "Catalogue 2025 PDF"), url: "https://storage.e.jimdo.com/file/ec6c8bf6-058c-4d26-ab53-f3f37f110f8b/Ambrogio%20Katalog%202025%20EN-IT.pdf", img: "/images/brands/ambrogio-twenty.webp" },
           { label: L("Tutti i modelli Ambrogio", "Alle Ambrogio-Modelle", "All Ambrogio models", "Tous les modèles Ambrogio"), url: "https://www.ambrogiorobot.com/it/modelli-tagliaerba", img: "/images/brands/ambrogio-zeta.webp" },
         ],
-        deep: {
-          heroImg: "/images/brands/ambrogio-twenty.webp",
-          heroFit: "containDark",
-          heroAlt: L(
-            "Robot tagliaerba Ambrogio Twenty ZR EVO senza filo perimetrale — Ferramenta Mosoni Domodossola",
-            "Ambrogio Twenty ZR EVO Mähroboter ohne Begrenzungsdraht — Ferramenta Mosoni Domodossola",
-            "Ambrogio Twenty ZR EVO wire-free robotic mower — Ferramenta Mosoni Domodossola",
-            "Robot tondeuse Ambrogio Twenty ZR EVO sans fil — Ferramenta Mosoni Domodossola"
-          ),
-          seoTitle: L(
-            "Ambrogio Robot tagliaerba a Domodossola — Vendita e installazione | Ferramenta Mosoni",
-            "Ambrogio Mähroboter in Domodossola — Verkauf & Installation | Ferramenta Mosoni",
-            "Ambrogio Robotic Lawn Mowers in Domodossola — Sales & Setup | Ferramenta Mosoni",
-            "Robots tondeuses Ambrogio à Domodossola — Vente et pose | Ferramenta Mosoni"
-          ),
-          seoDesc: L(
-            "Rivenditore Ambrogio Robot a Domodossola (VB): robot tagliaerba senza filo perimetrale (Twenty ZR EVO, Zeta R Vision, L60 Elite), offerte in negozio e installazione in Ossola.",
-            "Ambrogio Robot Fachhändler in Domodossola (VB): Mähroboter ohne Begrenzungsdraht (Twenty ZR EVO, Zeta R Vision, L60 Elite), Angebote und Installation.",
-            "Ambrogio Robot dealer in Domodossola (VB): wire-free robotic lawn mowers (Twenty ZR EVO, Zeta R Vision, L60 Elite), store offers and garden setup.",
-            "Revendeur Ambrogio Robot à Domodossola (VB) : robots tondeuses sans fil (Twenty ZR EVO, Zeta R Vision, L60 Elite), promotions et installation."
-          ),
-          headline: L(
-            "Ambrogio Robot tagliaerba a Domodossola",
-            "Ambrogio Mähroboter in Domodossola",
-            "Ambrogio Robotic Lawn Mowers in Domodossola",
-            "Robots tondeuses Ambrogio à Domodossola"
-          ),
-          subheadline: L(
-            "Prato sempre curato senza fatica: robot tagliaerba italiani con sensori AI e modelli senza filo perimetrale, con supporto e installazione in tutta l'Ossola.",
-            "Perfekter Rasen ohne Mühe: italienische Mähroboter mit KI-Sensoren und kabellosen Modellen — inklusive Beratung und Installation im Ossolatal.",
-            "Effortlessly manicured lawns: Italian robotic mowers with AI vision and wire-free navigation, backed by advice and setup across Ossola.",
-            "Une pelouse impeccable sans effort : robots tondeuses italiens à vision IA et modèles sans fil périphérique, avec conseil et installation en Ossola."
-          ),
-          paragraphs: [
-            L(
-              "Ambrogio è il robot tagliaerba 100% Made in Italy pensato anche per i giardini di montagna e le pendenze tipiche dell'Ossola. I nuovi modelli con tecnologia ZR e visione artificiale riconoscono erba e ostacoli senza bisogno di posare il cavo perimetrale.",
-              "Ambrogio ist der Mähroboter 100 % Made in Italy — ideal auch für Gärten mit Gefälle im Ossolatal. Neue Modelle mit ZR-Technik und KI-Kamera erkennen Rasen und Hindernisse ganz ohne Begrenzungskabel.",
-              "Ambrogio is the 100% Made-in-Italy robotic mower designed to handle slopes and complex alpine gardens. The latest ZR and AI Vision models detect grass and obstacles with no perimeter wire required.",
-              "Ambrogio est le robot tondeuse 100 % Made in Italy conçu même pour les jardins en pente de l'Ossola. Les nouveaux modèles ZR et Vision IA reconnaissent pelouse et obstacles sans fil périphérique."
-            ),
-            L(
-              "In negozio abbiamo diversi modelli già in offerta e pronti da vedere dal vivo: ti aiutiamo a valutare la metratura del prato, le pendenze e l'eventuale installazione a domicilio, oltre a rimessaggio e manutenzione invernale.",
-              "In unserem Laden sind mehrere Modelle im Angebot und direkt vor Ort zu besichtigen: Wir beraten Sie zu Rasenfläche, Gefälle, Installation und Winterwartung.",
-              "We have several models on special offer in store: we help you assess lawn size, gradients and on-site installation, as well as winter servicing and blade replacement.",
-              "Plusieurs modèles sont en promotion directement en magasin : nous évaluons votre surface, les pentes, l'installation à domicile et l'entretien hivernal."
-            ),
-          ],
-          highlights: [
-            L("Modelli senza filo perimetrale e con navigazione AI", "Kabellose Modelle und KI-gestützte Navigation", "Wire-free and AI-vision navigation models", "Modèles sans fil périphérique et navigation IA"),
-            L("Ideali anche per giardini con pendenze e passaggi stretti", "Ideal auch für Gärten mit Gefälle und engen Passagen", "Built to handle slopes and narrow passages", "Adaptés aux pentes et passages étroits"),
-            L("4 modelli subito disponibili in offerta in negozio", "4 Modelle sofort im Angebot im Geschäft verfügbar", "4 models immediately available on offer in store", "4 modèles immédiatement en promotion en magasin"),
-            L("Consulenza, installazione e manutenzione post-vendita", "Beratung, Installation und After-Sales-Wartung", "Advice, installation and seasonal servicing", "Conseil, installation et entretien après-vente"),
-          ],
-          productIds: [
-            "ambrogio-twenty-zr-evo",
-            "ambrogio-zeta-r-vision",
-            "ambrogio-l60-elite",
-            "ambrogio-l60-elite-s-plus",
-          ],
-          relatedRoute: {
-            route: "prodotti",
-            label: L("Tutti i prodotti in offerta", "Alle Angebote ansehen", "View all products on offer", "Voir toutes les promotions"),
-          },
-        },
       },
       {
         slug: "delta-plus",
