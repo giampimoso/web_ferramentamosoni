@@ -26,6 +26,7 @@ const routes: Route[] = ["", "prodotti", "cataloghi", "installazioni", "chi-siam
         {s.footer.navItems.map((label, i) => (
           <li><a href={href(lang, routes[i])}>{label}</a></li>
         ))}
+        <li><a href={href(lang, "tax-free")}>Tax-Free (CH)</a></li>
       </ul>
     </div>
     <div>

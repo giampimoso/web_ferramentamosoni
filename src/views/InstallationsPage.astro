@@ -2,16 +2,43 @@
 import { getUi, type Lang } from "../i18n/ui";
 import { href } from "../i18n/utils";
 import Icon from "../components/Icon.astro";
+import {
+  GALLERY_PHOTOS,
+  INSTALLATIONS_UI,
+  OSSOLA_TOWNS,
+} from "../data/installations";
+import { CONTACT } from "../data/site";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = getUi(lang);
+const ui = INSTALLATIONS_UI;
 
-/* Foto delle installazioni scaricate dal sito originale, in public/images/.
-   gallery-04/05 sono il "prima/dopo" mostrato nello slider comparativo. */
-const imgs = Array.from({ length: 10 }, (_, i) => `/images/gallery-${String(i + 1).padStart(2, "0")}.jpg`)
-  .filter((src) => !/gallery-0[45]\.jpg$/.test(src));
+const origin = Astro.site ?? Astro.url;
+const pageUrl = new URL(href(lang, "installazioni"), origin).toString();
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: s.nav.home, item: new URL(href(lang, ""), origin).toString() },
+    { "@type": "ListItem", position: 2, name: s.nav.installazioni, item: pageUrl },
+  ],
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: ui.faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q[lang],
+    acceptedAnswer: { "@type": "Answer", text: f.a[lang] },
+  })),
+};
 ---
+
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
 <section class="page-hero">
   <div class="container">
@@ -21,6 +48,7 @@ const imgs = Array.from({ length: 10 }, (_, i) => `/images/gallery-${String(i + 
   </div>
 </section>
 
+<!-- ============ PRIMA/DOPO + GALLERIA REALIZZAZIONI ============ -->
 <section class="section">
   <div class="container">
     <!-- Comparatore prima/dopo: gallery-04 (prima) sopra, gallery-05 (dopo) sotto -->
@@ -46,19 +74,114 @@ const imgs = Array.from({ length: 10 }, (_, i) => `/images/gallery-${String(i + 
     </div>
 
     <div class="gallery-grid">
-      {imgs.map((src, i) => (
-        <a class="g-item reveal" href={src} data-lightbox aria-label={`${s.gallery.title} — ${i + 1}`}>
-          <img src={src} alt={`${s.gallery.title} — ${i + 1}`} loading="lazy" />
-          <span class="g-zoom"><Icon name="zoom" size={18} /></span>
-        </a>
+      {GALLERY_PHOTOS.map((photo, i) => {
+        const hasCaption = Boolean(photo.location || photo.caption);
+        const altText = hasCaption
+          ? [photo.location, photo.caption].filter(Boolean).join(" — ")
+          : `${s.gallery.title} — ${i + 1}`;
+        return (
+          <figure class={`g-card reveal${hasCaption ? " g-card-captioned" : ""}`}>
+            <a class="g-item" href={photo.img} data-lightbox aria-label={altText}>
+              <img src={photo.img} alt={altText} loading="lazy" />
+              <span class="g-zoom"><Icon name="zoom" size={18} /></span>
+            </a>
+            {hasCaption && (
+              <figcaption class="g-caption">
+                {photo.location && <strong>{photo.location}</strong>}
+                {photo.caption && <span>{photo.caption}</span>}
+              </figcaption>
+            )}
+          </figure>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<!-- ============ COME LAVORIAMO (4 PASSAGGI, IN-STORE FIRST) ============ -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{ui.stepsEyebrow[lang]}</span>
+      <h2>{ui.stepsTitle[lang]}</h2>
+      <p class="lead">{ui.stepsLead[lang]}</p>
+    </div>
+
+    <div class="tm-steps">
+      {ui.steps.map((st) => (
+        <article class="tm-step reveal">
+          <div class="tm-step-top">
+            <span class="tm-step-num">{st.num}</span>
+            <span class="tm-step-tag">{st.tag[lang]}</span>
+          </div>
+          <h3>{st.title[lang]}</h3>
+          <p>{st.text[lang]}</p>
+        </article>
       ))}
     </div>
-    <div class="reveal" style="margin-top:2.5rem; text-align:center">
-      <p class="lead" style="margin-inline:auto">
-        {s.catalogsPage.moreBrands}{" "}
-        <a href={href(lang, "contatti")} style="color:var(--brand-2); font-weight:600">{s.catalogsPage.moreBrandsCta}</a>{" "}
-        {s.catalogsPage.moreBrandsSuffix}
-      </p>
+  </div>
+</section>
+
+<!-- ============ DOVE OPERIAMO (TUTTA LA VAL D'OSSOLA + VCO) ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{ui.zonesEyebrow[lang]}</span>
+      <h2>{ui.zonesTitle[lang]}</h2>
+      <p class="lead">{ui.zonesLead[lang]}</p>
+    </div>
+
+    <div class="tm-zones-card reveal">
+      <ul class="tm-zones">
+        {OSSOLA_TOWNS.map((town) => (
+          <li><Icon name="pin" size={14} />{town}</li>
+        ))}
+      </ul>
+      <p class="tm-zones-note">{ui.zonesNote[lang]}</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ INSTALLAZIONI ============ -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{ui.faqEyebrow[lang]}</span>
+      <h2>{ui.faqTitle[lang]}</h2>
+    </div>
+    <div class="faq-list">
+      {ui.faqs.map((f, idx) => (
+        <details class="faq-item reveal" open={idx === 0}>
+          <summary>
+            <span>{f.q[lang]}</span>
+            <Icon name="chevronL" size={18} />
+          </summary>
+          <p>{f.a[lang]}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ============ INVITO IN NEGOZIO (IN-STORE FIRST) ============ -->
+<section class="section">
+  <div class="container">
+    <div class="tm-visit-card reveal">
+      <div class="tm-visit-copy">
+        <span class="eyebrow" style="color:#9cccec">{ui.visitEyebrow[lang]}</span>
+        <h2>{ui.visitTitle[lang]}</h2>
+        <p>{ui.visitLead[lang]}</p>
+      </div>
+      <div class="tm-visit-actions">
+        <a class="btn btn-primary" href={href(lang, "contatti")}>
+          <Icon name="pin" size={18} />
+          {ui.visitCtaHours[lang]}
+        </a>
+        <a class="btn btn-ghost" href={`tel:${CONTACT.phone}`}>
+          <Icon name="phone" size={18} />
+          {ui.visitCtaCall[lang]} {CONTACT.phoneDisplay}
+        </a>
+      </div>
     </div>
   </div>
 </section>

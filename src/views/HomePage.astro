@@ -85,16 +85,30 @@ const chipIcons = ["flame", "wrench", "key", "check"];
     </div>
     <div class="svc-carousel reveal">
       <div class="svc-track" id="svc-track" data-lenis-prevent>
-        {s.services.items.map((item) => (
-          <article class="svc-slide">
-            <img class="svc-bg" src={item.img} alt="" loading="lazy" />
-            <div class="svc-bubble">
-              <div class="card-icon"><Icon name={item.icon} /></div>
-              <h3>{item.title}</h3>
-              <p>{item.desc}</p>
-            </div>
-          </article>
-        ))}
+        {s.services.items.map((item) => {
+          const svcLink =
+            item.icon === "globe"
+              ? { to: href(lang, "tax-free"), label: lang === "de" ? "So funktioniert STAMP" : lang === "en" ? "How STAMP works" : lang === "fr" ? "Comment fonctionne STAMP" : "Come funziona con STAMP" }
+              : item.icon === "flame"
+                ? { to: href(lang, "installazioni"), label: s.gallery.cta }
+                : null;
+          return (
+            <article class="svc-slide">
+              <img class="svc-bg" src={item.img} alt="" loading="lazy" />
+              <div class="svc-bubble">
+                <div class="card-icon"><Icon name={item.icon} /></div>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+                {svcLink && (
+                  <a class="svc-more" href={svcLink.to}>
+                    {svcLink.label}
+                    <Icon name="arrow" size={15} />
+                  </a>
+                )}
+              </div>
+            </article>
+          );
+        })}
       </div>
       <button class="svc-btn" type="button" data-svc-prev aria-label={s.services.prev}>
         <Icon name="chevronL" size={22} />

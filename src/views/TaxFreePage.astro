@@ -1,0 +1,173 @@
+---
+import { getUi, type Lang } from "../i18n/ui";
+import { href } from "../i18n/utils";
+import Icon from "../components/Icon.astro";
+import { TAXFREE_UI } from "../data/taxfree";
+import { CONTACT } from "../data/site";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = getUi(lang);
+const t = TAXFREE_UI;
+
+const origin = Astro.site ?? Astro.url;
+const pageUrl = new URL(href(lang, "tax-free"), origin).toString();
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: s.nav.home, item: new URL(href(lang, ""), origin).toString() },
+    { "@type": "ListItem", position: 2, name: "Tax-Free STAMP", item: pageUrl },
+  ],
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: t.faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q[lang],
+    acceptedAnswer: { "@type": "Answer", text: f.a[lang] },
+  })),
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+<!-- ============ HERO ============ -->
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow" style="color:#9cccec">{t.eyebrow[lang]}</span>
+    <h1 style="max-width:22ch; margin-inline:auto">{t.headline[lang]}</h1>
+    <p>{t.lead[lang]}</p>
+  </div>
+</section>
+
+<!-- ============ NUMERI CHIAVE (STILE EDITORIALE PULITO) ============ -->
+<section class="tm-facts-bar">
+  <div class="container">
+    <div class="tm-facts">
+      {t.facts.map((f) => (
+        <div class="tm-fact reveal">
+          <b>{f.value}</b>
+          <span>{f.label[lang]}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ============ COME FUNZIONA CON STAMP (4 STEP NUMERATI) ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{t.stepsEyebrow[lang]}</span>
+      <h2>{t.stepsTitle[lang]}</h2>
+      <p class="lead">{t.stepsLead[lang]}</p>
+    </div>
+
+    <div class="tm-steps">
+      {t.steps.map((st) => (
+        <article class="tm-step reveal">
+          <div class="tm-step-top">
+            <span class="tm-step-num">{st.num}</span>
+            <span class="tm-step-tag">{st.tag[lang]}</span>
+          </div>
+          <h3>{st.title[lang]}</h3>
+          <p>{st.text[lang]}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ============ VALICHI DOGANALI VICINI ============ -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{t.customsEyebrow[lang]}</span>
+      <h2>{t.customsTitle[lang]}</h2>
+    </div>
+
+    <div class="tm-customs-grid">
+      {t.customs.map((c) => (
+        <div class="tm-custom-card reveal">
+          <div class="tm-custom-pin"><Icon name="pin" size={20} /></div>
+          <div>
+            <h3>{c.name[lang]}</h3>
+            <p>{c.dir[lang]}</p>
+            <span class="tm-custom-dist">{c.dist[lang]}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ============ REPARTI PIÙ RICHIESTI ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{t.popularEyebrow[lang]}</span>
+      <h2>{t.popularTitle[lang]}</h2>
+    </div>
+
+    <div class="tm-popular-grid">
+      {t.popularItems.map((item) => (
+        <a class="tm-popular-card reveal" href={href(lang, item.route)}>
+          <div>
+            <h3>{item.title[lang]}</h3>
+            <p>{item.sub}</p>
+          </div>
+          <Icon name="arrow" size={18} />
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">{t.faqEyebrow[lang]}</span>
+      <h2>{t.faqTitle[lang]}</h2>
+    </div>
+    <div class="faq-list">
+      {t.faqs.map((f, idx) => (
+        <details class="faq-item reveal" open={idx === 0}>
+          <summary>
+            <span>{f.q[lang]}</span>
+            <Icon name="chevronL" size={18} />
+          </summary>
+          <p>{f.a[lang]}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ============ INVITO IN NEGOZIO (IN-STORE FIRST) ============ -->
+<section class="section">
+  <div class="container">
+    <div class="tm-visit-card reveal">
+      <div class="tm-visit-copy">
+        <span class="eyebrow" style="color:#9cccec">{CONTACT.address}</span>
+        <h2>{t.visitTitle[lang]}</h2>
+        <p>{t.visitLead[lang]}</p>
+      </div>
+      <div class="tm-visit-actions">
+        <a class="btn btn-primary" href={href(lang, "contatti")}>
+          <Icon name="pin" size={18} />
+          {t.visitCtaHours[lang]}
+        </a>
+        <a class="btn btn-ghost" href={`tel:${CONTACT.phone}`}>
+          <Icon name="phone" size={18} />
+          {t.visitCtaCall[lang]} {CONTACT.phoneDisplay}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import TaxFreePage from "../../views/TaxFreePage.astro";
+import { TAXFREE_UI } from "../../data/taxfree";
+
+const lang = "fr";
+---
+<BaseLayout
+  lang={lang}
+  route="tax-free"
+  title={TAXFREE_UI.meta.title[lang]}
+  description={TAXFREE_UI.meta.desc[lang]}
+  ogImage="/images/TaxFree.jpg"
+>
+  <TaxFreePage lang={lang} />
+</BaseLayout>
