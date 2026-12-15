@@ -944,32 +944,51 @@ a.product-media { display: block; }
 .faq-item p { padding: 0 1.4rem 1.25rem; color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
 
 /* ---------- Pagina dedicata Top Brand (/marchi/[slug]) ---------- */
-.brand-hero { padding-top: 7.5rem; padding-bottom: 3.5rem; text-align: left; }
-.brand-crumbs { margin-bottom: 1.5rem; }
+.brand-hero { padding-top: 6.4rem; padding-bottom: 2.3rem; text-align: left; }
+.brand-crumbs { margin-bottom: 1rem; }
 .brand-crumbs a {
   display: inline-flex; align-items: center; gap: 0.35rem;
-  color: #9cccec; font-size: 0.9rem; font-weight: 600;
+  color: #9cccec; font-size: 0.88rem; font-weight: 600;
 }
 .brand-crumbs a:hover { color: #fff; }
-.brand-hero-grid {
-  display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2.5rem; align-items: center;
-}
-@media (max-width: 860px) { .brand-hero-grid { grid-template-columns: 1fr; } }
-.brand-hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.85rem; margin-bottom: 1rem; }
+.brand-hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 0.85rem; }
 .brand-hero-logo {
-  background: #fff; padding: 0.5rem 0.9rem; border-radius: var(--radius-sm);
-  display: inline-flex; align-items: center; height: 52px;
+  background: #fff; padding: 0.4rem 0.8rem; border-radius: var(--radius-sm);
+  display: inline-flex; align-items: center; height: 44px;
 }
-.brand-hero-logo img { max-height: 36px; max-width: 140px; width: auto; object-fit: contain; }
-.brand-hero-copy h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); margin-bottom: 0.9rem; }
-.brand-hero-copy p { margin: 0 0 1.6rem; max-width: 58ch; }
-.brand-hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; }
-.brand-hero-media {
-  border-radius: var(--radius); overflow: hidden;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.14);
-  aspect-ratio: 4 / 3;
+.brand-hero-logo img { max-height: 30px; max-width: 128px; width: auto; object-fit: contain; }
+.brand-hero-copy h1 { font-size: clamp(1.75rem, 3.6vw, 2.65rem); margin-bottom: 0.65rem; }
+.brand-hero-copy p { margin: 0 0 1.1rem; max-width: 64ch; font-size: 0.98rem; }
+.brand-hero-links { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+.brand-mini-link {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.42rem 0.85rem; border-radius: 999px;
+  font-size: 0.83rem; font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  transition: background 0.2s, border-color 0.2s;
 }
-.brand-hero-media img { width: 100%; height: 100%; object-fit: cover; }
+.brand-mini-link:hover { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.45); }
+.brand-mini-wa { background: rgba(37, 211, 102, 0.16); border-color: rgba(37, 211, 102, 0.45); color: #bdf6d2; }
+.brand-mini-wa:hover { background: rgba(37, 211, 102, 0.28); color: #fff; }
+.brand-mini-light { background: var(--surface); border-color: var(--line); color: var(--ink); }
+.brand-mini-light:hover { border-color: var(--brand); color: var(--brand-2); }
+.brand-footer-cta {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 1.6rem 1.8rem;
+}
+.brand-footer-cta h2 { font-size: clamp(1.3rem, 2.4vw, 1.65rem); margin-bottom: 0.3rem; }
+.brand-footer-cta p { color: var(--muted); font-size: 0.93rem; max-width: 56ch; }
+.brand-footer-cta .brand-mini-wa {
+  background: #e9f9ef; border-color: #b7ebc9; color: #167a3a;
+}
+.brand-footer-cta .brand-mini-wa:hover { background: #d5f4e1; }
+@media (max-width: 640px) {
+  .brand-hero { padding-top: 5.5rem; padding-bottom: 1.8rem; }
+  .brand-hero-copy p { font-size: 0.92rem; }
+}
 
 .brand-story-grid {
   display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 2.5rem; align-items: start;

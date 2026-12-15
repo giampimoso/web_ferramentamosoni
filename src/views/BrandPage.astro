@@ -34,11 +34,6 @@ const origin = Astro.site ?? Astro.url;
 const pageUrl = new URL(brandHref(lang, brand.slug), origin).toString();
 const waText = encodeURIComponent(ui.waBrandMsg[lang].replace("{brand}", brand.name));
 const waUrl = `https://wa.me/${CONTACT.whatsapp}?text=${waText}`;
-
-const heroAltText = d.heroAlt ? d.heroAlt[lang] : `${brand.name} — Ferramenta Mosoni, Domodossola`;
-const heroFitClass =
-  d.heroFit === "contain" ? " brand-hero-media-contain" :
-  d.heroFit === "containDark" ? " brand-hero-media-dark" : "";
 const ctaTitle = ui.ctaTitle[lang].replace("{brand}", brand.name);
 
 /* ---------- SEO: WebPage + Brand + BreadcrumbList ---------- */
@@ -65,13 +60,12 @@ const breadcrumbSchema = {
     { "@type": "ListItem", position: 3, name: brand.name, item: pageUrl },
   ],
 };
-
 ---
 
 <script type="application/ld+json" set:html={JSON.stringify(brandSchema)} />
 <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 
-<!-- ============ HERO MARCHIO ============ -->
+<!-- ============ HERO MARCHIO (COMPATTO, SENZA COPERTINA) ============ -->
 <section class="page-hero brand-hero">
   <div class="container">
     <nav class="brand-crumbs" aria-label="breadcrumb">
@@ -80,38 +74,82 @@ const breadcrumbSchema = {
         {ui.backToCatalogs[lang]}
       </a>
     </nav>
-    <div class="brand-hero-grid">
-      <div class="brand-hero-copy">
-        <div class="brand-hero-meta">
-          {brand.logo && (
-            <div class="brand-hero-logo">
-              <img src={brand.logo} alt={brand.name} loading="eager" />
-            </div>
-          )}
-          <span class={`bc-badge bc-badge-${brand.badge}`}>{badges[brand.badge][lang]}</span>
-        </div>
-        <h1>{d.headline[lang]}</h1>
-        <p>{d.subheadline[lang]}</p>
-        <div class="brand-hero-actions">
-          <a class="btn btn-whatsapp" href={waUrl} target="_blank" rel="noopener">
-            <Icon name="whatsapp" size={18} />
-            {ui.askWa[lang]}
-          </a>
-          <a class="btn btn-ghost" href={href(lang, "contatti")}>
-            {ui.requestQuote[lang]}
-          </a>
-        </div>
+    <div class="brand-hero-copy">
+      <div class="brand-hero-meta">
+        {brand.logo && (
+          <div class="brand-hero-logo">
+            <img src={brand.logo} alt={brand.name} loading="eager" />
+          </div>
+        )}
+        <span class={`bc-badge bc-badge-${brand.badge}`}>{badges[brand.badge][lang]}</span>
       </div>
-      <figure class={`brand-hero-media${heroFitClass}`}>
-        <img src={d.heroImg} alt={heroAltText} loading="eager" />
-        {d.heroCaption && <figcaption>{d.heroCaption[lang]}</figcaption>}
-      </figure>
+      <h1>{d.headline[lang]}</h1>
+      <p>{d.subheadline[lang]}</p>
+      <div class="brand-hero-links">
+        <a class="brand-mini-link" href={href(lang, "contatti")}>
+          <Icon name="pin" size={15} />
+          {ui.requestQuote[lang]}
+        </a>
+        <a class="brand-mini-link brand-mini-wa" href={waUrl} target="_blank" rel="noopener">
+          <Icon name="whatsapp" size={15} />
+          WhatsApp
+        </a>
+        <a class="brand-mini-link" href={`tel:${CONTACT.phone}`}>
+          <Icon name="phone" size={15} />
+          {CONTACT.phoneDisplay}
+        </a>
+      </div>
     </div>
   </div>
 </section>
 
+<!-- ============ CATALOGHI & LINEE UFFICIALI (SUBITO RAGGIUNGIBILI) ============ -->
+{brand.links.length > 0 && (
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">{brand.name}</span>
+        <h2>{ui.catalogsTitle[lang]}</h2>
+      </div>
+      <div class="brand-cat-grid">
+        {brand.links.map((l) => (
+          <a class="bcc-card reveal" href={l.url} target="_blank" rel="noopener noreferrer">
+            {l.img && (
+              <div class="bcc-media">
+                <img src={l.img} alt={l.label[lang]} loading="lazy" />
+              </div>
+            )}
+            <div class="bcc-body">
+              <strong>{l.label[lang]}</strong>
+              <span class="bcc-cta">
+                <Icon name="external" size={14} />
+                {CATALOG_UI.hub.spotlightCta[lang]}
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<!-- ============ PRODOTTI IN OFFERTA IN NEGOZIO (se presenti) ============ -->
+{brandProducts.length > 0 && (
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">{s.featured.eyebrow}</span>
+        <h2>{ui.inStoreOffersTitle[lang]}</h2>
+      </div>
+      <div class="grid grid-4">
+        {brandProducts.map((p) => <ProductCard product={p} lang={lang} />)}
+      </div>
+    </div>
+  </section>
+)}
+
 <!-- ============ CONTENUTO SEO LOCALE + VANTAGGI ============ -->
-<section class="section">
+<section class={`section${brandProducts.length === 0 ? " section-alt" : ""}`}>
   <div class="container brand-story-grid">
     <div class="brand-story-text reveal">
       <span class="eyebrow">{brand.groupTitle[lang]}</span>
@@ -158,51 +196,6 @@ const breadcrumbSchema = {
   </div>
 </section>
 
-<!-- ============ PRODOTTI IN OFFERTA IN NEGOZIO (es. Ambrogio) ============ -->
-{brandProducts.length > 0 && (
-  <section class="section section-alt">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">{s.featured.eyebrow}</span>
-        <h2>{ui.inStoreOffersTitle[lang]}</h2>
-      </div>
-      <div class="grid grid-4">
-        {brandProducts.map((p) => <ProductCard product={p} lang={lang} />)}
-      </div>
-    </div>
-  </section>
-)}
-
-<!-- ============ CATALOGHI & LINEE UFFICIALI ============ -->
-{brand.links.length > 0 && (
-  <section class={`section${brandProducts.length === 0 ? " section-alt" : ""}`}>
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">{brand.name}</span>
-        <h2>{ui.catalogsTitle[lang]}</h2>
-      </div>
-      <div class="brand-cat-grid">
-        {brand.links.map((l) => (
-          <a class="bcc-card reveal" href={l.url} target="_blank" rel="noopener noreferrer">
-            {l.img && (
-              <div class="bcc-media">
-                <img src={l.img} alt={l.label[lang]} loading="lazy" />
-              </div>
-            )}
-            <div class="bcc-body">
-              <strong>{l.label[lang]}</strong>
-              <span class="bcc-cta">
-                <Icon name="external" size={14} />
-                {CATALOG_UI.hub.spotlightCta[lang]}
-              </span>
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-)}
-
 <!-- ============ ALTRI TOP BRAND (INTERNAL LINKING SEO) ============ -->
 <section class={`section${brandProducts.length > 0 ? " section-alt" : ""}`}>
   <div class="container">
@@ -228,21 +221,22 @@ const breadcrumbSchema = {
   </div>
 </section>
 
-<!-- ============ CTA FINALE ============ -->
-<section class="section">
+<!-- ============ CTA FINALE DISCRETA ============ -->
+<section class="section section-alt">
   <div class="container">
-    <div class="cta-banner reveal">
+    <div class="brand-footer-cta reveal">
       <div>
         <h2>{ctaTitle}</h2>
         <p>{ui.ctaLead[lang]}</p>
       </div>
-      <div class="actions">
-        <a class="btn btn-whatsapp" href={waUrl} target="_blank" rel="noopener">
-          <Icon name="whatsapp" size={18} />
-          {ui.askWa[lang]}
-        </a>
-        <a class="btn btn-ghost" href={href(lang, "contatti")}>
+      <div class="brand-hero-links">
+        <a class="brand-mini-link brand-mini-light" href={href(lang, "contatti")}>
+          <Icon name="pin" size={15} />
           {ui.requestQuote[lang]}
+        </a>
+        <a class="brand-mini-link brand-mini-wa" href={waUrl} target="_blank" rel="noopener">
+          <Icon name="whatsapp" size={15} />
+          WhatsApp
         </a>
       </div>
     </div>

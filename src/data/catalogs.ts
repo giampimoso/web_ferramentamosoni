@@ -172,30 +172,24 @@ export const CAT_GROUPS: CatGroup[] = [
             "La Nordica Extraflame à Domodossola"
           ),
           subheadline: L(
-            "Rivenditore ufficiale per Domodossola e tutta la Val d'Ossola: stufe a pellet, stufe a legna, cucine e camini con installazione e collaudo certificati.",
-            "Offizieller Fachhändler für Domodossola und das Ossolatal: Pelletöfen, Holzöfen, Herde und Kamine mit zertifizierter Installation und Abnahme.",
-            "Official dealer for Domodossola and the Ossola Valley: pellet stoves, wood stoves, cookers and fireplaces with certified installation and commissioning.",
-            "Revendeur officiel pour Domodossola et la vallée d'Ossola : poêles à granulés et à bois, cuisinières et cheminées avec installation et mise en service certifiées."
+            "Stufe a pellet, stufe e cucine a legna, camini e termostufe Made in Italy: sfoglia le linee ufficiali e passa in negozio a Domodossola.",
+            "Pelletöfen, Holzöfen, Holzherde und Kamine Made in Italy: Entdecken Sie die offiziellen Linien und besuchen Sie uns in Domodossola.",
+            "Made-in-Italy pellet stoves, wood stoves, cookers and fireplaces: browse the official ranges and visit us in Domodossola.",
+            "Poêles à granulés, poêles et cuisinières à bois et cheminées Made in Italy : explorez les gammes et passez en magasin à Domodossola."
           ),
           paragraphs: [
             L(
-              "Da Ferramenta Mosoni trovi l'intera gamma La Nordica · Extraflame, leader italiano nel riscaldamento domestico a biomassa. Ti aiutiamo a scegliere la potenza e il modello giusto per la tua casa di montagna o di città, valutando volumi, canna fumaria e consumi.",
-              "Bei Ferramenta Mosoni finden Sie das gesamte Sortiment von La Nordica · Extraflame, dem italienischen Marktführer für Biomasseheizungen. Wir helfen Ihnen bei der Wahl der passenden Leistung und des optimalen Modells für Ihr Haus.",
-              "At Ferramenta Mosoni you will find the full La Nordica · Extraflame range, Italy's leader in wood and pellet home heating. We help you choose the right heat output and model for your home, assessing room volume, flue system and efficiency.",
-              "Chez Ferramenta Mosoni, retrouvez toute la gamme La Nordica · Extraflame, leader italien du chauffage domestique au bois et aux granulés. Nous vous aidons à choisir la puissance et le modèle adaptés à votre logement."
-            ),
-            L(
-              "Seguiamo ogni fase senza intermediari: sopralluogo tecnico, fornitura e posa della canna fumaria, prima accensione certificata, manutenzione stagionale e assistenza per accedere al Conto Termico. Per chi risiede in Svizzera è disponibile la fatturazione Tax-Free con sconto immediato dell'IVA.",
-              "Wir begleiten jeden Schritt aus einer Hand: technische Besichtigung, Schornsteinmontage, zertifizierte Erstinbetriebnahme, Wartung und Unterstützung beim Conto Termico. Für Kunden aus der Schweiz bieten wir Tax-Free-Einkauf mit sofortigem MwSt.-Abzug.",
-              "We handle every step directly: on-site inspection, flue supply and installation, certified commissioning, seasonal maintenance and Conto Termico paperwork. Tax-Free invoicing with immediate VAT deduction is available for Swiss residents.",
-              "Nous gérons chaque étape en direct : visite technique, fourniture et pose du conduit de fumée, mise en service certifiée, entretien saisonnier et dossier Conto Termico. Facturation Tax-Free disponible pour les résidents suisses."
+              "Da Ferramenta Mosoni trovi tutta la gamma La Nordica · Extraflame: dalle stufe a pellet ventilate e canalizzate alle classiche stufe e cucine a legna in ghisa. In Via Romita 20 valutiamo insieme dimensioni delle stanze, potenza termica e finiture per scegliere il modello più adatto alla tua casa.",
+              "Bei Ferramenta Mosoni finden Sie das gesamte Sortiment von La Nordica · Extraflame — von modernen Pelletöfen bis zu klassischen Holzöfen und Herden aus Gusseisen. In der Via Romita 20 stimmen wir Leistung, Maße und Ausführung gemeinsam auf Ihr Haus ab.",
+              "At Ferramenta Mosoni you will find the full La Nordica · Extraflame range, from ventilated and ducted pellet stoves to classic cast-iron wood stoves and cookers. In Via Romita 20 we match room size, output and finishes to your home.",
+              "Chez Ferramenta Mosoni, découvrez toute la gamme La Nordica · Extraflame : poêles à granulés ventilés ou canalisables, poêles et cuisinières à bois en fonte. Via Romita 20, nous définissons ensemble puissance, dimensions et finitions."
             ),
           ],
           highlights: [
-            L("Consulenza personalizzata e sopralluogo in tutta l'Ossola", "Persönliche Beratung und Besichtigung im gesamten Ossolatal", "Personal advice and site survey across the Ossola Valley", "Conseil personnalisé et visite technique dans toute l'Ossola"),
-            L("Installazione, canna fumaria e collaudo certificati", "Zertifizierte Installation, Schornstein und Abnahme", "Certified installation, flue system and commissioning", "Installation, conduit de fumée et mise en service certifiés"),
-            L("Supporto completo per l'incentivo Conto Termico", "Komplette Begleitung für den Conto-Termico-Bonus", "Full support for Conto Termico replacement incentives", "Accompagnement complet pour la prime Conto Termico"),
-            L("Fatturazione Tax-Free per residenti in Svizzera", "Tax-Free-Rechnung für Kunden aus der Schweiz", "Tax-Free invoicing for Swiss residents", "Facturation Tax-Free pour les résidents suisses"),
+            L("Sopralluogo, canna fumaria e installazione certificata in Ossola", "Besichtigung, Schornstein und zertifizierte Montage im Ossolatal", "Site survey, flue system and certified installation in Ossola", "Visite technique, conduit et pose certifiée en Ossola"),
+            L("Prima accensione, collaudo e ricambi originali", "Erstinbetriebnahme, Abnahme und Original-Ersatzteile", "Commissioning, handover and genuine spare parts", "Mise en service, conformité et pièces d'origine"),
+            L("Supporto per l'incentivo Conto Termico", "Unterstützung beim Conto-Termico-Bonus", "Support for Conto Termico incentives", "Accompagnement pour la prime Conto Termico"),
+            L("Tax-Free immediato con STAMP per la Svizzera", "Sofortiges Tax-Free mit STAMP für die Schweiz", "Immediate Tax-Free with STAMP for Switzerland", "Tax-Free immédiat avec STAMP pour la Suisse"),
           ],
           relatedRoute: {
             route: "installazioni",
@@ -252,30 +246,24 @@ export const CAT_GROUPS: CatGroup[] = [
             "Cuisinières à bois Rizzoli à Domodossola"
           ),
           subheadline: L(
-            "Tradizione artigianale altoatesina e rendimenti elevati: scegli in negozio la tua cucina a legna o termocucina Rizzoli con installazione chiavi in mano.",
-            "Südtiroler Handwerkstradition und höchste Effizienz: Konfigurieren Sie Ihren Rizzoli Holzherd im Laden mit schlüsselfertiger Montage.",
-            "South Tyrolean craftsmanship and high efficiency: configure your Rizzoli wood cooker or thermo-cooker in store with turnkey installation.",
-            "Savoir-faire du Tyrol du Sud et haut rendement : configurez votre cuisinière à bois Rizzoli en magasin avec installation clé en main."
+            "Cucine a legna, termocucine e inserti artigianali dall'Alto Adige: sfoglia i cataloghi ufficiali e configura il tuo modello in negozio.",
+            "Handgefertigte Holzherde, Zentralheizungsherde und Einsätze aus Südtirol: Kataloge entdecken und im Laden konfigurieren.",
+            "South Tyrolean wood cookers, thermo-cookers and inserts: browse official catalogues and configure your model in store.",
+            "Cuisinières à bois, thermocuisinières et inserts du Tyrol du Sud : feuilletez les catalogues et configurez votre modèle en magasin."
           ),
           paragraphs: [
             L(
-              "Le cucine a legna Rizzoli uniscono il calore autentico della cottura a legna con materiali costruttivi di altissima qualità, piastre radianti di precisione e design personalizzabile — dalle linee rustiche di montagna alle soluzioni moderne da incasso.",
-              "Rizzoli Holzherde verbinden authentische Holzwärme mit erstklassigen Materialien, präzisen Kochplatten und individuellem Design — von rustikalen Alpenmodellen bis hin zu modernen Einbaulösungen.",
-              "Rizzoli wood cookers combine authentic wood-fired cooking with top-grade construction, precision cast-iron cooktops and customisable finishes — from classic alpine styles to sleek built-in models.",
-              "Les cuisinières à bois Rizzoli allient la chaleur authentique de la cuisson au bois à des matériaux d'exception et un design personnalisable, du style montagnard aux modèles encastrables."
-            ),
-            L(
-              "In negozio a Domodossola ti aiutiamo a configurare misure, lato fumi, rivestimenti in maiolica o acciaio e accessori, fino alla posa certificata nella tua abitazione in Ossola o in Svizzera.",
-              "In unserem Geschäft in Domodossola unterstützen wir Sie bei Maßen, Rauchrohranschluss, Keramik- oder Stahlverkleidung und Zubehör bis zur zertifizierten Montage.",
-              "In our Domodossola showroom we help you configure dimensions, flue outlet side, ceramic or steel cladding and accessories, right through to certified installation.",
-              "Dans notre magasin de Domodossola, nous vous accompagnons sur les dimensions, la sortie de fumée, les revêtements et les accessoires jusqu'à la pose certifiée."
+              "Le cucine a legna Rizzoli uniscono piastre radianti di precisione, forni ad alto rendimento e materiali costruttivi di altissima qualità — dalle linee rustiche di montagna alle soluzioni moderne da incasso. In negozio a Domodossola scegliamo insieme misure, lato uscita fumi, rivestimenti in maiolica o acciaio e accessori.",
+              "Rizzoli Holzherde verbinden präzise Kochplatten, leistungsstarke Backöfen und erstklassige Verarbeitung — von rustikalen Alpenmodellen bis zu modernen Einbaulösungen. Im Laden konfigurieren wir gemeinsam Maße, Rauchrohranschluss, Keramik- oder Stahlverkleidung und Zubehör.",
+              "Rizzoli wood cookers combine precision cooktops, high-efficiency ovens and top-grade construction — from classic alpine styles to sleek built-in models. In our Domodossola store we help you choose dimensions, flue outlet side, ceramic or steel cladding and accessories.",
+              "Les cuisinières à bois Rizzoli allient plaques radiantes de précision, fours performants et matériaux d'exception, du style montagnard aux modèles encastrables. En magasin, nous configurons ensemble dimensions, sortie de fumée, revêtements et accessoires."
             ),
           ],
           highlights: [
-            L("Configurazione completa di colori, finiture e dimensioni", "Komplette Konfiguration von Farben, Oberflächen und Maßen", "Full configuration of colours, finishes and dimensions", "Configuration complète des coloris, finitions et dimensions"),
-            L("Installazione certificata e canne fumarie su misura", "Zertifizierte Montage und maßgeschneiderte Rauchrohre", "Certified installation and custom flue systems", "Installation certifiée et conduits de fumée sur mesure"),
-            L("Accesso agli incentivi Conto Termico", "Zugang zur Conto-Termico-Förderung", "Eligible for Conto Termico incentives", "Éligible aux aides Conto Termico"),
-            L("Tax-Free immediato per clienti dalla Svizzera", "Sofortiges Tax-Free für Kunden aus der Schweiz", "Immediate Tax-Free for Swiss customers", "Tax-Free immédiat pour les clients suisses"),
+            L("Configurazione su misura di colori, finiture e lato fumi", "Maßkonfiguration von Farben, Oberflächen und Rauchanschluss", "Custom configuration of colours, finishes and flue side", "Configuration sur mesure des coloris, finitions et sortie fumée"),
+            L("Sopralluogo, canna fumaria e installazione in Ossola", "Besichtigung, Schornstein und Montage im Ossolatal", "Site survey, flue system and installation in Ossola", "Visite technique, conduit et installation en Ossola"),
+            L("Modelli idonei all'incentivo Conto Termico", "Modelle geeignet für den Conto-Termico-Bonus", "Models eligible for Conto Termico incentives", "Modèles éligibles à la prime Conto Termico"),
+            L("Tax-Free immediato con STAMP per la Svizzera", "Sofortiges Tax-Free mit STAMP für die Schweiz", "Immediate Tax-Free with STAMP for Switzerland", "Tax-Free immédiat avec STAMP pour la Suisse"),
           ],
           relatedRoute: {
             route: "installazioni",
