@@ -610,14 +610,17 @@ a.product-media { display: block; }
 
 /* ---------- Cataloghi: banner promo + accordion per marchio ---------- */
 .cat-banner {
-  display: flex; align-items: center; gap: 1.3rem;
-  background: linear-gradient(90deg, var(--azure), var(--azure-2));
-  color: #fff; border-radius: var(--radius); padding: 1.1rem 1.6rem;
-  margin-bottom: 1.6rem; box-shadow: var(--shadow); transition: transform 0.3s, box-shadow 0.3s;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem;
+  min-height: 76px; width: 100%;
+  background-color: var(--dark);
+  background-image: linear-gradient(90deg, rgba(15, 35, 48, 0.72), rgba(15, 35, 48, 0.48)), var(--banner-bg);
+  background-size: cover; background-position: center;
+  color: #fff; border-radius: var(--radius); padding: 1.15rem 1.7rem;
+  margin-bottom: 1.4rem; box-shadow: var(--shadow);
+  transition: transform 0.25s, box-shadow 0.25s, filter 0.25s;
 }
-.cat-banner:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
-.cat-banner img { height: 44px; width: auto; }
-.cat-banner strong { flex: 1; font-size: 1.02rem; }
+.cat-banner:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); filter: brightness(1.06); }
+.cat-banner strong { font-size: 1.08rem; letter-spacing: 0.01em; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
 
 .cat-groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.85rem; }
 .cat-group {
@@ -631,7 +634,7 @@ a.product-media { display: block; }
 }
 .cat-group summary::-webkit-details-marker { display: none; }
 .cat-group summary:hover { background: var(--brand-soft); }
-.cg-logo { height: 40px; max-width: 160px; width: auto; object-fit: contain; flex-shrink: 0; }
+.cg-logo { height: 46px; max-width: 175px; width: auto; object-fit: contain; flex-shrink: 0; }
 .cg-name { flex: 1; min-width: 0; font-weight: 700; font-size: 1.08rem; }
 .cat-group summary svg { color: var(--muted); transform: rotate(90deg); transition: transform 0.25s; flex-shrink: 0; }
 .cat-group[open] summary svg { transform: rotate(-90deg); }
@@ -779,7 +782,7 @@ a.product-media { display: block; }
 
 @media (max-width: 640px) {
   .cat-group summary, .cat-single { gap: 0.75rem; padding: 0.85rem 1rem; flex-wrap: wrap; }
-  .cg-logo { height: 30px; max-width: 96px; }
+  .cg-logo { height: 36px; max-width: 118px; }
   .cs-label { display: none; }
   .eol-pill { width: 100%; justify-content: center; order: 4; margin-top: 0.25rem; }
 }
@@ -1007,12 +1010,17 @@ a.product-media { display: block; }
   padding-bottom: 0.9rem; border-bottom: 1px solid var(--line);
 }
 .bh-incentive {
-  display: flex; align-items: center; gap: 0.75rem;
-  margin-top: 1.25rem; padding: 0.8rem 1rem; border-radius: var(--radius-sm);
-  background: var(--azure-soft); color: var(--azure-2); font-weight: 700; font-size: 0.9rem;
+  display: flex; align-items: center; justify-content: center; gap: 0.65rem;
+  margin-top: 1.25rem; min-height: 60px; padding: 0.9rem 1.2rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--dark);
+  background-image: linear-gradient(90deg, rgba(15, 35, 48, 0.72), rgba(15, 35, 48, 0.48)), var(--banner-bg);
+  background-size: cover; background-position: center;
+  color: #fff; font-weight: 700; font-size: 0.94rem;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s, filter 0.2s;
 }
-.bh-incentive img { height: 28px; width: auto; }
-.bh-incentive span { flex: 1; }
+.bh-incentive:hover { transform: translateY(-2px); filter: brightness(1.06); }
 
 .other-brands-grid {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.9rem;

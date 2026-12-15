@@ -152,12 +152,17 @@ const faqSchema = {
       <div class="container">
         <div class="section-head reveal">
           <h2>{g.title[lang]}</h2>
-          <p class="lead">{g.intro[lang]}</p>
+          {g.intro[lang] && <p class="lead">{g.intro[lang]}</p>}
         </div>
 
         {g.banner && (
-          <a class="cat-banner reveal" href={g.banner.url} target="_blank" rel="noopener noreferrer">
-            {g.banner.img && <img src={g.banner.img} alt={g.banner.label[lang]} loading="lazy" />}
+          <a
+            class="cat-banner reveal"
+            href={g.banner.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={g.banner.img ? `--banner-bg:url('${g.banner.img}')` : undefined}
+          >
             <strong>{g.banner.label[lang]}</strong>
             <Icon name="external" size={18} />
           </a>
@@ -217,8 +222,6 @@ const faqSchema = {
                     <Icon name="chevronL" size={18} />
                   </summary>
                   <div class="cg-body">
-                    <p class="cg-desc">{b.desc[lang]}</p>
-
                     {(b.deep || internalHref) && (
                       <div class="cg-actions">
                         {b.deep && (

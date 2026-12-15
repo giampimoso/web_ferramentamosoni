@@ -92,30 +92,17 @@ export interface CatGroup {
 const L = (it: string, de: string, en: string, fr: string): LocalizedText => ({ it, de, en, fr });
 
 export const CAT_GROUPS: CatGroup[] = [
-  /* ============================================================
-     1. STUFE, CUCINE E CAMINI A LEGNA E PELLET
-     ============================================================ */
   {
     id: "stufe",
-    shortTitle: L("Stufe & Camini", "Öfen & Kamine", "Stoves & Fireplaces", "Poêles & Cheminées"),
-    title: L(
-      "Stufe, cucine e camini a legna e pellet",
-      "Öfen, Küchenherde und Kamine — Holz & Pellet",
-      "Stoves, cookers and fireplaces — wood & pellet",
-      "Poêles, cuisinières et cheminées — bois & granulés"
-    ),
-    intro: L(
-      "Rivenditore specializzato a Domodossola e in tutta l'Ossola: vendita, installazione certificata, canne fumarie, pellet ENplus A1 e pratica Conto Termico.",
-      "Fachhändler in Domodossola und im gesamten Ossolatal: Verkauf, zertifizierte Installation, Schornsteinsysteme, ENplus-A1-Pellets und Conto-Termico-Beratung.",
-      "Specialist dealer in Domodossola and across the Ossola Valley: sales, certified installation, flue systems, ENplus A1 pellets and Conto Termico incentives.",
-      "Revendeur spécialisé à Domodossola et dans toute l'Ossola : vente, installation certifiée, conduits de fumée, granulés ENplus A1 et aide Conto Termico."
-    ),
+    shortTitle: L("Stufe", "Öfen", "Stoves", "Poêles"),
+    title: L("Stufe e riscaldamento", "Öfen und Heizung", "Stoves & heating", "Poêles et chauffage"),
+    intro: L("", "", "", ""),
     banner: {
       label: L(
-        "Scopri gli incentivi del Conto Termico per sostituire la tua vecchia stufa",
-        "Entdecken Sie die Conto-Termico-Förderung beim Austausch Ihres alten Ofens",
-        "Discover the Conto Termico incentive for replacing your old stove",
-        "Découvrez les incitatifs du Conto Termico pour remplacer votre ancien poêle"
+        "Scopri il Conto Termico",
+        "Conto Termico entdecken",
+        "Discover Conto Termico",
+        "Découvrir le Conto Termico"
       ),
       url: "https://www.lanordica-extraflame.com/it/risparmio/conto-termico/",
       img: "/images/brands/conto-termico.png",
@@ -308,148 +295,11 @@ export const CAT_GROUPS: CatGroup[] = [
       },
     ],
   },
-
-  /* ============================================================
-     2. ELETTROUTENSILI E PULIZIA
-     ============================================================ */
   {
-    id: "elettroutensili",
-    shortTitle: L("Elettroutensili", "Elektrowerkzeuge", "Power Tools", "Outillage"),
-    title: L(
-      "Elettroutensili, utensileria e idropulitrici",
-      "Elektro- & Handwerkzeuge und Hochdruckreiniger",
-      "Power & hand tools and pressure washers",
-      "Outillage électrique, à main & nettoyeurs"
-    ),
-    intro: L(
-      "Trapani, avvitatori, smerigliatrici, seghetti e idropulitrici per artigiani e fai-da-te, con assistenza tecnica e ricambi in negozio a Domodossola.",
-      "Bohrmaschinen, Akkuschrauber, Winkelschleifer, Sägen und Hochdruckreiniger für Handwerker und Heimwerker — mit technischem Service im Laden.",
-      "Drills, impact drivers, grinders, saws and pressure washers for tradespeople and DIYers, backed by in-store technical support in Domodossola.",
-      "Perceuses, visseuses, meuleuses, scies et nettoyeurs haute pression pour professionnels et bricoleurs, avec service après-vente en magasin."
-    ),
-    brands: [
-      {
-        slug: "makita",
-        name: "Makita",
-        logo: "/images/brands/makita.png",
-        badge: "official",
-        desc: L(
-          "Elettroutensili professionali a batteria LXT 18V e XGT 40V, giardinaggio a batteria, trapani, avvitatori e accessori originali.",
-          "Professionelle Akku-Werkzeuge LXT 18V & XGT 40V, Akku-Gartengeräte, Bohrer, Schrauber und Originalzubehör.",
-          "Professional LXT 18V & XGT 40V cordless power tools, garden tools, drills, drivers and genuine accessories.",
-          "Outillage professionnel sans fil LXT 18V & XGT 40V, jardinage à batterie, perceuses, visseuses et accessoires d'origine."
-        ),
-        keywords: "makita trapano avvitatore batteria 18v lxt xgt smerigliatrice elettroutensili professionale",
-        links: [
-          { label: L("Cataloghi e volantini ufficiali", "Offizielle Kataloge & Aktionen", "Official catalogues & flyers", "Catalogues & brochures officiels"), url: "https://www.makita.it/cataloghi.html", img: "/images/brands/makita-dtd173.png" },
-        ],
-      },
-      {
-        slug: "bosch",
-        name: "Bosch",
-        logo: "/images/brands/bosch-diy.png",
-        badge: "official",
-        desc: L(
-          "Bosch Professional (linea blu) per artigiani e industria, e Bosch Fai-da-te (linea verde) per casa e giardino. Ampia disponibilità di accessori.",
-          "Bosch Professional (blaue Linie) für Handwerk und Industrie sowie Bosch DIY (grüne Linie) für Haus und Garten.",
-          "Bosch Professional (blue line) for tradespeople and Bosch DIY (green line) for home and garden, plus a wide range of accessories.",
-          "Bosch Professional (gamme bleue) pour professionnels et Bosch bricolage (gamme verte) pour maison et jardin, avec large choix d'accessoires."
-        ),
-        keywords: "bosch professional linea blu verde fai da te trapano avvitatore laser smerigliatrice",
-        links: [
-          { label: L("Bosch Professional — linea blu", "Bosch Professional — blaue Linie", "Bosch Professional — blue line", "Bosch Professional — gamme bleue"), url: "https://www.bosch-professional.com/it/it/artigianato-industria-101271-ocs-c/", img: "/images/brands/bosch-pro.png" },
-          { label: L("Bosch Fai-da-te — linea verde", "Bosch Heimwerken — grüne Linie", "Bosch DIY — green line", "Bosch bricolage — gamme verte"), url: "https://www.bosch-diy.com/it/it/elettroutensili", img: "/images/brands/bosch-diy.png" },
-        ],
-      },
-      {
-        slug: "ryobi",
-        name: "Ryobi",
-        logo: "/images/brands/ryobi.jpg",
-        badge: "instore",
-        desc: L(
-          "Sistema ONE+ 18V: oltre 200 utensili per fai-da-te e giardino compatibili con la stessa batteria. Ottimo rapporto qualità/prezzo.",
-          "ONE+ 18V System: über 200 Werkzeuge für Heimwerken und Garten mit demselben Akku. Starkes Preis-Leistungs-Verhältnis.",
-          "ONE+ 18V system: over 200 DIY and garden tools powered by a single battery. Great value for money.",
-          "Système ONE+ 18V : plus de 200 outils bricolage et jardin compatibles avec la même batterie. Excellent rapport qualité/prix."
-        ),
-        keywords: "ryobi one+ 18v batteria fai da te giardino trapano decespugliatore soffiatore",
-        links: [
-          { label: L("Gamma ONE+ e volantini", "ONE+ Sortiment & Prospekte", "ONE+ range & flyers", "Gamme ONE+ & brochures"), url: "https://it.ryobitools.eu/header/cataloghi-e-volantini/", img: "/images/brands/ryobi-tools.png" },
-        ],
-      },
-      {
-        slug: "karcher",
-        name: "Kärcher",
-        logo: "/images/brands/kaercher.svg",
-        badge: "instore",
-        desc: L(
-          "Idropulitrici ad alta pressione, aspiratori solidi-liquidi e lavapavimenti per casa, auto, giardino e uso professionale.",
-          "Hochdruckreiniger, Nass-/Trockensauger und Reinigungsgeräte für Haus, Auto, Garten und Gewerbe.",
-          "High-pressure washers, wet & dry vacuums and cleaning equipment for home, car, garden and trade use.",
-          "Nettoyeurs haute pression, aspirateurs eau et poussière et équipements de nettoyage pour maison, auto et jardin."
-        ),
-        keywords: "karcher kärcher idropulitrice k3 k4 k5 aspiratore bidone aspiratutto pulizia",
-        internalLink: {
-          productId: "karcher-k3",
-          label: L("Kärcher K3 in offerta", "Kärcher K3 im Angebot", "Kärcher K3 on offer", "Kärcher K3 en promotion"),
-        },
-        links: [
-          { label: L("Catalogo idropulitrici e pulizia", "Katalog Hochdruckreiniger & Reinigung", "Pressure washers & cleaning catalogue", "Catalogue nettoyeurs haute pression"), url: "https://www.kaercher.com/it/home-garden.html", img: "/images/karcher-k3.jpg" },
-        ],
-      },
-      {
-        slug: "usag",
-        name: "Usag",
-        logo: "/images/brands/usag.svg",
-        badge: "instore",
-        desc: L(
-          "Utensileria a mano professionale Made in Italy dal 1926: chiavi, bussole, cricchetti, carrelli e cassette porta utensili per officine e artigiani.",
-          "Professionelles Handwerkzeug Made in Italy seit 1926: Schlüssel, Stecknüsse, Ratschen, Werkstattwagen und Werkzeugkästen.",
-          "Professional Made-in-Italy hand tools since 1926: wrenches, sockets, ratchets, tool trolleys and chests for workshops.",
-          "Outillage à main professionnel Made in Italy depuis 1926 : clés, douilles, cliquets, servantes et coffres pour ateliers."
-        ),
-        keywords: "usag utensili chiavi bussole cricchetti carrello officina utensileria professionale",
-        links: [
-          { label: L("Utensileria professionale e catalogo", "Professionelles Handwerkzeug & Katalog", "Professional hand tools & catalogue", "Outillage à main professionnel & catalogue"), url: "https://usag.it/" },
-        ],
-      },
-      {
-        slug: "stanley",
-        name: "Stanley",
-        logo: "/images/brands/stanley.svg",
-        badge: "instore",
-        desc: L(
-          "Utensili manuali ed elettroutensili per cantiere e fai-da-te: metri, coltelli, livelle, avvitatori e sistemi a batteria.",
-          "Hand- und Elektrowerkzeuge für Baustelle und Heimwerken: Maßbänder, Cuttermesser, Wasserwaagen und Akkuschrauber.",
-          "Hand and power tools for the jobsite and DIY: tape measures, knives, levels, drills and cordless systems.",
-          "Outillage à main et électrique pour chantier et bricolage : mètres, cutters, niveaux et visseuses sans fil."
-        ),
-        keywords: "stanley utensili metro livella cutter avvitatore trapano fai da te cantiere",
-        links: [
-          { label: L("Utensili manuali ed elettroutensili", "Hand- und Elektrowerkzeuge", "Hand & power tools", "Outillage à main et électrique"), url: "https://www.stanleytools.it/" },
-        ],
-      },
-    ],
-  },
-
-  /* ============================================================
-     3. FORNI, BARBECUE E CUCINA D'ECCELLENZA
-     ============================================================ */
-  {
-    id: "cucina-forni",
-    shortTitle: L("Forni & BBQ", "Öfen & BBQ", "Ovens & BBQ", "Fours & BBQ"),
-    title: L(
-      "Forni, barbecue e cucina d'eccellenza",
-      "Öfen, Barbecue und feine Kochkultur",
-      "Ovens, barbecue and premium cookware",
-      "Fours, barbecues et cuisine d'excellence"
-    ),
-    intro: L(
-      "Forni per pizza a legna e gas, barbecue da esterno e coltelleria svizzera selezionata in negozio a Domodossola.",
-      "Holz- und Gas-Pizzaöfen, Outdoor-Grills und Schweizer Messer in unserem Geschäft in Domodossola.",
-      "Wood- and gas-fired pizza ovens, outdoor barbecues and Swiss cutlery selected in store in Domodossola.",
-      "Fours à pizza au bois et au gaz, barbecues d'extérieur et coutellerie suisse sélectionnés en magasin à Domodossola."
-    ),
+    id: "casalinghi",
+    shortTitle: L("Casalinghi", "Haushalt", "Kitchenware", "Maison"),
+    title: L("Casalinghi, cucina ed elettrodomestici", "Haushalt, Küche & Elektrogeräte", "Kitchenware, cooking & appliances", "Maison, cuisine & électroménager"),
+    intro: L("", "", "", ""),
     brands: [
       {
         slug: "fontana-forni",
@@ -485,59 +335,6 @@ export const CAT_GROUPS: CatGroup[] = [
           { label: L("Forni per pizza Ooni", "Ooni Pizzaöfen entdecken", "Explore Ooni pizza ovens", "Découvrir les fours à pizza Ooni"), url: "https://it.ooni.com/collections/ovens", img: "/images/brands/ooni-forno.png" },
         ],
       },
-      {
-        slug: "le-creuset",
-        name: "Le Creuset",
-        logo: "/images/brands/lecreuset-logo.png",
-        badge: "order",
-        discontinued: true,
-        desc: L(
-          "Non siamo più rivenditori Le Creuset: scopri perché il marchio non fornisce più molti negozi locali e le alternative in negozio.",
-          "Wir sind kein Le-Creuset-Händler mehr: Erfahren Sie warum und entdecken Sie unsere Alternativen im Laden.",
-          "We are no longer a Le Creuset dealer: read why the brand stopped supplying many local shops and see our in-store alternatives.",
-          "Nous ne sommes plus revendeur Le Creuset : découvrez pourquoi et nos alternatives en magasin."
-        ),
-        keywords: "le creuset cocotte ghisa pentola pentole smaltata rivenditore",
-        links: [],
-      },
-      {
-        slug: "victorinox",
-        name: "Victorinox",
-        logo: "/images/brands/victorinox.svg",
-        badge: "instore",
-        desc: L(
-          "Coltellini svizzeri multiuso originali, coltelli da cucina professionali e da macellaio. In negozio offriamo anche il servizio di affilatura.",
-          "Originale Schweizer Taschenmesser, Profi-Küchenmesser und Metzgerbesteck. Im Laden bieten wir auch unseren Schleifservice an.",
-          "Original Swiss Army Knives and professional kitchen cutlery. We also offer an in-store blade sharpening service.",
-          "Couteaux suisses multiusages d'origine et couteaux de cuisine professionnels. Service d'affûtage également disponible en magasin."
-        ),
-        keywords: "victorinox coltellino svizzero coltelli cucina affilatura multiuso outdoor",
-        links: [
-          { label: L("Coltellini svizzeri e coltelli", "Schweizer Messer & Küchenmesser", "Swiss Army Knives & cutlery", "Couteaux suisses & coutellerie"), url: "https://www.victorinox.com/it/Prodotti/Swiss-Army-Knife%E2%84%A2-and-Tools/c/SAK_AllProducts/", img: "/images/brands/victorinox-sak.png" },
-        ],
-      },
-    ],
-  },
-
-  /* ============================================================
-     4. ELETTRODOMESTICI PER LA CASA E DA INCASSO
-     ============================================================ */
-  {
-    id: "elettrodomestici",
-    shortTitle: L("Elettrodomestici", "Haushaltsgeräte", "Appliances", "Électroménager"),
-    title: L(
-      "Elettrodomestici per la casa e da incasso",
-      "Haushalts- und Einbaugeräte",
-      "Major and built-in home appliances",
-      "Électroménager pour la maison et encastrable"
-    ),
-    intro: L(
-      "Grandi elettrodomestici a libera installazione e da incasso con consulenza su misure, classe energetica, consegna e ritiro usato a Domodossola e in Ossola.",
-      "Stand- und Einbau-Haushaltsgeräte mit Beratung zu Maßen und Energieeffizienz, Lieferung und Altgeräte-Mitnahme in Domodossola.",
-      "Freestanding and built-in major appliances with sizing advice, energy-rating guidance and delivery across Domodossola and Ossola.",
-      "Gros électroménager pose libre et encastrable avec conseil sur les dimensions, la classe énergétique et la livraison à Domodossola."
-    ),
-    brands: [
       {
         slug: "electrolux",
         name: "Electrolux",
@@ -605,44 +402,6 @@ export const CAT_GROUPS: CatGroup[] = [
           { label: L("Forni e cucina", "Backöfen & Küche", "Ovens & kitchen", "Fours & cuisine"), url: "https://www.candy-home.com/it_IT/forni/", img: "/images/brands/candy-forno.png" },
         ],
       },
-    ],
-  },
-
-  /* ============================================================
-     5. CASALINGHI E CUCINA ITALIANI
-     ============================================================ */
-  {
-    id: "casalinghi",
-    shortTitle: L("Casalinghi", "Haushalt", "Kitchenware", "Arts de la table"),
-    title: L(
-      "Casalinghi e articoli per la cucina italiani",
-      "Italienische Haushalts- und Küchenartikel",
-      "Italian household and kitchenware brands",
-      "Articles ménagers et de cuisine italiens"
-    ),
-    intro: L(
-      "Pentole, padelle, caffettiere Moka, ricambi guarnizioni e oggetti di design Made in Italy sempre disponibili nel nostro reparto casa.",
-      "Töpfe, Pfannen, Moka-Espressokocher, Ersatzdichtungen und italienische Designobjekte ständig in unserer Haushaltsabteilung.",
-      "Pots, pans, Moka coffee makers, spare gaskets and Made-in-Italy design icons always stocked in our homeware department.",
-      "Casseroles, poêles, cafetières Moka, joints de rechange et objets design Made in Italy disponibles dans notre rayon maison."
-    ),
-    brands: [
-      {
-        slug: "bialetti",
-        name: "Bialetti",
-        logo: "/images/brands/bialetti.png",
-        badge: "instore",
-        desc: L(
-          "Moka Express, Brikka, caffettiere per induzione, guarnizioni e filtri di ricambio originali disponibili in negozio in tutte le misure.",
-          "Moka Express, Brikka, Induktions-Espressokocher sowie originale Ersatzdichtungen und Siebe in allen Größen auf Lager.",
-          "Moka Express, Brikka, induction coffee makers plus genuine spare gaskets and filters in every cup size in store.",
-          "Moka Express, Brikka, cafetières induction, joints et filtres de rechange d'origine en magasin dans toutes les tailles."
-        ),
-        keywords: "bialetti moka caffettiera caffe induzione guarnizioni ricambi",
-        links: [
-          { label: L("Caffettiere Moka e accessori", "Moka-Kocher & Zubehör", "Moka makers & accessories", "Cafetières Moka & accessoires"), url: "https://www.bialetti.com/it_it/", img: "/images/brands/moka_express.webp" },
-        ],
-      },
       {
         slug: "pentole-agnelli",
         name: "Pentole Agnelli",
@@ -676,6 +435,54 @@ export const CAT_GROUPS: CatGroup[] = [
         ],
       },
       {
+        slug: "bialetti",
+        name: "Bialetti",
+        logo: "/images/brands/bialetti.png",
+        badge: "instore",
+        desc: L(
+          "Moka Express, Brikka, caffettiere per induzione, guarnizioni e filtri di ricambio originali disponibili in negozio in tutte le misure.",
+          "Moka Express, Brikka, Induktions-Espressokocher sowie originale Ersatzdichtungen und Siebe in allen Größen auf Lager.",
+          "Moka Express, Brikka, induction coffee makers plus genuine spare gaskets and filters in every cup size in store.",
+          "Moka Express, Brikka, cafetières induction, joints et filtres de rechange d'origine en magasin dans toutes les tailles."
+        ),
+        keywords: "bialetti moka caffettiera caffe induzione guarnizioni ricambi",
+        links: [
+          { label: L("Caffettiere Moka e accessori", "Moka-Kocher & Zubehör", "Moka makers & accessories", "Cafetières Moka & accessoires"), url: "https://www.bialetti.com/it_it/", img: "/images/brands/moka_express.webp" },
+        ],
+      },
+      {
+        slug: "victorinox",
+        name: "Victorinox",
+        logo: "/images/brands/victorinox.svg",
+        badge: "instore",
+        desc: L(
+          "Coltellini svizzeri multiuso originali, coltelli da cucina professionali e da macellaio. In negozio offriamo anche il servizio di affilatura.",
+          "Originale Schweizer Taschenmesser, Profi-Küchenmesser und Metzgerbesteck. Im Laden bieten wir auch unseren Schleifservice an.",
+          "Original Swiss Army Knives and professional kitchen cutlery. We also offer an in-store blade sharpening service.",
+          "Couteaux suisses multiusages d'origine et couteaux de cuisine professionnels. Service d'affûtage également disponible en magasin."
+        ),
+        keywords: "victorinox coltellino svizzero coltelli cucina affilatura multiuso outdoor",
+        links: [
+          { label: L("Coltellini svizzeri e coltelli", "Schweizer Messer & Küchenmesser", "Swiss Army Knives & cutlery", "Couteaux suisses & coutellerie"), url: "https://www.victorinox.com/it/Prodotti/Swiss-Army-Knife%E2%84%A2-and-Tools/c/SAK_AllProducts/", img: "/images/brands/victorinox-sak.png" },
+        ],
+      },
+      {
+        slug: "birra-ferrari",
+        name: "Ferrari Group — Enologia & Birra",
+        logo: "/images/brands/birra-ferrari.png",
+        badge: "instore",
+        desc: L(
+          "Attrezzature per imbottigliamento, tappatrici, damigiane, kit per birra artigianale fatta in casa, vino e conserve.",
+          "Abfülltechnik, Verkorker, Gärballons sowie Zubehör für Hausbrauen, Weinbereitung und Einkochen.",
+          "Bottling equipment, cappers, demijohns and kits for homebrewing, winemaking and food preserving.",
+          "Équipement d'embouteillage, capsuleuses, dames-jeannes et kits pour bière artisanale, vin et conserves."
+        ),
+        keywords: "ferrari birra vino enologia tappatrice imbottigliamento damigiane conserve",
+        links: [
+          { label: L("Catalogo enologia e homebrewing", "Katalog Wein & Hausbrauen", "Winemaking & homebrewing catalogue", "Catalogue œnologie & brassage"), url: "https://www.ferrarigroup.com/", img: "/images/brands/birra-ferrari.png" },
+        ],
+      },
+      {
         slug: "ballarini",
         name: "Ballarini",
         logo: "/images/brands/ballarini.png",
@@ -692,28 +499,94 @@ export const CAT_GROUPS: CatGroup[] = [
           { label: L("Padelle antiaderenti Made in Italy", "Antihaft-Pfannen Made in Italy", "Made-in-Italy non-stick pans", "Poêles antiadhésives Made in Italy"), url: "https://www.zwilling.com/it/ballarini/", img: "/images/brands/ballarini-padella.png" },
         ],
       },
+      {
+        slug: "le-creuset",
+        name: "Le Creuset",
+        logo: "/images/brands/lecreuset-logo.png",
+        badge: "order",
+        discontinued: true,
+        desc: L(
+          "Non siamo più rivenditori Le Creuset: scopri perché il marchio non fornisce più molti negozi locali e le alternative in negozio.",
+          "Wir sind kein Le-Creuset-Händler mehr: Erfahren Sie warum und entdecken Sie unsere Alternativen im Laden.",
+          "We are no longer a Le Creuset dealer: read why the brand stopped supplying many local shops and see our in-store alternatives.",
+          "Nous ne sommes plus revendeur Le Creuset : découvrez pourquoi et nos alternatives en magasin."
+        ),
+        keywords: "le creuset cocotte ghisa pentola pentole smaltata rivenditore",
+        links: [],
+      },
     ],
   },
-
-  /* ============================================================
-     6. GIARDINO, LAVORO, VERNICI & TEMPO LIBERO
-     ============================================================ */
   {
-    id: "giardino-lavoro",
-    shortTitle: L("Giardino, Lavoro & Vernici", "Garten, Arbeit & Farben", "Garden, Work & Paint", "Jardin, Travail & Peinture"),
-    title: L(
-      "Giardino, abbigliamento da lavoro, vernici e hobby",
-      "Garten, Arbeitskleidung, Farben & Hobby",
-      "Garden, workwear, paints & hobby",
-      "Jardin, vêtements de travail, peintures & loisirs"
-    ),
-    intro: L(
-      "Robot tagliaerba Ambrogio con installazione in giardino, DPI e abbigliamento Delta Plus, vernici decorative e restauro del legno.",
-      "Ambrogio Mähroboter mit Garteninstallation, Delta Plus Arbeitskleidung, Dekorfarben und Holzpflege.",
-      "Ambrogio robotic lawn mowers with garden installation, Delta Plus workwear & PPE, decorative paints and wood restoration.",
-      "Robots tondeuses Ambrogio avec installation au jardin, vêtements de travail Delta Plus, peintures décoratives et soin du bois."
-    ),
+    id: "ferramenta",
+    shortTitle: L("Ferramenta", "Eisenwaren", "Hardware", "Quincaillerie"),
+    title: L("Ferramenta, utensileria e fornitori", "Eisenwaren, Werkzeuge & Lieferanten", "Hardware, tools & suppliers", "Quincaillerie, outillage & fournisseurs"),
+    intro: L("", "", "", ""),
     brands: [
+      {
+        slug: "makita",
+        name: "Makita",
+        logo: "/images/brands/makita.png",
+        badge: "official",
+        desc: L(
+          "Elettroutensili professionali a batteria LXT 18V e XGT 40V, giardinaggio a batteria, trapani, avvitatori e accessori originali.",
+          "Professionelle Akku-Werkzeuge LXT 18V & XGT 40V, Akku-Gartengeräte, Bohrer, Schrauber und Originalzubehör.",
+          "Professional LXT 18V & XGT 40V cordless power tools, garden tools, drills, drivers and genuine accessories.",
+          "Outillage professionnel sans fil LXT 18V & XGT 40V, jardinage à batterie, perceuses, visseuses et accessoires d'origine."
+        ),
+        keywords: "makita trapano avvitatore batteria 18v lxt xgt smerigliatrice elettroutensili professionale",
+        links: [
+          { label: L("Cataloghi e volantini ufficiali", "Offizielle Kataloge & Aktionen", "Official catalogues & flyers", "Catalogues & brochures officiels"), url: "https://www.makita.it/cataloghi.html", img: "/images/brands/makita-dtd173.png" },
+        ],
+      },
+      {
+        slug: "bosch",
+        name: "Bosch",
+        logo: "/images/brands/bosch-diy.png",
+        badge: "official",
+        desc: L(
+          "Bosch Professional (linea blu) per artigiani e industria, e Bosch Fai-da-te (linea verde) per casa e giardino. Ampia disponibilità di accessori.",
+          "Bosch Professional (blaue Linie) für Handwerk und Industrie sowie Bosch DIY (grüne Linie) für Haus und Garten.",
+          "Bosch Professional (blue line) for tradespeople and Bosch DIY (green line) for home and garden, plus a wide range of accessories.",
+          "Bosch Professional (gamme bleue) pour professionnels et Bosch bricolage (gamme verte) pour maison et jardin, avec large choix d'accessoires."
+        ),
+        keywords: "bosch professional linea blu verde fai da te trapano avvitatore laser smerigliatrice",
+        links: [
+          { label: L("Bosch Professional — linea blu", "Bosch Professional — blaue Linie", "Bosch Professional — blue line", "Bosch Professional — gamme bleue"), url: "https://www.bosch-professional.com/it/it/artigianato-industria-101271-ocs-c/", img: "/images/brands/bosch-pro.png" },
+          { label: L("Bosch Fai-da-te — linea verde", "Bosch Heimwerken — grüne Linie", "Bosch DIY — green line", "Bosch bricolage — gamme verte"), url: "https://www.bosch-diy.com/it/it/elettroutensili", img: "/images/brands/bosch-diy.png" },
+        ],
+      },
+      {
+        slug: "ryobi",
+        name: "Ryobi",
+        logo: "/images/brands/ryobi.jpg",
+        badge: "instore",
+        desc: L(
+          "Sistema ONE+ 18V: oltre 200 utensili per fai-da-te e giardino compatibili con la stessa batteria. Ottimo rapporto qualità/prezzo.",
+          "ONE+ 18V System: über 200 Werkzeuge für Heimwerken und Garten mit demselben Akku. Starkes Preis-Leistungs-Verhältnis.",
+          "ONE+ 18V system: over 200 DIY and garden tools powered by a single battery. Great value for money.",
+          "Système ONE+ 18V : plus de 200 outils bricolage et jardin compatibles avec la même batterie. Excellent rapport qualité/prix."
+        ),
+        keywords: "ryobi one+ 18v batteria fai da te giardino trapano decespugliatore soffiatore",
+        links: [
+          { label: L("Gamma ONE+ e volantini", "ONE+ Sortiment & Prospekte", "ONE+ range & flyers", "Gamme ONE+ & brochures"), url: "https://it.ryobitools.eu/header/cataloghi-e-volantini/", img: "/images/brands/ryobi-tools.png" },
+        ],
+      },
+      {
+        slug: "karcher",
+        name: "Kärcher",
+        logo: "/images/brands/kaercher.svg",
+        badge: "instore",
+        desc: L(
+          "Idropulitrici ad alta pressione, aspiratori solidi-liquidi e lavapavimenti per casa, auto, giardino e uso professionale.",
+          "Hochdruckreiniger, Nass-/Trockensauger und Reinigungsgeräte für Haus, Auto, Garten und Gewerbe.",
+          "High-pressure washers, wet & dry vacuums and cleaning equipment for home, car, garden and trade use.",
+          "Nettoyeurs haute pression, aspirateurs eau et poussière et équipements de nettoyage pour maison, auto et jardin."
+        ),
+        keywords: "karcher kärcher idropulitrice k3 k4 k5 aspiratore bidone aspiratutto pulizia",
+        links: [
+          { label: L("Catalogo idropulitrici e pulizia", "Katalog Hochdruckreiniger & Reinigung", "Pressure washers & cleaning catalogue", "Catalogue nettoyeurs haute pression"), url: "https://www.kaercher.com/it/home-garden.html", img: "/images/karcher-k3.jpg" },
+        ],
+      },
       {
         slug: "ambrogio-robot",
         name: "Ambrogio Robot",
@@ -739,6 +612,38 @@ export const CAT_GROUPS: CatGroup[] = [
         links: [
           { label: L("Catalogo 2025 PDF", "Katalog 2025 PDF", "2025 Catalogue PDF", "Catalogue 2025 PDF"), url: "https://storage.e.jimdo.com/file/ec6c8bf6-058c-4d26-ab53-f3f37f110f8b/Ambrogio%20Katalog%202025%20EN-IT.pdf", img: "/images/brands/ambrogio-twenty.webp" },
           { label: L("Tutti i modelli Ambrogio", "Alle Ambrogio-Modelle", "All Ambrogio models", "Tous les modèles Ambrogio"), url: "https://www.ambrogiorobot.com/it/modelli-tagliaerba", img: "/images/brands/ambrogio-zeta.webp" },
+        ],
+      },
+      {
+        slug: "usag",
+        name: "Usag",
+        logo: "/images/brands/usag.svg",
+        badge: "instore",
+        desc: L(
+          "Utensileria a mano professionale Made in Italy dal 1926: chiavi, bussole, cricchetti, carrelli e cassette porta utensili per officine e artigiani.",
+          "Professionelles Handwerkzeug Made in Italy seit 1926: Schlüssel, Stecknüsse, Ratschen, Werkstattwagen und Werkzeugkästen.",
+          "Professional Made-in-Italy hand tools since 1926: wrenches, sockets, ratchets, tool trolleys and chests for workshops.",
+          "Outillage à main professionnel Made in Italy depuis 1926 : clés, douilles, cliquets, servantes et coffres pour ateliers."
+        ),
+        keywords: "usag utensili chiavi bussole cricchetti carrello officina utensileria professionale",
+        links: [
+          { label: L("Utensileria professionale e catalogo", "Professionelles Handwerkzeug & Katalog", "Professional hand tools & catalogue", "Outillage à main professionnel & catalogue"), url: "https://usag.it/" },
+        ],
+      },
+      {
+        slug: "stanley",
+        name: "Stanley",
+        logo: "/images/brands/stanley.svg",
+        badge: "instore",
+        desc: L(
+          "Utensili manuali ed elettroutensili per cantiere e fai-da-te: metri, coltelli, livelle, avvitatori e sistemi a batteria.",
+          "Hand- und Elektrowerkzeuge für Baustelle und Heimwerken: Maßbänder, Cuttermesser, Wasserwaagen und Akkuschrauber.",
+          "Hand and power tools for the jobsite and DIY: tape measures, knives, levels, drills and cordless systems.",
+          "Outillage à main et électrique pour chantier et bricolage : mètres, cutters, niveaux et visseuses sans fil."
+        ),
+        keywords: "stanley utensili metro livella cutter avvitatore trapano fai da te cantiere",
+        links: [
+          { label: L("Utensili manuali ed elettroutensili", "Hand- und Elektrowerkzeuge", "Hand & power tools", "Outillage à main et électrique"), url: "https://www.stanleytools.it/" },
         ],
       },
       {
@@ -848,44 +753,6 @@ export const CAT_GROUPS: CatGroup[] = [
         ],
       },
       {
-        slug: "birra-ferrari",
-        name: "Ferrari Group — Enologia & Birra",
-        logo: "/images/brands/birra-ferrari.png",
-        badge: "instore",
-        desc: L(
-          "Attrezzature per imbottigliamento, tappatrici, damigiane, kit per birra artigianale fatta in casa, vino e conserve.",
-          "Abfülltechnik, Verkorker, Gärballons sowie Zubehör für Hausbrauen, Weinbereitung und Einkochen.",
-          "Bottling equipment, cappers, demijohns and kits for homebrewing, winemaking and food preserving.",
-          "Équipement d'embouteillage, capsuleuses, dames-jeannes et kits pour bière artisanale, vin et conserves."
-        ),
-        keywords: "ferrari birra vino enologia tappatrice imbottigliamento damigiane conserve",
-        links: [
-          { label: L("Catalogo enologia e homebrewing", "Katalog Wein & Hausbrauen", "Winemaking & homebrewing catalogue", "Catalogue œnologie & brassage"), url: "https://www.ferrarigroup.com/", img: "/images/brands/birra-ferrari.png" },
-        ],
-      },
-    ],
-  },
-
-  /* ============================================================
-     7. FORNITORI INGROSSO, FERRAMENTA & MANIGLIERIA
-     ============================================================ */
-  {
-    id: "fornitori",
-    shortTitle: L("Fornitori & Ferramenta", "Lieferanten & Eisenwaren", "Suppliers & Hardware", "Fournisseurs & Quincaillerie"),
-    title: L(
-      "Fornitori ingrosso, fissaggi e maniglieria",
-      "Großhandelslieferanten, Befestigung & Beschläge",
-      "Wholesale suppliers, fixings & architectural hardware",
-      "Fournisseurs de gros, fixations & quincaillerie"
-    ),
-    intro: L(
-      "Cerchi un articolo specifico? Sfoglia i cataloghi completi dei nostri grossisti e partner tecnici: inviacene il codice su WhatsApp e lo ordiniamo per te in negozio.",
-      "Suchen Sie einen bestimmten Artikel? Stöbern Sie in den Katalogen unserer Großhändler — senden Sie uns die Artikelnummer per WhatsApp und wir bestellen ihn für Sie.",
-      "Looking for a specific item? Browse our wholesale and technical partners' full catalogues: send us the product code on WhatsApp and we will order it for you in store.",
-      "Vous cherchez un article précis ? Parcourez les catalogues de nos grossistes partenaires : envoyez-nous la référence sur WhatsApp et nous le commandons pour vous."
-    ),
-    brands: [
-      {
         slug: "machieraldo",
         name: "Machieraldo",
         logo: "/images/brands/machieraldo.png",
@@ -919,6 +786,54 @@ export const CAT_GROUPS: CatGroup[] = [
           { label: L("Cerca prodotti ferramenta", "Eisenwaren-Produkte suchen", "Search hardware products", "Rechercher en quincaillerie"), url: "https://vigliettaguido.com/prodotti-ferramenta" },
           { label: L("Catalogo generale", "Gesamtkatalog", "General catalogue", "Catalogue général"), url: "https://vigliettaguido.com/prodotti/Catalogo", img: "/images/brands/viglietta-catalogo.jpg" },
           { label: L("Elenco marchi trattati", "Markenübersicht", "List of brands", "Liste des marques"), url: "https://sfa.viglietta.com/vgl/vetrina/marchi.php", img: "/images/brands/viglietta-marchi.png" },
+        ],
+      },
+      {
+        slug: "fissore-domenico",
+        name: "Fissore Domenico",
+        logo: "/images/brands/fissore.jpg",
+        badge: "order",
+        desc: L(
+          "Grossista di ferramenta, edilizia e giardinaggio: vasto assortimento ordinabile con consegna in negozio.",
+          "Großhändler für Eisenwaren, Bau & Garten: großes Sortiment auf Bestellung mit Lieferung ins Geschäft.",
+          "Hardware, building & garden wholesaler: wide assortment available to order with store delivery.",
+          "Grossiste quincaillerie, bâtiment & jardin : large assortiment disponible sur commande."
+        ),
+        keywords: "fissore grossista ingrosso ferramenta edilizia giardinaggio ordinazione",
+        links: [
+          { label: L("Ferramenta, edilizia e giardinaggio all'ingrosso", "Großhandel Eisenwaren, Bau & Garten", "Hardware, building & garden wholesale", "Gros quincaillerie, bâtiment & jardin"), url: "https://www.fissoredomenico.it/" },
+        ],
+      },
+      {
+        slug: "malfatti-tacchini",
+        name: "Malfatti & Tacchini",
+        logo: "/images/brands/malfatti.jpg",
+        badge: "order",
+        desc: L(
+          "Gruppo specializzato in sicurezza sul lavoro e ferramenta professionale con catalogo online consultabile e ordinabile da noi.",
+          "Spezialist für Arbeitssicherheit und professionelle Eisenwaren mit Online-Katalog — Bestellung über uns.",
+          "Group specialised in work safety and professional hardware with an online catalogue you can order through us.",
+          "Groupe spécialisé en sécurité au travail et quincaillerie professionnelle avec catalogue en ligne commandable via nous."
+        ),
+        keywords: "malfatti tacchini sicurezza dpi antinfortunistica ferramenta catalogo",
+        links: [
+          { label: L("Catalogo online sicurezza e ferramenta", "Online-Katalog Sicherheit & Eisenwaren", "Security & hardware online catalogue", "Catalogue en ligne sécurité & quincaillerie"), url: "https://www.malfattitacchinigroup.it/" },
+        ],
+      },
+      {
+        slug: "vigor",
+        name: "Vigor",
+        logo: "/images/brands/vigor.svg",
+        badge: "order",
+        desc: L(
+          "Vasta gamma di articoli per ferramenta, giardino ed edilizia del gruppo Viglietta Matteo: sfoglia il catalogo e ordina in negozio.",
+          "Große Auswahl an Eisenwaren, Garten- und Bauartikeln der Viglietta-Matteo-Gruppe: Katalog durchstöbern und im Laden bestellen.",
+          "Wide range of hardware, garden and building items from the Viglietta Matteo group: browse the catalogue and order in store.",
+          "Large gamme d'articles de quincaillerie, jardin et bâtiment du groupe Viglietta Matteo : parcourez le catalogue et commandez en magasin."
+        ),
+        keywords: "vigor ferramenta utensili giardino edilizia viglietta catalogo ordinazione",
+        links: [
+          { label: L("Catalogo prodotti Vigor", "Vigor Produktkatalog", "Vigor product catalogue", "Catalogue produits Vigor"), url: "https://www.vigoritalia.it/prodotti.php?m=prodotti" },
         ],
       },
       {
@@ -988,22 +903,6 @@ export const CAT_GROUPS: CatGroup[] = [
         ],
       },
       {
-        slug: "fissore-domenico",
-        name: "Fissore Domenico",
-        logo: "/images/brands/fissore.jpg",
-        badge: "order",
-        desc: L(
-          "Grossista di ferramenta, edilizia e giardinaggio: vasto assortimento ordinabile con consegna in negozio.",
-          "Großhändler für Eisenwaren, Bau & Garten: großes Sortiment auf Bestellung mit Lieferung ins Geschäft.",
-          "Hardware, building & garden wholesaler: wide assortment available to order with store delivery.",
-          "Grossiste quincaillerie, bâtiment & jardin : large assortiment disponible sur commande."
-        ),
-        keywords: "fissore grossista ingrosso ferramenta edilizia giardinaggio ordinazione",
-        links: [
-          { label: L("Ferramenta, edilizia e giardinaggio all'ingrosso", "Großhandel Eisenwaren, Bau & Garten", "Hardware, building & garden wholesale", "Gros quincaillerie, bâtiment & jardin"), url: "https://www.fissoredomenico.it/" },
-        ],
-      },
-      {
         slug: "vuemme",
         name: "Vuemme",
         logo: "/images/brands/vuemme.svg",
@@ -1017,38 +916,6 @@ export const CAT_GROUPS: CatGroup[] = [
         ),
         keywords: "vuemme ferramenta articoli tecnici ordinazione",
         links: [],
-      },
-      {
-        slug: "malfatti-tacchini",
-        name: "Malfatti & Tacchini",
-        logo: "/images/brands/malfatti.jpg",
-        badge: "order",
-        desc: L(
-          "Gruppo specializzato in sicurezza sul lavoro e ferramenta professionale con catalogo online consultabile e ordinabile da noi.",
-          "Spezialist für Arbeitssicherheit und professionelle Eisenwaren mit Online-Katalog — Bestellung über uns.",
-          "Group specialised in work safety and professional hardware with an online catalogue you can order through us.",
-          "Groupe spécialisé en sécurité au travail et quincaillerie professionnelle avec catalogue en ligne commandable via nous."
-        ),
-        keywords: "malfatti tacchini sicurezza dpi antinfortunistica ferramenta catalogo",
-        links: [
-          { label: L("Catalogo online sicurezza e ferramenta", "Online-Katalog Sicherheit & Eisenwaren", "Security & hardware online catalogue", "Catalogue en ligne sécurité & quincaillerie"), url: "https://www.malfattitacchinigroup.it/" },
-        ],
-      },
-      {
-        slug: "vigor",
-        name: "Vigor",
-        logo: "/images/brands/vigor.svg",
-        badge: "order",
-        desc: L(
-          "Vasta gamma di articoli per ferramenta, giardino ed edilizia del gruppo Viglietta Matteo: sfoglia il catalogo e ordina in negozio.",
-          "Große Auswahl an Eisenwaren, Garten- und Bauartikeln der Viglietta-Matteo-Gruppe: Katalog durchstöbern und im Laden bestellen.",
-          "Wide range of hardware, garden and building items from the Viglietta Matteo group: browse the catalogue and order in store.",
-          "Large gamme d'articles de quincaillerie, jardin et bâtiment du groupe Viglietta Matteo : parcourez le catalogue et commandez en magasin."
-        ),
-        keywords: "vigor ferramenta utensili giardino edilizia viglietta catalogo ordinazione",
-        links: [
-          { label: L("Catalogo prodotti Vigor", "Vigor Produktkatalog", "Vigor product catalogue", "Catalogue produits Vigor"), url: "https://www.vigoritalia.it/prodotti.php?m=prodotti" },
-        ],
       },
     ],
   },

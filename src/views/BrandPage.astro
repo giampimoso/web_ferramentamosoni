@@ -186,10 +186,10 @@ const breadcrumbSchema = {
           href="https://www.lanordica-extraflame.com/it/risparmio/conto-termico/"
           target="_blank"
           rel="noopener noreferrer"
+          style="--banner-bg:url('/images/brands/conto-termico.png')"
         >
-          <img src="/images/brands/conto-termico.png" alt="Conto Termico" loading="lazy" />
-          <span>Conto Termico</span>
-          <Icon name="external" size={15} />
+          <span>{lang === "de" ? "Conto Termico entdecken" : lang === "en" ? "Discover Conto Termico" : lang === "fr" ? "Découvrir le Conto Termico" : "Scopri il Conto Termico"}</span>
+          <Icon name="external" size={16} />
         </a>
       )}
     </aside>
