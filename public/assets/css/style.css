@@ -1231,12 +1231,18 @@ figure.brand-hero-media { margin: 0; position: relative; }
 .footer-bottom a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .footer-bottom a:hover { color: #9cccec; }
 .footer-motto {
-  margin: -0.55rem 0 0; padding: 0 1rem 0.55rem; text-align: center;
+  margin: -0.55rem 0 0; padding: 0 1rem 0.55rem;
+  display: flex; align-items: center; justify-content: center; gap: 0.4rem;
   font-family: var(--font-display); font-style: italic; font-size: 0.62rem;
   letter-spacing: 0.14em; color: rgba(255,255,255,0.14);
   user-select: none; transition: color 0.4s;
 }
+.footer-crest {
+  height: 15px; width: auto; display: block;
+  filter: invert(1); opacity: 0.15; transition: opacity 0.4s;
+}
 .footer-motto:hover { color: rgba(255,255,255,0.48); }
+.footer-motto:hover .footer-crest { opacity: 0.5; }
 
 /* ---------- Legal page (privacy/cookie policy) ---------- */
 .legal { max-width: 780px; }
