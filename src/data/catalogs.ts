@@ -677,30 +677,10 @@ export const CAT_GROUPS: CatGroup[] = [
           "Beeswaxes, oils, strippers, fillers and specialist products for restoring and caring for wood and antique furniture.",
           "Cires d'abeille, huiles, décapants, mastics et produits professionnels pour restaurer et entretenir le bois."
         ),
-        keywords: "cera novecento 900 legno restauro mobili cera api olio vernice",
+        keywords: "cera novecento 900 paint vernice chalk legno restauro mobili cera api olio vernice piastrelle pavimenti",
         links: [
           { label: L("Cura e restauro del legno", "Holzpflege & Restaurierung", "Wood care & restoration", "Entretien & restauration du bois"), url: "https://www.ceranovecento.com/linea-cura-restauro-legno", img: "/images/brands/cera-legno.png" },
           { label: L("Catalogo generale PDF", "Gesamtkatalog PDF", "General catalogue PDF", "Catalogue général PDF"), url: "https://irp.cdn-website.com/fd8afa6c/files/uploaded/cera900_catalogo_2023.pdf", img: "/images/brands/cera-catalogo.jpg" },
-        ],
-      },
-      {
-        slug: "novecento-paint",
-        name: "Novecento Paint",
-        logo: "/images/brands/novecento-paint.png",
-        badge: "instore",
-        desc: L(
-          "Vernici chalk opache e smalti ad alta adesione per rinnovare mobili, cucine, piastrelle e pavimenti senza carteggiare.",
-          "Matte Kreidefarben und Haftlacke zum Renovieren von Möbeln, Küchen, Fliesen und Böden ohne Abschleifen.",
-          "Matte chalk paints and high-adhesion enamels to refresh furniture, kitchens, tiles and floors without sanding.",
-          "Peintures mates effet craie et laques haute adhérence pour relooker meubles, cuisines, carrelages et sols sans poncer."
-        ),
-        keywords: "novecento paint vernice chalk mobili piastrelle pavimenti shabbystile pittura",
-        internalLink: {
-          productId: "novecento-paint-pavimenti",
-          label: L("Novecento Paint in offerta", "Novecento Paint im Angebot", "Novecento Paint on offer", "Novecento Paint en promo"),
-        },
-        links: [
-          { label: L("Cartella colori e linea Paint", "Farbkarte & Paint-Linie", "Colour chart & Paint range", "Nuancier & gamme Paint"), url: "https://www.novecentopaint.com/", img: "/images/novecento-paint.jpg" },
         ],
       },
       {
@@ -1219,6 +1199,5 @@ export const BRAND_STRIP: { name: string; logo: string }[] = [
   { name: "Eco Service", logo: "/images/brands/ecoservice.png" },
   { name: "De Marinis", logo: "/images/brands/demarinis.png" },
   { name: "Delta Plus", logo: "/images/brands/deltaplus.svg" },
-  { name: "Novecento Paint", logo: "/images/brands/novecento-paint.png" },
   { name: "Birra Ferrari", logo: "/images/brands/birra-ferrari.png" },
 ];

@@ -15,10 +15,10 @@ export const TAXFREE_UI = {
       "Achats Tax-Free à Domodossola avec STAMP (Suisse) — Ferramenta Mosoni"
     ),
     desc: L(
-      "Risiedi in Svizzera? Da Ferramenta Mosoni a Domodossola acquisti subito senza IVA (22%) con il sistema STAMP: stufe, cucine Rizzoli, elettroutensili Makita e Bosch, robot Ambrogio e casalinghi.",
-      "Wohnsitz in der Schweiz? Bei Ferramenta Mosoni in Domodossola kaufen Sie mit STAMP sofort ohne italienische MwSt. (22 %): Öfen, Rizzoli-Herde, Makita/Bosch-Werkzeuge, Ambrogio-Roboter und Haushaltswaren.",
-      "Living in Switzerland? At Ferramenta Mosoni in Domodossola you shop VAT-free (22%) directly at checkout with STAMP: stoves, Rizzoli cookers, Makita/Bosch tools, Ambrogio robots and cookware.",
-      "Résident en Suisse ? Chez Ferramenta Mosoni à Domodossola, payez immédiatement hors TVA italienne (22 %) grâce à STAMP : poêles, cuisinières Rizzoli, outillage Makita/Bosch, robots Ambrogio et cuisine."
+      "Risiedi in Svizzera? Da Ferramenta Mosoni a Domodossola acquisti subito con lo sconto dell'IVA tramite STAMP: stufe, cucine Rizzoli, elettroutensili Makita e Bosch, robot Ambrogio e casalinghi.",
+      "Wohnsitz in der Schweiz? Bei Ferramenta Mosoni in Domodossola kaufen Sie mit STAMP sofort ohne italienische MwSt.: Öfen, Rizzoli-Herde, Makita/Bosch-Werkzeuge, Ambrogio-Roboter und Haushaltswaren.",
+      "Living in Switzerland? At Ferramenta Mosoni in Domodossola you shop VAT-free directly at checkout with STAMP: stoves, Rizzoli cookers, Makita/Bosch tools, Ambrogio robots and cookware.",
+      "Résident en Suisse ? Chez Ferramenta Mosoni à Domodossola, payez immédiatement hors TVA italienne grâce à STAMP : poêles, cuisinières Rizzoli, outillage Makita/Bosch, robots Ambrogio et cuisine."
     ),
   },
   eyebrow: L("Tax-Free · Clienti dalla Svizzera", "Tax-Free · Kunden aus der Schweiz", "Tax-Free · Swiss Residents", "Tax-Free · Résidents suisses"),
@@ -29,26 +29,41 @@ export const TAXFREE_UI = {
     "Achats Tax-Free à Domodossola : payez hors TVA en caisse avec STAMP"
   ),
   lead: L(
-    "Se risiedi in Svizzera (o fuori dall'UE), in negozio a Domodossola usufruisci dello sconto immediato dell'IVA italiana (22%) tramite STAMP: niente attese per il rimborso e gestione digitale rapida alla cassa.",
-    "Mit Wohnsitz in der Schweiz (oder außerhalb der EU) profitieren Sie bei uns in Domodossola vom sofortigen Abzug der italienischen MwSt. (22 %) über STAMP — ohne Warten auf nachträgliche Rückerstattungen.",
-    "If you live in Switzerland (or outside the EU), you get immediate Italian VAT (22%) deduction right at our checkout via STAMP — no waiting for post-purchase refunds.",
-    "Si vous résidez en Suisse (ou hors UE), profitez en magasin à Domodossola de la déduction immédiate de la TVA italienne (22 %) via STAMP : aucune attente de remboursement."
+    "Se risiedi in Svizzera (o fuori dall'UE), in negozio a Domodossola usufruisci dello sconto immediato dell'IVA italiana tramite STAMP: niente attese per il rimborso e gestione digitale rapida alla cassa.",
+    "Mit Wohnsitz in der Schweiz (oder außerhalb der EU) profitieren Sie bei uns in Domodossola vom sofortigen Abzug der italienischen MwSt. über STAMP — ohne Warten auf nachträgliche Rückerstattungen.",
+    "If you live in Switzerland (or outside the EU), you get immediate Italian VAT deduction right at our checkout via STAMP — no waiting for post-purchase refunds.",
+    "Si vous résidez en Suisse (ou hors UE), profitez en magasin à Domodossola de la déduction immédiate de la TVA italienne via STAMP : aucune attente de remboursement."
   ),
   facts: [
     {
-      value: "-22%",
+      value: L("Sconto dell'IVA", "MwSt.-Abzug", "VAT discount", "Remise de la TVA") as string | LocalizedText,
       label: L("IVA italiana scontata subito alla cassa", "Italienische MwSt. direkt an der Kasse abgezogen", "Italian VAT deducted at checkout", "TVA italienne déduite en caisse"),
+      info: {
+        trigger: L("Info calcolo (−18,04%)", "Berechnung (−18,04 %)", "How it's calculated (−18.04%)", "Détail calcul (−18,04 %)"),
+        title: L(
+          "Sconto effettivo sul prezzo di vendita: −18,04%",
+          "Effektiver Rabatt auf den Verkaufspreis: −18,04 %",
+          "Effective discount on retail price: −18.04%",
+          "Remise réelle sur le prix affiché : −18,04 %"
+        ),
+        body: L(
+          "L'IVA del 22% è già inclusa nel prezzo esposto (imponibile + 22%). Scorporandola (prezzo ÷ 1,22), lo sconto reale sul prezzo di vendita è del 18,04% (es. su 122 € paghi 100 €).",
+          "Die italienische MwSt. von 22 % ist im Verkaufspreis bereits enthalten (Netto + 22 %). Beim Herausrechnen (Preis ÷ 1,22) beträgt der reale Rabatt 18,04 % (z. B. 100 € statt 122 €).",
+          "Italian 22% VAT is already included in the shelf price (net + 22%). Removing it (price ÷ 1.22) gives a real discount of 18.04% off the retail price (e.g. €100 instead of €122).",
+          "La TVA italienne de 22 % est déjà comprise dans le prix affiché (HT + 22 %). En la retirant (prix ÷ 1,22), la remise réelle sur le prix de vente est de 18,04 % (ex. 100 € au lieu de 122 €)."
+        ),
+      },
     },
     {
-      value: "70,01 €",
+      value: "70,01 €" as string | LocalizedText,
       label: L("Spesa minima IVA inclusa (uso personale)", "Mindesteinkauf inkl. MwSt. (Privatgebrauch)", "Minimum spend incl. VAT (personal use)", "Achat minimum TTC (usage personnel)"),
     },
     {
-      value: "35 min",
+      value: "35 min" as string | LocalizedText,
       label: L("Da Briga / Visp tramite Passo del Sempione", "Ab Brig / Visp über den Simplonpass", "From Brig / Visp via Simplon Pass", "Depuis Brigue / Viège via le Simplon"),
     },
     {
-      value: "50 min",
+      value: "50 min" as string | LocalizedText,
       label: L("Da Locarno / Ascona tramite Centovalli", "Ab Locarno / Ascona durch das Centovalli", "From Locarno / Ascona via Centovalli", "Depuis Locarno / Ascona via Centovalli"),
     },
   ],

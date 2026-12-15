@@ -1557,6 +1557,33 @@ figure.brand-hero-media { margin: 0; position: relative; }
   margin-bottom: 0.25rem;
 }
 .tm-fact span { font-size: 0.88rem; color: var(--muted); line-height: 1.4; display: block; }
+.tm-info-pop { position: relative; margin-top: 0.45rem; }
+.tm-info-trigger {
+  list-style: none; display: inline-flex; align-items: center; gap: 0.35rem;
+  font-size: 0.78rem; font-weight: 600; color: var(--brand-dark);
+  cursor: pointer; user-select: none; padding: 0.15rem 0;
+}
+.tm-info-trigger::-webkit-details-marker { display: none; }
+.tm-info-trigger:hover { text-decoration: underline; }
+.tm-info-dot {
+  display: inline-flex !important; align-items: center; justify-content: center;
+  width: 16px; height: 16px; border-radius: 999px; flex-shrink: 0;
+  background: var(--brand); color: #fff !important;
+  font-size: 0.7rem !important; font-weight: 700; line-height: 1 !important; font-style: italic;
+}
+.tm-info-card {
+  position: absolute; left: 0; top: calc(100% + 0.45rem); z-index: 30;
+  width: min(320px, 82vw);
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius-sm); padding: 0.85rem 1rem;
+  box-shadow: 0 12px 32px rgba(15, 35, 48, 0.14);
+}
+.tm-info-card strong {
+  display: block; font-size: 0.86rem; color: var(--ink); margin-bottom: 0.3rem;
+}
+.tm-info-card p {
+  margin: 0; font-size: 0.82rem; line-height: 1.45; color: var(--muted);
+}
 
 /* 4 passaggi numerati (ispirati a TermoMarketing: chiari, ariosi, zero fronzoli) */
 .tm-steps {

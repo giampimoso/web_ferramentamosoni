@@ -51,13 +51,38 @@ const faqSchema = {
     <div class="tm-facts">
       {t.facts.map((f) => (
         <div class="tm-fact reveal">
-          <b>{f.value}</b>
+          <b>{typeof f.value === "string" ? f.value : f.value[lang]}</b>
           <span>{f.label[lang]}</span>
+          {f.info && (
+            <details class="tm-info-pop">
+              <summary class="tm-info-trigger" aria-label={f.info.trigger[lang]}>
+                <span class="tm-info-dot" aria-hidden="true">i</span>
+                <span>{f.info.trigger[lang]}</span>
+              </summary>
+              <div class="tm-info-card" role="note">
+                <strong>{f.info.title[lang]}</strong>
+                <p>{f.info.body[lang]}</p>
+              </div>
+            </details>
+          )}
         </div>
       ))}
     </div>
   </div>
 </section>
+
+<script is:inline>
+  document.addEventListener("click", (e) => {
+    document.querySelectorAll(".tm-info-pop[open]").forEach((el) => {
+      if (!el.contains(e.target)) el.removeAttribute("open");
+    });
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      document.querySelectorAll(".tm-info-pop[open]").forEach((el) => el.removeAttribute("open"));
+    }
+  });
+</script>
 
 <!-- ============ COME FUNZIONA CON STAMP (4 STEP NUMERATI) ============ -->
 <section class="section">
