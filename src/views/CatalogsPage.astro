@@ -188,7 +188,9 @@ const faqSchema = {
                   data-cat={g.id}
                   data-search={searchBlob}
                 >
-                  {b.logo ? <img class="cg-logo" src={b.logo} alt={b.name} loading="lazy" /> : <span class="cg-dot"></span>}
+                  <span class="cg-logo-box">
+                    {b.logo ? <img class="cg-logo" src={b.logo} alt={b.name} loading="lazy" /> : <span class="cg-dot"></span>}
+                  </span>
                   <span class="cg-name">{b.name}</span>
                   <span class="eol-pill">
                     <Icon name="info" size={15} />
@@ -211,7 +213,9 @@ const faqSchema = {
                   data-search={searchBlob}
                 >
                   <summary>
-                    {b.logo ? <img class="cg-logo" src={b.logo} alt={b.name} loading="lazy" /> : <span class="cg-dot"></span>}
+                    <span class="cg-logo-box">
+                      {b.logo ? <img class="cg-logo" src={b.logo} alt={b.name} loading="lazy" /> : <span class="cg-dot"></span>}
+                    </span>
                     <h3 class="cg-name">{b.name}</h3>
                     {b.deep && (
                       <span class="cg-has-page" title={ui.spotlightCta[lang]}>
@@ -286,7 +290,9 @@ const faqSchema = {
                   data-cat={g.id}
                   data-search={searchBlob}
                 >
-                  {b.logo ? <img class="cg-logo" src={b.logo} alt={b.name} loading="lazy" /> : <span class="cg-dot"></span>}
+                  <span class="cg-logo-box">
+                    {b.logo ? <img class="cg-logo" src={b.logo} alt={b.name} loading="lazy" /> : <span class="cg-dot"></span>}
+                  </span>
                   <h3 class="cg-name">{b.name}</h3>
                   <span class="cs-label">{b.desc[lang]}</span>
                 </div>
@@ -305,7 +311,9 @@ const faqSchema = {
                 data-cat={g.id}
                 data-search={searchBlob}
               >
-                {b.logo ? <img class="cg-logo" src={b.logo} alt={b.name} loading="lazy" /> : <span class="cg-dot"></span>}
+                <span class="cg-logo-box">
+                  {b.logo ? <img class="cg-logo" src={b.logo} alt={b.name} loading="lazy" /> : <span class="cg-dot"></span>}
+                </span>
                 <h3 class="cg-name">{b.name}</h3>
                 <span class="cs-label">{b.links[0].label[lang]}</span>
                 <Icon name="external" size={18} />
