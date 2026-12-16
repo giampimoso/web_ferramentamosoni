@@ -22,6 +22,25 @@ const tlImgs = [
   "/images/story-1990.jpg",
   "/images/story-oggi.jpg",
 ];
+
+const shopPhotos = [
+  {
+    src: "/images/negozio-stufe.jpg",
+    label: { it: "Stufe a legna e pellet", de: "Holz- und Pelletöfen", en: "Wood & pellet stoves", fr: "Poêles à bois et granulés" },
+  },
+  {
+    src: "/images/negozio-casalinghi.jpg",
+    label: { it: "Pentole e casalinghi", de: "Kochgeschirr & Haushalt", en: "Cookware & homeware", fr: "Cuisine & arts ménagers" },
+  },
+  {
+    src: "/images/negozio-ferramenta.jpg",
+    label: { it: "Ferramenta ed elettroutensili", de: "Eisenwaren & Elektrowerkzeuge", en: "Hardware & power tools", fr: "Quincaillerie & outillage" },
+  },
+  {
+    src: "/images/negozio-elettrodomestici.jpg",
+    label: { it: "Grandi elettrodomestici", de: "Haushaltsgroßgeräte", en: "Major appliances", fr: "Gros électroménager" },
+  },
+];
 ---
 
 <section class="page-hero">
@@ -57,13 +76,34 @@ const tlImgs = [
   </div>
 </section>
 
-<!-- ============ FOTO NEGOZIO ============ -->
+<!-- ============ FOTO NEGOZIO (carosello unificato) ============ -->
 <section class="section section-alt">
-  <div class="container photo-strip">
-    <img class="reveal" src="/images/negozio-stufe.jpg" alt="Reparto stufe a legna e pellet, Ferramenta Mosoni Domodossola" loading="lazy" />
-    <img class="reveal" src="/images/negozio-casalinghi.jpg" alt="Reparto pentole e casalinghi, Ferramenta Mosoni Domodossola" loading="lazy" />
-    <img class="reveal" src="/images/negozio-ferramenta.jpg" alt="Reparto ferramenta ed elettroutensili, Ferramenta Mosoni Domodossola" loading="lazy" />
-    <img class="reveal" src="/images/negozio-elettrodomestici.jpg" alt="Reparto grandi elettrodomestici e frigoriferi, Ferramenta Mosoni Domodossola" loading="lazy" />
+  <div class="container">
+    <div class="story-carousel reveal" data-carousel>
+      <div class="story-track" data-carousel-track data-lenis-prevent tabindex="0">
+        {shopPhotos.map((p) => (
+          <figure class="story-slide" data-carousel-slide>
+            <div class="story-media">
+              <img src={p.src} alt={`${p.label[lang]}, Ferramenta Mosoni Domodossola`} loading="lazy" />
+            </div>
+            <figcaption>{p.label[lang]}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="carousel-nav">
+        <button class="carousel-btn" type="button" data-carousel-prev aria-label={s.services.prev}>
+          <Icon name="chevronL" size={18} />
+        </button>
+        <div class="carousel-dots" data-carousel-dots aria-hidden="true">
+          {shopPhotos.map((_, i) => (
+            <button type="button" class={`carousel-dot${i === 0 ? " is-active" : ""}`} data-dot={i} tabindex="-1"></button>
+          ))}
+        </div>
+        <button class="carousel-btn" type="button" data-carousel-next aria-label={s.services.next}>
+          <Icon name="chevronR" size={18} />
+        </button>
+      </div>
+    </div>
   </div>
 </section>
 
