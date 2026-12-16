@@ -8,6 +8,7 @@ import {
   OSSOLA_TOWNS,
 } from "../data/installations";
 import { CONTACT } from "../data/site";
+import GoogleReviews from "../components/GoogleReviews.astro";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -162,6 +163,9 @@ const faqSchema = {
     </div>
   </div>
 </section>
+
+<!-- ============ RECENSIONI GOOGLE ============ -->
+<GoogleReviews lang={lang} />
 
 <!-- ============ INVITO IN NEGOZIO (IN-STORE FIRST) ============ -->
 <section class="section">

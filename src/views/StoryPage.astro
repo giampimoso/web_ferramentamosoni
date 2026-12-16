@@ -3,6 +3,7 @@ import { getUi, type Lang } from "../i18n/ui";
 import { TEAM } from "../data/team";
 import Icon from "../components/Icon.astro";
 import CtaBanner from "../components/CtaBanner.astro";
+import GoogleReviews from "../components/GoogleReviews.astro";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -151,24 +152,8 @@ const shopPhotos = [
   </div>
 </section>
 
-<!-- ============ RECENSIONI ============ -->
-<section class="section">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">{sp.reviewsEyebrow}</span>
-      <h2>{sp.reviewsTitle}</h2>
-      <p class="lead">{sp.reviewsSource}</p>
-    </div>
-    <div class="grid grid-3">
-      {sp.reviews.map((r) => (
-        <blockquote class="card review-card reveal">
-          <p>&ldquo;{r.text}&rdquo;</p>
-          <cite>{r.name}</cite>
-        </blockquote>
-      ))}
-    </div>
-  </div>
-</section>
+<!-- ============ RECENSIONI GOOGLE ============ -->
+<GoogleReviews lang={lang} />
 
 <!-- ============ CTA ============ -->
 <section class="section">

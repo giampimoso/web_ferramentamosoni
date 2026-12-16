@@ -7,6 +7,7 @@ import { CONTACT } from "../data/site";
 import Icon from "../components/Icon.astro";
 import ProductCard from "../components/ProductCard.astro";
 import CtaBanner from "../components/CtaBanner.astro";
+import GoogleReviews from "../components/GoogleReviews.astro";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -230,6 +231,9 @@ const chipIcons = ["flame", "wrench", "key", "check"];
     ))}
   </div>
 </section>
+
+<!-- ============ RECENSIONI GOOGLE ============ -->
+<GoogleReviews lang={lang} altBg={true} />
 
 <!-- ============ CTA ============ -->
 <section class="section">

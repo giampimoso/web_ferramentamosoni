@@ -7,6 +7,7 @@ import Footer from "../components/Footer.astro";
 import { languages, defaultLang, type Lang } from "../i18n/ui";
 import { href, type Route } from "../i18n/utils";
 import { CONTACT, GEO, HOURS } from "../data/site";
+import { GOOGLE_RATING } from "../data/reviews";
 
 const cssHash = createHash("sha256")
   .update(readFileSync(resolve(process.cwd(), "public/assets/css/style.css")))
@@ -93,6 +94,12 @@ const localBusiness = {
     }))
   ),
   sameAs: [CONTACT.facebook],
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: GOOGLE_RATING.ratingValue,
+    reviewCount: GOOGLE_RATING.reviewCount,
+    bestRating: GOOGLE_RATING.bestRating,
+  },
 };
 ---
 <!DOCTYPE html>
