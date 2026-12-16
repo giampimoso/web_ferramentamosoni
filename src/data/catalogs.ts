@@ -141,10 +141,10 @@ export const CAT_GROUPS: CatGroup[] = [
             "Cuisinière à bois La Nordica chez Ferramenta Mosoni à Domodossola"
           ),
           seoTitle: L(
-            "La Nordica Extraflame a Domodossola — Rivenditore e installazione | Ferramenta Mosoni",
-            "La Nordica Extraflame in Domodossola — Fachhändler & Installation | Ferramenta Mosoni",
-            "La Nordica Extraflame in Domodossola — Dealer & Installation | Ferramenta Mosoni",
-            "La Nordica Extraflame à Domodossola — Revendeur et installation | Ferramenta Mosoni"
+            "La Nordica Extraflame a Domodossola | Rivenditore e installazione | Ferramenta Mosoni",
+            "La Nordica Extraflame in Domodossola | Fachhändler & Installation | Ferramenta Mosoni",
+            "La Nordica Extraflame in Domodossola | Dealer & Installation | Ferramenta Mosoni",
+            "La Nordica Extraflame à Domodossola | Revendeur et installation | Ferramenta Mosoni"
           ),
           seoDesc: L(
             "Rivenditore ufficiale La Nordica Extraflame a Domodossola (VB): stufe a pellet, stufe e cucine a legna, camini, installazione certificata in Ossola e incentivi Conto Termico.",
@@ -167,7 +167,7 @@ export const CAT_GROUPS: CatGroup[] = [
           paragraphs: [
             L(
               "Da Ferramenta Mosoni trovi tutta la gamma La Nordica · Extraflame: dalle stufe a pellet ventilate e canalizzate alle classiche stufe e cucine a legna in ghisa. In Via Romita 20 valutiamo insieme dimensioni delle stanze, potenza termica e finiture per scegliere il modello più adatto alla tua casa.",
-              "Bei Ferramenta Mosoni finden Sie das gesamte Sortiment von La Nordica · Extraflame — von modernen Pelletöfen bis zu klassischen Holzöfen und Herden aus Gusseisen. In der Via Romita 20 stimmen wir Leistung, Maße und Ausführung gemeinsam auf Ihr Haus ab.",
+              "Bei Ferramenta Mosoni finden Sie das gesamte Sortiment von La Nordica · Extraflame, von modernen Pelletöfen bis zu klassischen Holzöfen und Herden aus Gusseisen. In der Via Romita 20 stimmen wir Leistung, Maße und Ausführung gemeinsam auf Ihr Haus ab.",
               "At Ferramenta Mosoni you will find the full La Nordica · Extraflame range, from ventilated and ducted pellet stoves to classic cast-iron wood stoves and cookers. In Via Romita 20 we match room size, output and finishes to your home.",
               "Chez Ferramenta Mosoni, découvrez toute la gamme La Nordica · Extraflame : poêles à granulés ventilés ou canalisables, poêles et cuisinières à bois en fonte. Via Romita 20, nous définissons ensemble puissance, dimensions et finitions."
             ),
@@ -209,16 +209,16 @@ export const CAT_GROUPS: CatGroup[] = [
         deep: {
           heroImg: "/images/stufa-rizzoli.jpg",
           heroAlt: L(
-            "Cucina a legna Rizzoli installata — Ferramenta Mosoni Domodossola",
-            "Installierter Rizzoli Holzherd — Ferramenta Mosoni Domodossola",
-            "Installed Rizzoli wood cooker — Ferramenta Mosoni Domodossola",
-            "Cuisinière à bois Rizzoli installée — Ferramenta Mosoni Domodossola"
+            "Cucina a legna Rizzoli installata | Ferramenta Mosoni Domodossola",
+            "Installierter Rizzoli Holzherd | Ferramenta Mosoni Domodossola",
+            "Installed Rizzoli wood cooker | Ferramenta Mosoni Domodossola",
+            "Cuisinière à bois Rizzoli installée | Ferramenta Mosoni Domodossola"
           ),
           seoTitle: L(
-            "Rizzoli Cucine a legna a Domodossola — Rivenditore ufficiale | Ferramenta Mosoni",
-            "Rizzoli Holzherde in Domodossola — Fachhändler | Ferramenta Mosoni",
-            "Rizzoli Wood Cookers in Domodossola — Official Dealer | Ferramenta Mosoni",
-            "Cuisinières à bois Rizzoli à Domodossola — Revendeur officiel | Ferramenta Mosoni"
+            "Rizzoli Cucine a legna a Domodossola | Rivenditore ufficiale | Ferramenta Mosoni",
+            "Rizzoli Holzherde in Domodossola | Fachhändler | Ferramenta Mosoni",
+            "Rizzoli Wood Cookers in Domodossola | Official Dealer | Ferramenta Mosoni",
+            "Cuisinières à bois Rizzoli à Domodossola | Revendeur officiel | Ferramenta Mosoni"
           ),
           seoDesc: L(
             "Cucine a legna, termocucine e inserti Rizzoli da Ferramenta Mosoni a Domodossola. Configurazione finiture, installazione certificata in Ossola e Conto Termico.",
@@ -240,9 +240,9 @@ export const CAT_GROUPS: CatGroup[] = [
           ),
           paragraphs: [
             L(
-              "Le cucine a legna Rizzoli uniscono piastre radianti di precisione, forni ad alto rendimento e materiali costruttivi di altissima qualità — dalle linee rustiche di montagna alle soluzioni moderne da incasso. In negozio a Domodossola scegliamo insieme misure, lato uscita fumi, rivestimenti in maiolica o acciaio e accessori.",
-              "Rizzoli Holzherde verbinden präzise Kochplatten, leistungsstarke Backöfen und erstklassige Verarbeitung — von rustikalen Alpenmodellen bis zu modernen Einbaulösungen. Im Laden konfigurieren wir gemeinsam Maße, Rauchrohranschluss, Keramik- oder Stahlverkleidung und Zubehör.",
-              "Rizzoli wood cookers combine precision cooktops, high-efficiency ovens and top-grade construction — from classic alpine styles to sleek built-in models. In our Domodossola store we help you choose dimensions, flue outlet side, ceramic or steel cladding and accessories.",
+              "Le cucine a legna Rizzoli uniscono piastre radianti di precisione, forni ad alto rendimento e materiali costruttivi di altissima qualità, dalle linee rustiche di montagna alle soluzioni moderne da incasso. In negozio a Domodossola scegliamo insieme misure, lato uscita fumi, rivestimenti in maiolica o acciaio e accessori.",
+              "Rizzoli Holzherde verbinden präzise Kochplatten, leistungsstarke Backöfen und erstklassige Verarbeitung, von rustikalen Alpenmodellen bis zu modernen Einbaulösungen. Im Laden konfigurieren wir gemeinsam Maße, Rauchrohranschluss, Keramik- oder Stahlverkleidung und Zubehör.",
+              "Rizzoli wood cookers combine precision cooktops, high-efficiency ovens and top-grade construction, from classic alpine styles to sleek built-in models. In our Domodossola store we help you choose dimensions, flue outlet side, ceramic or steel cladding and accessories.",
               "Les cuisinières à bois Rizzoli allient plaques radiantes de précision, fours performants et matériaux d'exception, du style montagnard aux modèles encastrables. En magasin, nous configurons ensemble dimensions, sortie de fumée, revêtements et accessoires."
             ),
           ],
@@ -278,7 +278,7 @@ export const CAT_GROUPS: CatGroup[] = [
       },
       {
         slug: "de-marinis",
-        name: "De Marinis — Sistemi fumari",
+        name: "De Marinis, Sistemi fumari",
         logo: "/images/brands/demarinis.png",
         badge: "official",
         desc: L(
@@ -314,9 +314,9 @@ export const CAT_GROUPS: CatGroup[] = [
         ),
         keywords: "fontana forni forno a legna gas pizza maestro gusto barbecue outdoor giardino",
         links: [
-          { label: L("Barbecue — Pizza & Cucina", "Barbecue — Pizza & Cucina", "Barbecue — Pizza & Cucina", "Barbecue — Pizza & Cucina"), url: "https://fontanaforni.com/prodotti/pizza-cucina/", img: "/images/pizzacucina.png" },
-          { label: L("Forno a legna — E-Gusto & Rosso", "Holzofen — E-Gusto & Rosso", "Wood oven — E-Gusto & Rosso", "Four à bois — E-Gusto & Rosso"), url: "https://fontanaforni.com/prodotti/e-gusto-and-rosso/", img: "/images/gusto-cover.png" },
-          { label: L("Forno Pizza — Maestro 60", "Pizzaofen — Maestro 60", "Pizza oven — Maestro 60", "Four à pizza — Maestro 60"), url: "https://fontanaforni.com/prodotti/maestro-60/", img: "/images/brands/fontanaLegno.png" },
+          { label: L("Barbecue: Pizza & Cucina", "Barbecue: Pizza & Cucina", "Barbecue: Pizza & Cucina", "Barbecue: Pizza & Cucina"), url: "https://fontanaforni.com/prodotti/pizza-cucina/", img: "/images/pizzacucina.png" },
+          { label: L("Forno a legna: E-Gusto & Rosso", "Holzofen: E-Gusto & Rosso", "Wood oven: E-Gusto & Rosso", "Four à bois : E-Gusto & Rosso"), url: "https://fontanaforni.com/prodotti/e-gusto-and-rosso/", img: "/images/gusto-cover.png" },
+          { label: L("Forno Pizza: Maestro 60", "Pizzaofen: Maestro 60", "Pizza oven: Maestro 60", "Four à pizza : Maestro 60"), url: "https://fontanaforni.com/prodotti/maestro-60/", img: "/images/brands/fontanaLegno.png" },
         ],
       },
       {
@@ -392,7 +392,7 @@ export const CAT_GROUPS: CatGroup[] = [
         badge: "instore",
         desc: L(
           "Lavatrici, asciugatrici, lavastoviglie e forni affidabili e accessibili, anche in versioni salvaspazio e slim per piccoli ambienti.",
-          "Zuverlässige und preiswerte Waschmaschinen, Trockner, Geschirrspüler und Backöfen — auch als kompakte Slim-Modelle.",
+          "Zuverlässige und preiswerte Waschmaschinen, Trockner, Geschirrspüler und Backöfen, auch als kompakte Slim-Modelle.",
           "Reliable, accessible washing machines, dryers, dishwashers and ovens, including slim space-saving models.",
           "Lave-linge, sèche-linge, lave-vaisselle et fours fiables et accessibles, y compris en versions slim gain de place."
         ),
@@ -468,7 +468,7 @@ export const CAT_GROUPS: CatGroup[] = [
       },
       {
         slug: "birra-ferrari",
-        name: "Ferrari Group — Enologia & Birra",
+        name: "Ferrari Group, Enologia & Birra",
         logo: "/images/brands/birra-ferrari.png",
         badge: "instore",
         desc: L(
@@ -551,8 +551,8 @@ export const CAT_GROUPS: CatGroup[] = [
         ),
         keywords: "bosch professional linea blu verde fai da te trapano avvitatore laser smerigliatrice",
         links: [
-          { label: L("Bosch Professional — linea blu", "Bosch Professional — blaue Linie", "Bosch Professional — blue line", "Bosch Professional — gamme bleue"), url: "https://www.bosch-professional.com/it/it/artigianato-industria-101271-ocs-c/", img: "/images/brands/bosch-pro.png" },
-          { label: L("Bosch Fai-da-te — linea verde", "Bosch Heimwerken — grüne Linie", "Bosch DIY — green line", "Bosch bricolage — gamme verte"), url: "https://www.bosch-diy.com/it/it/elettroutensili", img: "/images/brands/bosch-diy.png" },
+          { label: L("Bosch Professional (linea blu)", "Bosch Professional (blaue Linie)", "Bosch Professional (blue line)", "Bosch Professional (gamme bleue)"), url: "https://www.bosch-professional.com/it/it/artigianato-industria-101271-ocs-c/", img: "/images/brands/bosch-pro.png" },
+          { label: L("Bosch Fai-da-te (linea verde)", "Bosch Heimwerken (grüne Linie)", "Bosch DIY (green line)", "Bosch bricolage (gamme verte)"), url: "https://www.bosch-diy.com/it/it/elettroutensili", img: "/images/brands/bosch-diy.png" },
         ],
       },
       {
@@ -685,7 +685,7 @@ export const CAT_GROUPS: CatGroup[] = [
       },
       {
         slug: "eco-service",
-        name: "Eco Service — Vernici e spray",
+        name: "Eco Service, Vernici e spray",
         logo: "/images/brands/ecoservice.png",
         badge: "instore",
         desc: L(
@@ -791,7 +791,7 @@ export const CAT_GROUPS: CatGroup[] = [
         badge: "order",
         desc: L(
           "Gruppo specializzato in sicurezza sul lavoro e ferramenta professionale con catalogo online consultabile e ordinabile da noi.",
-          "Spezialist für Arbeitssicherheit und professionelle Eisenwaren mit Online-Katalog — Bestellung über uns.",
+          "Spezialist für Arbeitssicherheit und professionelle Eisenwaren mit Online-Katalog, Bestellung über uns.",
           "Group specialised in work safety and professional hardware with an online catalogue you can order through us.",
           "Groupe spécialisé en sécurité au travail et quincaillerie professionnelle avec catalogue en ligne commandable via nous."
         ),
@@ -890,7 +890,7 @@ export const CAT_GROUPS: CatGroup[] = [
         secondary: true,
         desc: L(
           "Articoli tecnici e ferramenta specializzata ordinabili tramite il nostro canale fornitori: chiedi disponibilità in negozio.",
-          "Technische Artikel und Spezial-Eisenwaren über unsere Lieferanten bestellbar — Verfügbarkeit im Geschäft erfragen.",
+          "Technische Artikel und Spezial-Eisenwaren über unsere Lieferanten bestellbar, Verfügbarkeit im Geschäft erfragen.",
           "Technical items and specialist hardware available to order through our supplier channel: ask in store.",
           "Articles techniques et quincaillerie spécialisée sur commande via nos fournisseurs : demandez en magasin."
         ),
@@ -1056,20 +1056,20 @@ export const LE_CREUSET_ARTICLE = {
     ),
     cta: L(
       "Leggi perché e scopri le alternative",
-      "Warum — und unsere Alternativen",
+      "Warum, und unsere Alternativen",
       "Read why & see alternatives",
       "Lire pourquoi & voir nos alternatives"
     ),
   },
   seoTitle: L(
-    "Perché i negozi locali non vendono più Le Creuset — Ferramenta Mosoni Domodossola",
-    "Warum lokale Fachgeschäfte kein Le Creuset mehr führen — Ferramenta Mosoni",
-    "Why local independent shops no longer sell Le Creuset — Ferramenta Mosoni",
-    "Pourquoi les commerces locaux ne vendent plus Le Creuset — Ferramenta Mosoni"
+    "Perché i negozi locali non vendono più Le Creuset | Ferramenta Mosoni Domodossola",
+    "Warum lokale Fachgeschäfte kein Le Creuset mehr führen | Ferramenta Mosoni",
+    "Why local independent shops no longer sell Le Creuset | Ferramenta Mosoni",
+    "Pourquoi les commerces locaux ne vendent plus Le Creuset | Ferramenta Mosoni"
   ),
   seoDesc: L(
     "Ferramenta Mosoni non è più rivenditore Le Creuset: ecco come il marchio francese ha cambiato distribuzione puntando su vendita diretta, boutique e outlet, e quali alternative trovi in negozio a Domodossola.",
-    "Ferramenta Mosoni ist kein Le-Creuset-Händler mehr: Wie die französische Marke auf Direktvertrieb, eigene Boutiquen und Outlets setzt — und welche Alternativen Sie in Domodossola finden.",
+    "Ferramenta Mosoni ist kein Le-Creuset-Händler mehr: Wie die französische Marke auf Direktvertrieb, eigene Boutiquen und Outlets setzt, und welche Alternativen Sie in Domodossola finden.",
     "Ferramenta Mosoni is no longer a Le Creuset dealer: how the French brand shifted toward direct-to-consumer sales, flagship boutiques and outlets, and the cookware alternatives available in Domodossola.",
     "Ferramenta Mosoni n'est plus revendeur Le Creuset : comment la marque a recentré sa distribution sur la vente directe, les boutiques et outlets, et les alternatives en magasin à Domodossola."
   ),
@@ -1096,15 +1096,15 @@ export const LE_CREUSET_ARTICLE = {
       ),
       paragraphs: [
         L(
-          "Negli ultimi anni Le Creuset — storica fonderia francese nata nel 1925 — ha riorganizzato profondamente la propria rete commerciale in Europa e a livello internazionale, privilegiando i canali a controllo diretto: il proprio e-commerce ufficiale, un numero ristretto di boutique monomarca nei grandi centri urbani e i punti vendita nei villaggi outlet.",
-          "In den letzten Jahren hat Le Creuset — die 1925 gegründete französische Traditionsgießerei — ihr Vertriebsnetz in Europa und weltweit stark neu ausgerichtet und setzt vor allem auf eigene Kanäle: den offiziellen Online-Shop, ausgewählte Flagship-Boutiquen in Großstädten und Outlet-Center.",
-          "In recent years Le Creuset — the historic French foundry founded in 1925 — has reshaped its European and global distribution network to focus on directly controlled channels: its official e-commerce store, a select number of monobrand boutiques in major cities, and designer outlet villages.",
-          "Ces dernières années, Le Creuset — fonderie française historique fondée en 1925 — a profondément réorganisé sa distribution en Europe et dans le monde en privilégiant ses canaux directs : boutique en ligne officielle, quelques boutiques monomarques en grande ville et villages outlets."
+          "Negli ultimi anni Le Creuset, storica fonderia francese nata nel 1925, ha riorganizzato profondamente la propria rete commerciale in Europa e a livello internazionale, privilegiando i canali a controllo diretto: il proprio e-commerce ufficiale, un numero ristretto di boutique monomarca nei grandi centri urbani e i punti vendita nei villaggi outlet.",
+          "In den letzten Jahren hat Le Creuset, die 1925 gegründete französische Traditionsgießerei, ihr Vertriebsnetz in Europa und weltweit stark neu ausgerichtet und setzt vor allem auf eigene Kanäle: den offiziellen Online-Shop, ausgewählte Flagship-Boutiquen in Großstädten und Outlet-Center.",
+          "In recent years Le Creuset, the historic French foundry founded in 1925, has reshaped its European and global distribution network to focus on directly controlled channels: its official e-commerce store, a select number of monobrand boutiques in major cities, and designer outlet villages.",
+          "Ces dernières années, Le Creuset, fonderie française historique fondée en 1925, a profondément réorganisé sa distribution en Europe et dans le monde en privilégiant ses canaux directs : boutique en ligne officielle, quelques boutiques monomarques en grande ville et villages outlets."
         ),
         L(
           "Come riportato dalla stampa di settore retail, questa strategia di distribuzione selettiva consente al marchio di gestire direttamente assortimenti, edizioni limitate, prezzi e margini, riducendo progressivamente la collaborazione con i rivenditori indipendenti e i negozi storici di prossimità.",
-          "Wie die internationale Fachpresse berichtet, ermöglicht diese selektive Vertriebsstrategie der Marke die volle Kontrolle über Sortiment, Sondereditionen, Preise und Margen — zulasten traditioneller, unabhängiger Fachhändler vor Ort.",
-          "As widely covered in retail industry press, this direct-to-consumer and selective distribution strategy lets the brand control pricing, limited-edition colours and margins directly — while gradually phasing out supply to independent local cookware and hardware stores.",
+          "Wie die internationale Fachpresse berichtet, ermöglicht diese selektive Vertriebsstrategie der Marke die volle Kontrolle über Sortiment, Sondereditionen, Preise und Margen, zulasten traditioneller, unabhängiger Fachhändler vor Ort.",
+          "As widely covered in retail industry press, this direct-to-consumer and selective distribution strategy lets the brand control pricing, limited-edition colours and margins directly, while gradually phasing out supply to independent local cookware and hardware stores.",
           "Comme le souligne la presse spécialisée, cette stratégie de distribution sélective permet à la marque de contrôler directement prix, éditions limitées et marges, en réduisant progressivement son réseau de revendeurs indépendants de proximité."
         ),
       ],

@@ -149,7 +149,7 @@ const chipIcons = ["flame", "wrench", "key", "check"];
     <div class="deck-wrap reveal" data-deck>
       <div class="photo-deck" tabindex="0" role="group" aria-label={s.gallery.deckHint}>
         {deckImgs.map((src, i) => (
-          <img class="deck-card" src={src} alt={`${s.gallery.title} — ${i + 1}`} loading="lazy" />
+          <img class="deck-card" src={src} alt={`${s.gallery.title} ${i + 1}`} loading="lazy" />
         ))}
         <span class="deck-count" aria-hidden="true"></span>
       </div>

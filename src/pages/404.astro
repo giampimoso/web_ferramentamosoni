@@ -8,7 +8,7 @@ const seg = Astro.url.pathname.replace(/^\//, "").split("/")[0];
 const lang = (seg in languages ? seg : defaultLang) as Lang;
 const s = getUi(lang);
 ---
-<BaseLayout lang={lang} route="" title={`${s.notFound.title} — Ferramenta Mosoni`} description={s.notFound.text} noindex>
+<BaseLayout lang={lang} route="" title={`${s.notFound.title} | Ferramenta Mosoni`} description={s.notFound.text} noindex>
   <section class="section notfound">
     <div class="container notfound-inner">
       <span class="notfound-code">404</span>

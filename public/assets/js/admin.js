@@ -1,4 +1,4 @@
-/* Admin prodotti — Ferramenta Mosoni
+/* Admin prodotti | Ferramenta Mosoni
  * Auth: Netlify Identity. Dati: Git Gateway API (/.netlify/git/github/...).
  * Salvataggi = commit con [skip netlify] → nessun rebuild. Il pulsante
  * «Pubblica» crea un commit vuoto senza skip → rebuild del sito.
@@ -26,6 +26,8 @@ const state = {
   editingId: null,
   pendingImage: null, // dataURL compressa, in attesa di upload al salvataggio
   dirty: false,       // true = commit salvati ma non ancora pubblicati
+  selectMode: false,
+  selectedIds: new Set(),
   scanStream: null,
   zxingReader: null,
   scanTimer: null,
@@ -257,12 +259,9 @@ async function onPublish() {
   }
 }
 
-function renderList() {
+function getFilteredProducts() {
   const q = ($('#search').value || '').toLowerCase().trim();
-  const list = $('#product-list');
-  list.innerHTML = '';
-
-  const items = state.products.filter(
+  return state.products.filter(
     (p) =>
       !q ||
       (p.name || '').toLowerCase().includes(q) ||
@@ -270,13 +269,121 @@ function renderList() {
       (p.sku || '').toLowerCase().includes(q) ||
       (p.barcode || '').includes(q)
   );
+}
 
+function updateBulkBar() {
+  const bar = $('#bulk-bar');
+  const toggleBtn = $('#btn-select-mode');
+  bar.hidden = !state.selectMode;
+  toggleBtn.classList.toggle('btn-select-active', state.selectMode);
+  if (!state.selectMode) return;
+
+  const visible = getFilteredProducts();
+  const count = state.selectedIds.size;
+  $('#bulk-count').textContent =
+    count === 1 ? '1 selezionato' : `${count} selezionati`;
+
+  const delBtn = $('#btn-bulk-delete');
+  delBtn.disabled = count === 0;
+  delBtn.textContent = count > 0 ? `Elimina (${count})` : 'Elimina';
+
+  const allVisibleSelected =
+    visible.length > 0 && visible.every((p) => state.selectedIds.has(p.id));
+  $('#btn-select-all').textContent = allVisibleSelected ? 'Nessuno' : 'Tutti';
+  $('#btn-select-all').disabled = visible.length === 0;
+}
+
+function toggleSelectMode(force) {
+  state.selectMode = typeof force === 'boolean' ? force : !state.selectMode;
+  if (!state.selectMode) state.selectedIds.clear();
+  renderList();
+}
+
+function toggleSelectAll() {
+  const visible = getFilteredProducts();
+  const allVisibleSelected =
+    visible.length > 0 && visible.every((p) => state.selectedIds.has(p.id));
+  if (allVisibleSelected) {
+    for (const p of visible) state.selectedIds.delete(p.id);
+  } else {
+    for (const p of visible) state.selectedIds.add(p.id);
+  }
+  renderList();
+}
+
+async function onBulkDelete() {
+  const toDelete = state.products.filter((p) => state.selectedIds.has(p.id));
+  if (!toDelete.length) return;
+  const label =
+    toDelete.length === 1
+      ? `"${toDelete[0].name}"`
+      : `${toDelete.length} prodotti selezionati`;
+  if (!confirm(`Eliminare ${label}?`)) return;
+
+  const btn = $('#btn-bulk-delete');
+  btn.disabled = true;
+  try {
+    const ids = new Set(toDelete.map((p) => p.id));
+    state.products = state.products.filter((p) => !ids.has(p.id));
+    const msg =
+      toDelete.length === 1
+        ? `Admin: eliminato "${toDelete[0].name}"`
+        : `Admin: eliminati ${toDelete.length} prodotti`;
+    await saveProducts(msg);
+    state.selectedIds.clear();
+    state.selectMode = false;
+    renderList();
+    toast(
+      toDelete.length === 1
+        ? 'Eliminato, premi «Pubblica» per aggiornare il sito.'
+        : `${toDelete.length} prodotti eliminati, premi «Pubblica» per aggiornare il sito.`
+    );
+  } catch (err) {
+    console.error(err);
+    toast('Errore eliminazione: ' + err.message, true);
+    updateBulkBar();
+  }
+}
+
+function renderList() {
+  const list = $('#product-list');
+  list.innerHTML = '';
+
+  const items = getFilteredProducts();
   $('#empty-msg').hidden = items.length > 0;
+  updateBulkBar();
 
   for (const p of items) {
     const li = document.createElement('li');
-    li.className = 'product-item';
-    li.addEventListener('click', () => openForm(p));
+    const isSelected = state.selectMode && state.selectedIds.has(p.id);
+    li.className = 'product-item' + (isSelected ? ' selected' : '');
+
+    if (state.selectMode) {
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.className = 'select-check';
+      cb.checked = isSelected;
+      cb.setAttribute('aria-label', `Seleziona ${p.name}`);
+      cb.addEventListener('click', (e) => e.stopPropagation());
+      cb.addEventListener('change', () => {
+        if (cb.checked) state.selectedIds.add(p.id);
+        else state.selectedIds.delete(p.id);
+        li.classList.toggle('selected', cb.checked);
+        updateBulkBar();
+      });
+      li.appendChild(cb);
+
+      li.addEventListener('click', () => {
+        const next = !state.selectedIds.has(p.id);
+        if (next) state.selectedIds.add(p.id);
+        else state.selectedIds.delete(p.id);
+        cb.checked = next;
+        li.classList.toggle('selected', next);
+        updateBulkBar();
+      });
+    } else {
+      li.addEventListener('click', () => openForm(p));
+    }
 
     if (p.img) {
       const img = document.createElement('img');
@@ -453,7 +560,7 @@ async function onSubmit(e) {
     await saveProducts(`Admin: ${existing ? 'modifica' : 'nuovo'} "${name}"`);
     closeForm();
     renderList();
-    toast('Salvato — premi «Pubblica» per aggiornare il sito.');
+    toast('Salvato, premi «Pubblica» per aggiornare il sito.');
   } catch (err) {
     console.error(err);
     formMessage('Errore: ' + err.message);
@@ -482,7 +589,7 @@ async function onDelete() {
     await saveProducts(`Admin: eliminato "${product.name}"`);
     closeForm();
     renderList();
-    toast('Eliminato — non ancora pubblicato.');
+    toast('Eliminato, non ancora pubblicato.');
   } catch (err) {
     console.error(err);
     formMessage('Errore: ' + err.message);
@@ -626,7 +733,7 @@ function onScan(code) {
       if (!$('#f-name').value.trim()) $('#f-name').value = title;
     } else {
       msg.textContent =
-        'Prodotto non trovato online — compila il nome a mano.';
+        'Prodotto non trovato online: compila il nome a mano.';
     }
   });
 }
@@ -661,7 +768,14 @@ function init() {
   initAuth();
 
   $('#search').addEventListener('input', renderList);
-  $('#btn-new').addEventListener('click', () => openForm(null));
+  $('#btn-select-mode').addEventListener('click', () => toggleSelectMode());
+  $('#btn-select-all').addEventListener('click', toggleSelectAll);
+  $('#btn-bulk-delete').addEventListener('click', onBulkDelete);
+  $('#btn-select-cancel').addEventListener('click', () => toggleSelectMode(false));
+  $('#btn-new').addEventListener('click', () => {
+    if (state.selectMode) toggleSelectMode(false);
+    openForm(null);
+  });
   $('#btn-close').addEventListener('click', closeForm);
   $('#sheet').addEventListener('click', (e) => {
     if (e.target === $('#sheet')) closeForm();

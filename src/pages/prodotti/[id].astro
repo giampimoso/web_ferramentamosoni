@@ -16,7 +16,7 @@ const p = product.data;
 const all = await getCollection("products");
 const related = all.filter((o) => o.data.cat === p.cat && o.id !== product.id).slice(0, 4);
 const desc = p.desc ? (p.desc[lang as keyof typeof p.desc] ?? p.desc.it) : "";
-const title = `${p.name} — Ferramenta Mosoni`;
+const title = `${p.name} | Ferramenta Mosoni`;
 const metaDesc = desc || getUi(lang).meta.prodotti.desc;
 ---
 <BaseLayout lang={lang} route="prodotti" title={title} description={metaDesc}>

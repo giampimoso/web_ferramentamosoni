@@ -24,7 +24,7 @@ const tlImgs = [
 ];
 ---
 
-<section class="page-hero" style="--img:url('/images/negozio-2.jpg')">
+<section class="page-hero">
   <div class="container">
     <span class="eyebrow" style="color:#9cccec">{sp.eyebrow}</span>
     <h1>{sp.title}</h1>
@@ -43,7 +43,7 @@ const tlImgs = [
             <span class="tl-year">{t.year}</span>
             <h3>{t.title}</h3>
             {tlImgs[i] && (
-              <img class="tl-item-img" src={tlImgs[i]} alt={`${t.year} — ${t.title}`} loading="lazy" />
+              <img class="tl-item-img" src={tlImgs[i]} alt={`${t.year}: ${t.title}`} loading="lazy" />
             )}
             <p>{t.text}</p>
           </div>
@@ -125,7 +125,7 @@ const tlImgs = [
       {sp.reviews.map((r) => (
         <blockquote class="card review-card reveal">
           <p>&ldquo;{r.text}&rdquo;</p>
-          <cite>— {r.name}</cite>
+          <cite>{r.name}</cite>
         </blockquote>
       ))}
     </div>

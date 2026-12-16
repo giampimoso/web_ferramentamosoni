@@ -1,6 +1,5 @@
 /**
- * Dati per la landing page /tax-free/ (IT, DE, EN, FR) — Acquisti Tax-Free per residenti in Svizzera con STAMP.
- * Stile chiaro e concreto (ispirato a TermoMarketing): fatti chiave, 4 passaggi precisi, dogane vicine, FAQ, invito in negozio.
+ * Dati per la landing page /tax-free/ (IT, DE, EN, FR). Acquisti Tax-Free per residenti in Svizzera con STAMP.
  */
 
 export interface LocalizedText { it: string; de: string; en: string; fr: string }
@@ -9,10 +8,10 @@ const L = (it: string, de: string, en: string, fr: string): LocalizedText => ({ 
 export const TAXFREE_UI = {
   meta: {
     title: L(
-      "Acquisti Tax-Free per la Svizzera con STAMP — Ferramenta Mosoni Domodossola",
-      "Tax-Free Einkaufen in Domodossola mit STAMP — Sofort ohne MwSt. | Ferramenta Mosoni",
-      "Tax-Free Shopping in Domodossola with STAMP (Switzerland) — Ferramenta Mosoni",
-      "Achats Tax-Free à Domodossola avec STAMP (Suisse) — Ferramenta Mosoni"
+      "Acquisti Tax-Free per la Svizzera con STAMP | Ferramenta Mosoni Domodossola",
+      "Tax-Free Einkaufen in Domodossola mit STAMP | Ferramenta Mosoni",
+      "Tax-Free Shopping in Domodossola with STAMP (Switzerland) | Ferramenta Mosoni",
+      "Achats Tax-Free à Domodossola avec STAMP (Suisse) | Ferramenta Mosoni"
     ),
     desc: L(
       "Risiedi in Svizzera? Da Ferramenta Mosoni a Domodossola acquisti subito con lo sconto dell'IVA tramite STAMP: stufe, cucine Rizzoli, elettroutensili Makita e Bosch, robot Ambrogio e casalinghi.",
@@ -29,10 +28,10 @@ export const TAXFREE_UI = {
     "Achats Tax-Free à Domodossola : payez hors TVA en caisse avec STAMP"
   ),
   lead: L(
-    "Se risiedi in Svizzera (o fuori dall'UE), in negozio a Domodossola usufruisci dello sconto immediato dell'IVA italiana tramite STAMP: niente attese per il rimborso e gestione digitale rapida alla cassa.",
-    "Mit Wohnsitz in der Schweiz (oder außerhalb der EU) profitieren Sie bei uns in Domodossola vom sofortigen Abzug der italienischen MwSt. über STAMP — ohne Warten auf nachträgliche Rückerstattungen.",
-    "If you live in Switzerland (or outside the EU), you get immediate Italian VAT deduction right at our checkout via STAMP — no waiting for post-purchase refunds.",
-    "Si vous résidez en Suisse (ou hors UE), profitez en magasin à Domodossola de la déduction immédiate de la TVA italienne via STAMP : aucune attente de remboursement."
+    "Se risiedi in Svizzera (o fuori dall'UE), in negozio a Domodossola usufruisci dello sconto immediato dell'IVA italiana tramite STAMP: niente attese per il rimborso e gestione rapida alla cassa.",
+    "Mit Wohnsitz in der Schweiz (oder außerhalb der EU) profitieren Sie bei uns in Domodossola vom sofortigen Abzug der italienischen MwSt. über STAMP, ohne Warten auf nachträgliche Rückerstattungen.",
+    "If you live in Switzerland (or outside the EU), you get immediate Italian VAT deduction right at our checkout via STAMP, with no waiting for post-purchase refunds.",
+    "Si vous résidez en Suisse (ou hors UE), profitez en magasin à Domodossola de la déduction immédiate de la TVA italienne via STAMP, sans attente de remboursement."
   ),
   facts: [
     {
@@ -59,70 +58,70 @@ export const TAXFREE_UI = {
       label: L("Spesa minima IVA inclusa (uso personale)", "Mindesteinkauf inkl. MwSt. (Privatgebrauch)", "Minimum spend incl. VAT (personal use)", "Achat minimum TTC (usage personnel)"),
     },
     {
-      value: "35 min" as string | LocalizedText,
-      label: L("Da Briga / Visp tramite Passo del Sempione", "Ab Brig / Visp über den Simplonpass", "From Brig / Visp via Simplon Pass", "Depuis Brigue / Viège via le Simplon"),
+      value: "20 min" as string | LocalizedText,
+      label: L("Dal confine svizzero di Iselle / Gondo", "Ab der Schweizer Grenze Iselle / Gondo", "From Iselle / Gondo Swiss border", "Depuis la frontière Iselle / Gondo"),
     },
     {
-      value: "50 min" as string | LocalizedText,
-      label: L("Da Locarno / Ascona tramite Centovalli", "Ab Locarno / Ascona durch das Centovalli", "From Locarno / Ascona via Centovalli", "Depuis Locarno / Ascona via Centovalli"),
+      value: "30 min" as string | LocalizedText,
+      label: L("Dal confine di Ponte Ribellasca (Centovalli)", "Ab der Grenze Ponte Ribellasca (Centovalli)", "From Ponte Ribellasca border (Centovalli)", "Depuis la frontière Ponte Ribellasca"),
     },
   ],
   stepsEyebrow: L("Come funziona con STAMP", "So funktioniert es mit STAMP", "How it works with STAMP", "Comment ça marche avec STAMP"),
   stepsTitle: L(
-    "Quattro passaggi chiari, dal negozio alla dogana",
-    "Vier klare Schritte — vom Laden bis zum Zoll",
-    "Four clear steps, from checkout to customs",
-    "Quatre étapes claires, du magasin à la douane"
+    "Quattro passaggi semplici, dal negozio alla dogana",
+    "Vier einfache Schritte, vom Laden bis zum Zoll",
+    "Four simple steps, from checkout to customs",
+    "Quatre étapes simples, du magasin à la douane"
   ),
   stepsLead: L(
-    "Usiamo il circuito STAMP proprio per evitare moduli cartacei complicati e lunghe attese per i rimborsi: prepariamo tutto noi alla cassa.",
-    "Wir nutzen STAMP, damit Sie keine komplizierten Papierformulare ausfüllen und nicht wochenlang auf Rückerstattungen warten müssen.",
-    "We use STAMP so you avoid paper refund forms and weeks of waiting: we handle the invoice right at checkout.",
-    "Nous utilisons STAMP pour éviter les formulaires papier et les longues attentes de remboursement : nous préparons tout en caisse."
+    "Con STAMP niente moduli cartacei né app da scaricare: basta il tuo cellulare e facciamo tutto insieme alla cassa in pochi minuti.",
+    "Mit STAMP brauchen Sie weder Papierformulare noch eine App: Ihr Handy genügt, den Rest erledigen wir in wenigen Minuten an der Kasse.",
+    "With STAMP there are no paper forms and no app to download: your mobile phone is all you need, and we handle everything at checkout in minutes.",
+    "Avec STAMP, pas de formulaires papier ni d'application à installer : votre téléphone suffit et nous préparons tout en caisse en quelques minutes."
   ),
   steps: [
     {
       num: "01",
-      tag: L("Prima o in negozio", "Vorab oder im Laden", "Before or in store", "Avant ou en magasin"),
-      title: L("Porta documento e carta", "Ausweis & Karte mitbringen", "Bring ID & payment card", "Pièce d'identité & carte"),
+      tag: L("Cosa portare", "Was Sie brauchen", "What to bring", "À apporter"),
+      title: L("Cellulare, documento e carta", "Handy, Ausweis & Karte", "Phone, ID & payment card", "Téléphone, pièce d'identité & carte"),
       text: L(
-        "Vieni in negozio con un documento d'identità (passaporto o carta d'identità svizzera) e una carta di pagamento. Puoi scaricare l'app STAMP prima di arrivare oppure configurarla con noi in 2 minuti alla cassa.",
-        "Bringen Sie Ihren Ausweis (Schweizer Pass oder ID) und eine Zahlungskarte mit. Die STAMP-App können Sie vorab laden oder in 2 Minuten gemeinsam an der Kasse einrichten.",
-        "Bring your ID (Swiss passport or ID card) and a payment card. You can download the STAMP app beforehand or set it up with us in 2 minutes at checkout.",
-        "Venez avec une pièce d'identité suisse et une carte bancaire. Vous pouvez télécharger l'app STAMP avant de venir ou la configurer avec nous en 2 minutes en caisse."
+        "Non serve nessuna app: bastano il tuo numero di cellulare (per ricevere l'SMS di STAMP), un documento d'identità svizzero e una carta di credito o debito.",
+        "Keine App nötig: Es reichen Ihre Handynummer (für die STAMP-SMS), ein Schweizer Ausweis und eine Kredit- oder Debitkarte.",
+        "No app needed: just your mobile number (to receive the STAMP SMS), a Swiss ID or passport, and a credit or debit card.",
+        "Aucune application requise : il suffit de votre numéro de téléphone (pour le SMS STAMP), d'une pièce d'identité suisse et d'une carte bancaire."
       ),
     },
     {
       num: "02",
       tag: L("Alla cassa", "An der Kasse", "At checkout", "En caisse"),
-      title: L("Paghi subito il prezzo senza IVA", "Sofort netto ohne MwSt. zahlen", "Pay the net VAT-free price", "Payez directement hors TVA"),
+      title: L("Paghi subito senza IVA", "Sofort ohne MwSt. zahlen", "Pay VAT-free right away", "Payez directement hors TVA"),
       text: L(
-        "Emettiamo la fattura elettronica Tax-Free tramite STAMP. Paghi subito l'importo netto senza IVA italiana; STAMP registra solo una garanzia temporanea sull'IVA fino alla convalida doganale.",
-        "Wir erstellen die elektronische Tax-Free-Rechnung über STAMP. Sie zahlen sofort den Nettobetrag ohne italienische MwSt.; STAMP hinterlegt lediglich eine vorübergehende MwSt.-Garantie bis zur Zollbestätigung.",
-        "We issue the electronic Tax-Free invoice via STAMP. You immediately pay the net VAT-free amount; STAMP holds only a temporary VAT guarantee until customs validation.",
-        "Nous émettons la facture électronique Tax-Free via STAMP. Vous réglez immédiatement le montant hors TVA ; STAMP applique uniquement une garantie temporaire jusqu'au visa douanier."
+        "Emettiamo la fattura elettronica Tax-Free direttamente in negozio. Paghi subito l'importo senza IVA (oltre alla piccola commissione STAMP); sulla carta resta solo una garanzia temporanea, senza addebito.",
+        "Wir erstellen die digitale Tax-Free-Rechnung direkt an der Kasse. Sie zahlen sofort netto ohne MwSt. (zuzüglich kleiner STAMP-Gebühr); auf der Karte wird nur eine vorübergehende Garantie vorgemerkt.",
+        "We issue the electronic Tax-Free invoice right at checkout. You pay the VAT-free amount immediately (plus a small STAMP service fee); only a temporary, uncharged guarantee is held on your card.",
+        "Nous émettons la facture électronique Tax-Free en caisse. Vous réglez tout de suite hors TVA (plus de petits frais STAMP) ; seule une garantie temporaire sans débit est enregistrée sur votre carte."
       ),
     },
     {
       num: "03",
       tag: L("Alla dogana italiana", "Am italienischen Zoll", "At Italian customs", "À la douane italienne"),
-      title: L("Fai validare l'uscita dei beni", "Ausfuhr beim Zoll bestätigen", "Validate export at customs", "Validez la sortie en douane"),
+      title: L("Mostra la fattura al confine", "Rechnung am Zoll vorzeigen", "Show the invoice at the border", "Présentez la facture à la frontière"),
       text: L(
-        "Rientrando in Svizzera (entro 3 mesi dall'acquisto), fermati all'ufficio della Dogana Italiana con documento e merce ancora inutilizzata per il visto digitale della fattura — non servono chioschi di rimborso.",
-        "Bei der Rückkehr in die Schweiz (innerhalb von 3 Monaten) zeigen Sie beim italienischen Zoll Ausweis und unbenutzte Ware für den digitalen Ausfuhrstempel — kein Refund-Schalter nötig.",
-        "When returning to Switzerland (within 3 months), stop at Italian Customs with your ID and unused goods for digital invoice validation — no tax-refund kiosk needed.",
-        "En rentrant en Suisse (sous 3 mois), présentez pièce d'identité et articles non utilisés à la douane italienne pour le visa numérique — aucun guichet de remboursement nécessaire."
+        "Rientrando in Svizzera (entro 3 mesi), fermati alla Dogana Italiana con documento, fattura e merce ancora inutilizzata per il visto digitale. Nessuna coda agli uffici di rimborso.",
+        "Bei der Rückkehr in die Schweiz (innerhalb von 3 Monaten) zeigen Sie am italienischen Zoll Ausweis, Rechnung und unbenutzte Ware für die digitale Bestätigung. Kein Anstehen an Refund-Schaltern.",
+        "When returning to Switzerland (within 3 months), stop at Italian Customs with your ID, invoice and unused goods for digital validation. No queues at refund desks.",
+        "En rentrant en Suisse (sous 3 mois), présentez pièce d'identité, facture et articles non utilisés à la douane italienne pour le visa numérique. Aucune file aux guichets de remboursement."
       ),
     },
     {
       num: "04",
-      tag: L("Completato", "Erledigt", "Done", "Terminé"),
-      title: L("Sblocco automatico della garanzia", "Automatische Freigabe", "Automatic guarantee release", "Libération automatique"),
+      tag: L("Fatto", "Fertig", "Done", "Terminé"),
+      title: L("Sblocco automatico", "Automatische Freigabe", "Automatic release", "Libération automatique"),
       text: L(
-        "Appena la Dogana registra il visto digitale, STAMP approva la pratica e sblocca automaticamente la garanzia IVA. Ricorda poi la dichiarazione alla Dogana Svizzera secondo le franchigie vigenti.",
-        "Sobald der Zoll den digitalen Stempel setzt, genehmigt STAMP den Vorgang und gibt die MwSt.-Garantie automatisch frei. Bitte beachten Sie anschließend die Schweizer Einfuhrbestimmungen.",
-        "As soon as customs logs the digital stamp, STAMP approves the invoice and automatically releases the VAT guarantee. Then declare goods at Swiss Customs per current allowances.",
-        "Dès que la douane enregistre le visa numérique, STAMP valide la facture et libère la garantie TVA automatiquement. Pensez ensuite à la déclaration en douane suisse selon les franchises."
+        "Appena la dogana registra il visto digitale, STAMP ti avvisa e sblocca automaticamente la garanzia sulla carta. Ricorda poi la dichiarazione alla Dogana Svizzera secondo le franchigie vigenti.",
+        "Sobald der Zoll den Stempel digital erfasst, informiert STAMP Sie und gibt die Garantie automatisch frei. Beachten Sie anschließend die Schweizer Einfuhrfreigrenzen.",
+        "As soon as customs logs the digital stamp, STAMP notifies you and automatically releases the card guarantee. Then declare goods at Swiss Customs according to current allowances.",
+        "Dès que la douane enregistre le visa numérique, STAMP vous prévient et libère la garantie automatiquement. Pensez ensuite à la déclaration en douane suisse selon les franchises."
       ),
     },
   ],
@@ -136,17 +135,17 @@ export const TAXFREE_UI = {
   customs: [
     {
       name: L("Iselle / Gondo (Passo del Sempione)", "Iselle / Gondo (Simplonpass)", "Iselle / Gondo (Simplon Pass)", "Iselle / Gondo (Col du Simplon)"),
-      dir: L("Direzione Vallese — Briga, Visp, Sion", "Richtung Wallis — Brig, Visp, Sitten", "Towards Valais — Brig, Visp, Sion", "Direction Valais — Brigue, Viège, Sion"),
+      dir: L("Direzione Vallese: Briga, Visp, Sion", "Richtung Wallis: Brig, Visp, Sitten", "Towards Valais: Brig, Visp, Sion", "Direction Valais : Brigue, Viège, Sion"),
       dist: L("~20 min da Domodossola", "~20 Min. ab Domodossola", "~20 min from Domodossola", "~20 min de Domodossola"),
     },
     {
       name: L("Ponte Ribellasca / Camedo (Val Vigezzo)", "Ponte Ribellasca / Camedo (Centovalli)", "Ponte Ribellasca / Camedo (Centovalli)", "Ponte Ribellasca / Camedo (Centovalli)"),
-      dir: L("Direzione Ticino — Locarno, Ascona, Bellinzona", "Richtung Tessin — Locarno, Ascona, Bellinzona", "Towards Ticino — Locarno, Ascona, Bellinzona", "Direction Tessin — Locarno, Ascona, Bellinzone"),
+      dir: L("Direzione Ticino: Locarno, Ascona, Bellinzona", "Richtung Tessin: Locarno, Ascona, Bellinzona", "Towards Ticino: Locarno, Ascona, Bellinzona", "Direction Tessin : Locarno, Ascona, Bellinzone"),
       dist: L("~30 min da Domodossola", "~30 Min. ab Domodossola", "~30 min from Domodossola", "~30 min de Domodossola"),
     },
     {
       name: L("Piaggio Valmara / Brissago (Lago Maggiore)", "Piaggio Valmara / Brissago (Lago Maggiore)", "Piaggio Valmara / Brissago (Lake Maggiore)", "Piaggio Valmara / Brissago (Lac Majeur)"),
-      dir: L("Direzione Ticino — Ascona, Locarno", "Richtung Tessin — Ascona, Locarno", "Towards Ticino — Ascona, Locarno", "Direction Tessin — Ascona, Locarno"),
+      dir: L("Direzione Ticino: Ascona, Locarno", "Richtung Tessin: Ascona, Locarno", "Towards Ticino: Ascona, Locarno", "Direction Tessin : Ascona, Locarno"),
       dist: L("~45 min da Domodossola", "~45 Min. ab Domodossola", "~45 min from Domodossola", "~45 min de Domodossola"),
     },
   ],
@@ -203,16 +202,16 @@ export const TAXFREE_UI = {
     },
     {
       q: L(
-        "Devo scaricare l'app STAMP prima di venire in negozio?",
-        "Muss ich die STAMP-App schon vor dem Besuch herunterladen?",
-        "Do I need to download the STAMP app before visiting?",
-        "Dois-je télécharger l'app STAMP avant de venir ?"
+        "Devo scaricare un'app per usare STAMP?",
+        "Muss ich für STAMP eine App herunterladen?",
+        "Do I need to download an app to use STAMP?",
+        "Dois-je télécharger une application pour utiliser STAMP ?"
       ),
       a: L(
-        "È comodo farlo prima per risparmiare tempo, ma non è obbligatorio: possiamo guidarti noi in 2 minuti direttamente alla cassa in negozio.",
-        "Vorab herunterladen spart ein paar Minuten, ist aber kein Muss: Wir helfen Ihnen in 2 Minuten direkt an der Kasse.",
-        "Downloading it beforehand saves a couple of minutes, but it is not mandatory: we can walk you through it in 2 minutes at checkout.",
-        "La télécharger avant fait gagner quelques minutes, mais ce n'est pas obligatoire : nous vous guidons en 2 minutes directement en caisse."
+        "No, non serve scaricare nessuna app: bastano il tuo cellulare per ricevere l'SMS, un documento d'identità e una carta. Prepariamo tutto noi alla cassa in un paio di minuti.",
+        "Nein, eine App ist nicht nötig: Es reichen Ihr Handy für die SMS, ein Ausweis und eine Karte. Wir erledigen alles in wenigen Minuten an der Kasse.",
+        "No app is required: you only need your mobile phone to receive an SMS, an ID and a payment card. We set everything up for you at checkout in a couple of minutes.",
+        "Non, aucune application n'est nécessaire : votre téléphone pour recevoir le SMS, une pièce d'identité et une carte suffisent. Nous préparons tout en caisse en deux minutes."
       ),
     },
     {
@@ -237,10 +236,10 @@ export const TAXFREE_UI = {
     "Nous vous attendons au centre de Domodossola"
   ),
   visitLead: L(
-    "Via Romita 20 — a pochi passi dal centro storico e comodo da raggiungere dal Sempione o dalla Val Vigezzo. Passa in negozio e chiedi del Tax-Free con STAMP alla cassa.",
-    "Via Romita 20 — wenige Schritte vom historischen Zentrum, bequem über den Simplon oder das Centovalli erreichbar. Fragen Sie an der Kasse einfach nach Tax-Free mit STAMP.",
-    "Via Romita 20 — steps from the historic centre, easily reached from the Simplon Pass or Centovalli. Drop by and ask for STAMP Tax-Free at checkout.",
-    "Via Romita 20 — à deux pas du centre historique, facilement accessible depuis le Simplon ou les Centovalli. Demandez simplement le Tax-Free STAMP en caisse."
+    "Via Romita 20, a pochi passi dal centro storico e comodo da raggiungere dal Sempione o dalla Val Vigezzo. Passa in negozio e chiedi del Tax-Free con STAMP alla cassa.",
+    "Via Romita 20, wenige Schritte vom historischen Zentrum, bequem über den Simplon oder das Centovalli erreichbar. Fragen Sie an der Kasse einfach nach Tax-Free mit STAMP.",
+    "Via Romita 20, steps from the historic centre, easily reached from the Simplon Pass or Centovalli. Drop by and ask for STAMP Tax-Free at checkout.",
+    "Via Romita 20, à deux pas du centre historique, facilement accessible depuis le Simplon ou les Centovalli. Demandez simplement le Tax-Free STAMP en caisse."
   ),
   visitCtaHours: L("Orari e indicazioni", "Öffnungszeiten & Anfahrt", "Hours & directions", "Horaires et accès"),
   visitCtaCall: L("Chiama", "Anrufen", "Call", "Appeler"),

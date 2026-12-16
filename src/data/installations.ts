@@ -61,7 +61,7 @@ export const INSTALLATIONS_UI = {
   ),
   stepsLead: L(
     "Preferiamo incontrarti di persona in negozio a Domodossola: è il modo più semplice e preciso per capire cosa serve davvero alla tua casa.",
-    "Am liebsten beraten wir Sie persönlich in unserem Geschäft in Domodossola — der einfachste und genaueste Weg zur richtigen Lösung.",
+    "Am liebsten beraten wir Sie persönlich in unserem Geschäft in Domodossola, der einfachste und genaueste Weg zur richtigen Lösung.",
     "We prefer to meet you in person at our Domodossola store: it is the simplest, most reliable way to find the right solution for your home.",
     "Nous privilégions l'accueil en magasin à Domodossola : c'est la façon la plus simple et fiable de trouver la solution adaptée à votre logement."
   ),
@@ -83,7 +83,7 @@ export const INSTALLATIONS_UI = {
       title: L("Verifica tecnica e canna fumaria", "Technische Prüfung & Schornstein", "Site check & flue inspection", "Visite technique & conduit"),
       text: L(
         "Controlliamo la canna fumaria esistente, le misure e il percorso fumi per valutare se serve intubare o posare un nuovo sistema inox.",
-        "Wir prüfen den vorhandenen Schornstein, Maße und Abgasführung — ob Sanierung oder neuer Edelstahlschornstein nötig ist.",
+        "Wir prüfen den vorhandenen Schornstein, Maße und Abgasführung, ob Sanierung oder neuer Edelstahlschornstein nötig ist.",
         "We inspect your existing chimney, measurements and flue path to see whether relining or a new stainless flue is needed.",
         "Nous vérifions le conduit existant, les dimensions et l'évacuation pour savoir s'il faut tuber ou poser un conduit inox."
       ),
@@ -94,7 +94,7 @@ export const INSTALLATIONS_UI = {
       title: L("Preventivo chiaro voce per voce", "Klares, detailliertes Angebot", "Clear itemised quote", "Devis détaillé poste par poste"),
       text: L(
         "Ti consegnamo un preventivo dettagliato con stufa, canna fumaria e installazione, così decidi con calma senza sorprese.",
-        "Sie erhalten ein transparentes Angebot mit Ofen, Schornstein und Montage — ohne versteckte Kosten.",
+        "Sie erhalten ein transparentes Angebot mit Ofen, Schornstein und Montage, ohne versteckte Kosten.",
         "You receive a clear quote covering stove, flue system and installation so you can decide comfortably with no surprises.",
         "Vous recevez un devis précis incluant poêle, conduit et pose, pour décider sereinement sans mauvaise surprise."
       ),

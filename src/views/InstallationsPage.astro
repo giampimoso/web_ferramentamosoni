@@ -53,9 +53,9 @@ const faqSchema = {
   <div class="container">
     <!-- Comparatore prima/dopo: gallery-04 (prima) sopra, gallery-05 (dopo) sotto -->
     <div class="ba-compare reveal" style="--pos:50%">
-      <img class="ba-img" src="/images/gallery-05.jpg" alt={`${s.gallery.title} — ${s.gallery.after}`} loading="lazy" />
+      <img class="ba-img" src="/images/gallery-05.jpg" alt={`${s.gallery.title}: ${s.gallery.after}`} loading="lazy" />
       <div class="ba-before">
-        <img class="ba-img" src="/images/gallery-04.jpg" alt={`${s.gallery.title} — ${s.gallery.before}`} loading="lazy" />
+        <img class="ba-img" src="/images/gallery-04.jpg" alt={`${s.gallery.title}: ${s.gallery.before}`} loading="lazy" />
       </div>
       <span class="ba-tag ba-tag-before">{s.gallery.before}</span>
       <span class="ba-tag ba-tag-after">{s.gallery.after}</span>
@@ -77,8 +77,8 @@ const faqSchema = {
       {GALLERY_PHOTOS.map((photo, i) => {
         const hasCaption = Boolean(photo.location || photo.caption);
         const altText = hasCaption
-          ? [photo.location, photo.caption].filter(Boolean).join(" — ")
-          : `${s.gallery.title} — ${i + 1}`;
+          ? [photo.location, photo.caption].filter(Boolean).join(", ")
+          : `${s.gallery.title} ${i + 1}`;
         return (
           <figure class={`g-card reveal${hasCaption ? " g-card-captioned" : ""}`}>
             <a class="g-item" href={photo.img} data-lightbox aria-label={altText}>
