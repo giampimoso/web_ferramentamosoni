@@ -50,6 +50,11 @@
 /de/gallery-installazioni/           /de/installazioni/    301
 /de/cataloghi-e-volantini-prodotti            /de/cataloghi     301
 /de/cataloghi-e-volantini-prodotti/           /de/cataloghi/    301
+# vecchie pagine allegato WP indicizzate sotto /de/
+/de/sito                    /de/   301
+/de/sito/                   /de/   301
+/de/logo-definitivo         /de/   301
+/de/logo-definitivo/        /de/   301
 
 # --- Schede marchio dedicate rimosse → hub cataloghi (card #slug) ---
 # Restano solo /marchi/la-nordica-extraflame e /marchi/rizzoli
@@ -109,3 +114,4 @@
 /2023/*            /  301
 /2024/*            /  301
 /2025/*            /  301
+/2026/*            /  301
