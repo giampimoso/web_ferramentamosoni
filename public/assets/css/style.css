@@ -1591,7 +1591,8 @@ figure.brand-hero-media { margin: 0; position: relative; }
 .deck-hint { font-size: 0.85rem; color: var(--muted); }
 
 /* ---------- Story page: photo strip ---------- */
-.photo-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.photo-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
+@media (max-width: 960px) { .photo-strip { grid-template-columns: repeat(2, 1fr); } }
 .photo-strip img {
   width: 100%; aspect-ratio: 4/3; object-fit: cover;
   border-radius: var(--radius); box-shadow: var(--shadow);

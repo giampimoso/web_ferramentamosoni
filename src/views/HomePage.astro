@@ -16,10 +16,10 @@ const products = await getCollection("products");
 const featured = products.filter((p) => p.data.featured);
 
 const catImgs = [
-  "/images/elettroutensili.jpg",
-  "/images/stufa-rizzoli.jpg",
-  "/images/asciugatrici.jpg",
-  "/images/giardino.jpg",
+  "/images/elettroutensili.jpg?v=2",
+  "/images/stufa-rizzoli.jpg?v=2",
+  "/images/asciugatrici.jpg?v=2",
+  "/images/giardino.jpg?v=2",
 ];
 /* Deck installazioni: tutte le foto della galleria (04/05 sono il prima/dopo) */
 const deckImgs = Array.from({ length: 10 }, (_, i) => `/images/gallery-${String(i + 1).padStart(2, "0")}.jpg`)
@@ -95,7 +95,7 @@ const chipIcons = ["flame", "wrench", "key", "check"];
           return (
             <article class="svc-card svc-slide" data-carousel-slide>
               <div class="svc-media">
-                <img class="svc-img" src={`${item.img}?v=2`} alt={item.title} loading="lazy" />
+                <img class="svc-img" src={`${item.img}?v=3`} alt={item.title} loading="lazy" />
                 <div class="svc-icon-badge" aria-hidden="true"><Icon name={item.icon} size={20} /></div>
               </div>
               <div class="svc-body">
