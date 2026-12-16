@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initLightbox();
   initBeforeAfter();
   initTimeline();
-  initSvcCarousel();
+  initCarousels();
   initHeroChips();
   initMapConsent();
   initStats();
@@ -335,68 +335,99 @@ function initTimeline() {
   items.forEach((it) => { const p = new Image(); p.src = it.dataset.tlImg; });
 }
 
-/* ---------- Carosello servizi (home): frecce overlay + autoplay ---------- */
-function initSvcCarousel() {
-  const track = document.getElementById("svc-track");
-  if (!track) return;
+/* ---------- Caroselli orizzontali riutilizzabili ([data-carousel]):
+   frecce prev/next, pallini sincronizzati, tastiera e autoplay ---------- */
+function initCarousels() {
+  const carousels = document.querySelectorAll("[data-carousel]");
+  if (!carousels.length) return;
 
-  const prev = document.querySelector("[data-svc-prev]");
-  const next = document.querySelector("[data-svc-next]");
-  const slide = track.querySelector(".svc-slide");
-  const carousel = track.closest(".svc-carousel") || track;
-
-  const step = () => {
-    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-    return (slide ? slide.offsetWidth : track.clientWidth) + gap;
-  };
-
-  const maxScroll = () => track.scrollWidth - track.clientWidth - 1;
-  // navigazione circolare: in fondo torna all'inizio e viceversa
-  const goNext = () => {
-    if (track.scrollLeft >= maxScroll()) track.scrollTo({ left: 0, behavior: "smooth" });
-    else track.scrollBy({ left: step(), behavior: "smooth" });
-  };
-  const goPrev = () => {
-    if (track.scrollLeft <= 0) track.scrollTo({ left: track.scrollWidth, behavior: "smooth" });
-    else track.scrollBy({ left: -step(), behavior: "smooth" });
-  };
-
-  prev && prev.addEventListener("click", () => { goPrev(); startAuto(); });
-  next && next.addEventListener("click", () => { goNext(); startAuto(); });
-
-  /* autoplay ogni 4s — in pausa su hover/drag, tab nascosta,
-     carosello fuori viewport o prefers-reduced-motion */
-  const AUTOPLAY_MS = 4000;
+  const AUTOPLAY_MS = 4500;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let auto = null;
-  let hovering = false;
-  let inView = true;
 
-  const canAuto = () => !reduced && !hovering && inView && !document.hidden;
-  function stopAuto() {
-    if (auto) { clearInterval(auto); auto = null; }
-  }
-  function startAuto() {
-    stopAuto();
-    if (canAuto()) auto = setInterval(goNext, AUTOPLAY_MS);
-  }
+  carousels.forEach((carousel) => {
+    const track = carousel.querySelector("[data-carousel-track]");
+    if (!track) return;
 
-  carousel.addEventListener("pointerenter", () => { hovering = true; stopAuto(); });
-  carousel.addEventListener("pointerleave", () => { hovering = false; startAuto(); });
-  track.addEventListener("pointerdown", stopAuto);
-  window.addEventListener("pointerup", () => {
-    if (!carousel.matches(":hover")) { hovering = false; startAuto(); }
+    const prev = carousel.querySelector("[data-carousel-prev]");
+    const next = carousel.querySelector("[data-carousel-next]");
+    const slides = [...track.querySelectorAll("[data-carousel-slide]")];
+    const dots = [...carousel.querySelectorAll("[data-dot]")];
+
+    const step = () => {
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return (slides[0] ? slides[0].offsetWidth : track.clientWidth) + gap;
+    };
+
+    const maxScroll = () => Math.max(0, track.scrollWidth - track.clientWidth - 2);
+
+    const syncDots = () => {
+      if (!dots.length) return;
+      const s = step();
+      const idx = s > 0 ? Math.min(dots.length - 1, Math.max(0, Math.round(track.scrollLeft / s))) : 0;
+      dots.forEach((d, i) => d.classList.toggle("is-active", i === idx));
+    };
+
+    const goNext = () => {
+      if (track.scrollLeft >= maxScroll()) track.scrollTo({ left: 0, behavior: "smooth" });
+      else track.scrollBy({ left: step(), behavior: "smooth" });
+    };
+    const goPrev = () => {
+      if (track.scrollLeft <= 2) track.scrollTo({ left: track.scrollWidth, behavior: "smooth" });
+      else track.scrollBy({ left: -step(), behavior: "smooth" });
+    };
+
+    prev && prev.addEventListener("click", () => { goPrev(); startAuto(); });
+    next && next.addEventListener("click", () => { goNext(); startAuto(); });
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener("click", () => {
+        track.scrollTo({ left: i * step(), behavior: "smooth" });
+        startAuto();
+      });
+    });
+
+    track.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); goNext(); startAuto(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); goPrev(); startAuto(); }
+    });
+
+    let raf = 0;
+    track.addEventListener("scroll", () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => { raf = 0; syncDots(); });
+    }, { passive: true });
+    syncDots();
+
+    let auto = null;
+    let hovering = false;
+    let inView = true;
+
+    const canAuto = () => !reduced && !hovering && inView && !document.hidden;
+    function stopAuto() {
+      if (auto) { clearInterval(auto); auto = null; }
+    }
+    function startAuto() {
+      stopAuto();
+      if (canAuto()) auto = setInterval(goNext, AUTOPLAY_MS);
+    }
+
+    carousel.addEventListener("pointerenter", () => { hovering = true; stopAuto(); });
+    carousel.addEventListener("pointerleave", () => { hovering = false; startAuto(); });
+    track.addEventListener("pointerdown", stopAuto);
+    window.addEventListener("pointerup", () => {
+      if (!carousel.matches(":hover")) { hovering = false; startAuto(); }
+    });
+    document.addEventListener("visibilitychange", startAuto);
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        inView = entries[0].isIntersecting;
+        if (inView) startAuto(); else stopAuto();
+      }, { threshold: 0.25 }).observe(track);
+    }
+
+    startAuto();
   });
-  document.addEventListener("visibilitychange", startAuto);
-
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver((entries) => {
-      inView = entries[0].isIntersecting;
-      if (inView) startAuto(); else stopAuto();
-    }, { threshold: 0.25 }).observe(track);
-  }
-
-  startAuto();
 }
 
 /* ---------- Hero chips: pallini tondi; al tap si espande la pill.

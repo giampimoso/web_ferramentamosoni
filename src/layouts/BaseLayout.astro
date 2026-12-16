@@ -12,6 +12,10 @@ const cssHash = createHash("sha256")
   .update(readFileSync(resolve(process.cwd(), "public/assets/css/style.css")))
   .digest("hex")
   .slice(0, 8);
+const jsHash = createHash("sha256")
+  .update(readFileSync(resolve(process.cwd(), "public/assets/js/main.js")))
+  .digest("hex")
+  .slice(0, 8);
 
 interface Props {
   lang: Lang;
@@ -189,6 +193,6 @@ const localBusiness = {
       document.head.appendChild(s);
     })();
   </script>
-  <script src="/assets/js/main.js" is:inline></script>
+  <script src={`/assets/js/main.js?v=${jsHash}`} is:inline></script>
 </body>
 </html>

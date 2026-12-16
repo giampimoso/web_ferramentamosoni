@@ -347,37 +347,52 @@ h3 { font-size: 1.25rem; }
 .svc-body .svc-more svg { transition: transform 0.2s ease; }
 .svc-body .svc-more:hover svg { transform: translateX(3px); }
 
-.svc-btn {
-  position: absolute;
-  top: 34%;
-  z-index: 3;
-  transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
+.carousel-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.1rem;
+}
+.carousel-btn {
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid var(--line);
-  box-shadow: 0 6px 20px rgba(15, 35, 48, 0.16);
+  border: 1.5px solid var(--line);
+  background: var(--surface);
   color: var(--ink);
   cursor: pointer;
-  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
 }
-.svc-btn[data-svc-prev] { left: -1.1rem; }
-.svc-btn[data-svc-next] { right: -1.1rem; }
-.svc-btn:hover { background: var(--brand); border-color: var(--brand); color: #fff; }
+.carousel-btn:hover {
+  border-color: var(--brand);
+  color: var(--brand-2);
+}
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--line);
+  cursor: pointer;
+  transition: width 0.25s, background 0.25s;
+}
+.carousel-dot.is-active {
+  width: 22px;
+  background: var(--brand);
+}
 
-@media (max-width: 1180px) {
-  .svc-btn[data-svc-prev] { left: 0.6rem; }
-  .svc-btn[data-svc-next] { right: 0.6rem; }
-}
 @media (max-width: 768px) {
   .svc-track { gap: 1rem; }
   .svc-card { flex: 0 0 84vw; max-width: 390px; }
-  .svc-btn { display: none; }
   .svc-body { padding: 1.15rem 1.2rem 1.3rem; }
 }
 
