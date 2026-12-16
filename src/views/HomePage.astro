@@ -93,10 +93,12 @@ const chipIcons = ["flame", "wrench", "key", "check"];
                 ? { to: href(lang, "installazioni"), label: s.gallery.cta }
                 : null;
           return (
-            <article class="svc-slide">
-              <img class="svc-bg" src={item.img} alt="" loading="lazy" />
-              <div class="svc-bubble">
-                <div class="card-icon"><Icon name={item.icon} /></div>
+            <article class="svc-card svc-slide">
+              <div class="svc-media">
+                <img class="svc-img" src={`${item.img}?v=2`} alt={item.title} loading="lazy" />
+                <div class="svc-icon-badge" aria-hidden="true"><Icon name={item.icon} size={20} /></div>
+              </div>
+              <div class="svc-body">
                 <h3>{item.title}</h3>
                 <p>{item.desc}</p>
                 {svcLink && (
