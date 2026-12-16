@@ -37,6 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initCarousels();
   initHeroChips();
   initMapConsent();
+  initLangBanner();
   initStats();
   initPhotoDeck();
   initSmoothScroll();
@@ -428,6 +429,63 @@ function initCarousels() {
 
     startAuto();
   });
+}
+
+/* ---------- Banner discreto suggerimento lingua (browser language, zero cookie) ---------- */
+function initLangBanner() {
+  const KEY = "fm-lang-dismiss";
+  document.querySelectorAll(".lang-switch a").forEach((a) => {
+    a.addEventListener("click", () => {
+      try { sessionStorage.setItem(KEY, "1"); } catch {}
+    });
+  });
+
+  const banner = document.getElementById("lang-banner");
+  if (!banner) return;
+  try { if (sessionStorage.getItem(KEY)) return; } catch {}
+
+  const current = banner.dataset.current || "it";
+  let urls = {};
+  try { urls = JSON.parse(banner.dataset.urls || "{}"); } catch { return; }
+
+  const supported = ["it", "de", "en", "fr"];
+  const langs = Array.isArray(navigator.languages) && navigator.languages.length
+    ? navigator.languages
+    : [navigator.language || ""];
+  let pref = null;
+  for (const raw of langs) {
+    const code = String(raw || "").toLowerCase().slice(0, 2);
+    if (supported.includes(code)) { pref = code; break; }
+  }
+  if (!pref || pref === current || !urls[pref]) return;
+
+  const copy = {
+    it: { text: "Disponibile anche in italiano", btn: "Italiano" },
+    de: { text: "Auch auf Deutsch verfügbar", btn: "Deutsch" },
+    en: { text: "Also available in English", btn: "English" },
+    fr: { text: "Aussi disponible en français", btn: "Français" },
+  }[pref];
+  if (!copy) return;
+
+  const textEl = banner.querySelector("[data-lang-text]");
+  const goEl = banner.querySelector("[data-lang-go]");
+  const closeEl = banner.querySelector("[data-lang-close]");
+  if (!textEl || !goEl || !closeEl) return;
+
+  textEl.textContent = copy.text;
+  goEl.textContent = copy.btn;
+  goEl.setAttribute("href", urls[pref]);
+
+  const dismiss = () => {
+    banner.hidden = true;
+    try { sessionStorage.setItem(KEY, "1"); } catch {}
+  };
+  goEl.addEventListener("click", () => {
+    try { sessionStorage.setItem(KEY, "1"); } catch {}
+  });
+  closeEl.addEventListener("click", dismiss);
+
+  banner.hidden = false;
 }
 
 /* ---------- Hero chips: pallini tondi; al tap si espande la pill.

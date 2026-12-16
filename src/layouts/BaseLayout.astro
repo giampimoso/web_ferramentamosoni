@@ -45,6 +45,12 @@ const altLinks = Object.keys(languages).map((code) => {
   };
 });
 const xDefaultUrl = new URL(altUrls ? altUrls[defaultLang] : href(defaultLang, route), siteOrigin).toString();
+const langPaths = Object.fromEntries(
+  Object.keys(languages).map((code) => {
+    const c = code as Lang;
+    return [c, altUrls ? altUrls[c] : href(c, route)];
+  })
+);
 
 /* ---------- SEO: dati strutturati LocalBusiness ---------- */
 const DAYS = [
@@ -164,6 +170,19 @@ const localBusiness = {
   */}
   <Header lang={lang} route={route} altUrls={altUrls} />
   <slot />
+  <div
+    class="lang-banner"
+    id="lang-banner"
+    data-current={lang}
+    data-urls={JSON.stringify(langPaths)}
+    hidden
+    role="region"
+    aria-label="Language"
+  >
+    <span class="lang-banner-text" data-lang-text></span>
+    <a class="lang-banner-btn" data-lang-go href="#"></a>
+    <button class="lang-banner-close" type="button" data-lang-close aria-label="Close">✕</button>
+  </div>
   <Footer lang={lang} />
   {/* Netlify Identity: serve solo dopo un login/invite/recovery (token nel
       link o sessione salvata). Caricato on-demand per non pesare su ogni pagina. */}
