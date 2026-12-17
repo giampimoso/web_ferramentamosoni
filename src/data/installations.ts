@@ -19,6 +19,10 @@ export interface GalleryPhoto {
 }
 
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
+  { img: "/images/gallery-11.jpg", location: "", caption: "" },
+  { img: "/images/gallery-12.jpg", location: "", caption: "" },
+  { img: "/images/gallery-13.jpg", location: "", caption: "" },
+  { img: "/images/gallery-14.jpg", location: "", caption: "" },
   { img: "/images/gallery-01.jpg", location: "", caption: "" },
   { img: "/images/gallery-02.jpg", location: "", caption: "" },
   { img: "/images/gallery-03.jpg", location: "", caption: "" },

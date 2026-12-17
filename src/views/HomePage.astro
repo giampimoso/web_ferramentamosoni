@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import { getUi, type Lang } from "../i18n/ui";
 import { href } from "../i18n/utils";
 import { BRAND_STRIP } from "../data/catalogs";
+import { GALLERY_PHOTOS } from "../data/installations";
 import { CONTACT } from "../data/site";
 import Icon from "../components/Icon.astro";
 import ProductCard from "../components/ProductCard.astro";
@@ -22,9 +23,8 @@ const catImgs = [
   "/images/asciugatrici.jpg?v=2",
   "/images/giardino.jpg?v=2",
 ];
-/* Deck installazioni: tutte le foto della galleria (04/05 sono il prima/dopo) */
-const deckImgs = Array.from({ length: 10 }, (_, i) => `/images/gallery-${String(i + 1).padStart(2, "0")}.jpg`)
-  .filter((src) => !/gallery-0[45]\.jpg$/.test(src));
+/* Deck installazioni: legge tutte le foto dalla galleria di /installazioni/ */
+const deckImgs = GALLERY_PHOTOS.map((p) => p.img);
 const chipIcons = ["flame", "wrench", "key", "check"];
 ---
 
