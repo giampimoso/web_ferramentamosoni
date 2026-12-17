@@ -38,7 +38,7 @@ export const ui = {
       prev: "Precedente",
       next: "Successivo",
       items: [
-        { icon: "wrench", img: "/images/ManutenzioniMotori.jpg", title: "Assistenza tecnica", desc: "Assistenza su qualsiasi prodotto: elettrodomestici, elettroutensili come trapani, avvitatori e levigatrici, e utensileria a motore." },
+        { icon: "wrench", img: "/images/ManutenzioniMotori.jpg", title: "Assistenza tecnica e ricambi", desc: "Assistenza e ricambi per stufe, elettrodomestici, elettroutensili, pentole a pressione, caffettiere e utensileria a motore." },
         { icon: "flame", img: "/images/Installazioni.jpg", title: "Stufe e canne fumarie", desc: "Stufe a legna e pellet, termostufe, cucine economiche a legna e termocucine delle migliori marche: installazione, manutenzione e collaudo certificato con canne fumarie." },
         { icon: "truck", img: "/images/ConsegnaDomicilio.jpg", title: "Pellet e consegna a domicilio", desc: "Vendita pellet di puro abete ENplus A1, in particolare Salzburg Pellets in sacchi da 10 kg, con servizio di consegna a domicilio." },
         { icon: "key", img: "/images/ChiaviSfondo.jpg", title: "Chiavi e radiocomandi", desc: "Duplicazione di chiavi e radiocomandi, anche chiavi per auto e moto, direttamente in negozio." },
@@ -200,7 +200,7 @@ export const ui = {
       cards: {
         phone: { title: "Telefono & WhatsApp", sub: "Anche su WhatsApp allo stesso numero." },
         email: { title: "Email", sub: "Rispondiamo in genere entro un giorno lavorativo." },
-        address: { title: "Dove siamo", sub: "Nel centro di Domodossola, Ossola." },
+        address: { title: "Dove siamo", sub: "Nel centro di Domodossola, Ossola. Largo posteggio disponibile." },
         social: { title: "Social", sub: "Seguici per offerte e novità dal negozio." },
       },
       form: {
@@ -309,7 +309,7 @@ export const ui = {
       prev: "Zurück",
       next: "Weiter",
       items: [
-        { icon: "wrench", img: "/images/ManutenzioniMotori.jpg", title: "Technischer Kundendienst", desc: "Service für jedes Produkt: Haushaltsgeräte, Elektrowerkzeuge wie Bohrmaschinen, Akkuschrauber und Schleifgeräte, sowie Motorgeräte." },
+        { icon: "wrench", img: "/images/ManutenzioniMotori.jpg", title: "Kundendienst & Ersatzteile", desc: "Service und Ersatzteile für Öfen, Haushaltsgeräte, Elektrowerkzeuge, Schnellkochtöpfe, Espressokocher und Motorgeräte." },
         { icon: "flame", img: "/images/Installazioni.jpg", title: "Öfen und Rauchrohre", desc: "Holz- und Pelletöfen der besten Marken: Installation, Wartung und zertifizierte Abnahme inklusive Rauchrohre." },
         { icon: "truck", img: "/images/ConsegnaDomicilio.jpg", title: "Pellets und Hauslieferung", desc: "Verkauf von reinen Fichtenpellets ENplus A1, insbesondere Salzburg Pellets in 10-kg-Säcken, mit Hauslieferung." },
         { icon: "key", img: "/images/ChiaviSfondo.jpg", title: "Schlüssel und Fernbedienungen", desc: "Duplikation von Schlüsseln und Fernbedienungen, auch Auto- und Motorradschlüssel, direkt im Laden." },
@@ -468,7 +468,7 @@ export const ui = {
       cards: {
         phone: { title: "Telefon & WhatsApp", sub: "Auch auf WhatsApp unter derselben Nummer." },
         email: { title: "E-Mail", sub: "Wir antworten in der Regel innerhalb eines Werktags." },
-        address: { title: "Wo wir sind", sub: "Im Zentrum von Domodossola, Ossola." },
+        address: { title: "Wo wir sind", sub: "Im Zentrum von Domodossola, Ossola. Großer Parkplatz vorhanden." },
         social: { title: "Social", sub: "Folgen Sie uns für Angebote und Neuigkeiten." },
       },
       form: {
@@ -577,7 +577,7 @@ export const ui = {
       prev: "Previous",
       next: "Next",
       items: [
-        { icon: "wrench", img: "/images/ManutenzioniMotori.jpg", title: "Technical service", desc: "Service for every product: home appliances, power tools like drills, drivers and sanders, and motorised equipment." },
+        { icon: "wrench", img: "/images/ManutenzioniMotori.jpg", title: "Technical service & spare parts", desc: "Service and spare parts for stoves, appliances, power tools, pressure cookers, coffee makers and motorised equipment." },
         { icon: "flame", img: "/images/Installazioni.jpg", title: "Stoves and flues", desc: "Wood and pellet stoves from the best brands: installation, maintenance and certified commissioning, including flues." },
         { icon: "truck", img: "/images/ConsegnaDomicilio.jpg", title: "Pellets and home delivery", desc: "Pure spruce ENplus A1 wood pellets, including Salzburg Pellets in 10 kg bags, with home delivery service." },
         { icon: "key", img: "/images/ChiaviSfondo.jpg", title: "Keys and remotes", desc: "Duplication of keys and remotes, including car and motorcycle keys, directly in-store." },
@@ -736,7 +736,7 @@ export const ui = {
       cards: {
         phone: { title: "Phone & WhatsApp", sub: "Also on WhatsApp at the same number." },
         email: { title: "Email", sub: "We usually reply within one business day." },
-        address: { title: "Where we are", sub: "In the centre of Domodossola, Ossola." },
+        address: { title: "Where we are", sub: "In the centre of Domodossola, Ossola. Spacious parking available." },
         social: { title: "Social", sub: "Follow us for offers and news from the store." },
       },
       form: {
@@ -845,7 +845,7 @@ export const ui = {
       prev: "Précédent",
       next: "Suivant",
       items: [
-        { icon: "wrench", img: "/images/ManutenzioniMotori.jpg", title: "Assistance technique", desc: "Assistance sur tout produit : électroménager, outils électriques comme perceuses, visseuses et ponceuses, et outillage motorisé." },
+        { icon: "wrench", img: "/images/ManutenzioniMotori.jpg", title: "Assistance technique & pièces", desc: "Assistance et pièces détachées pour poêles, électroménager, outillage électrique, autocuiseurs, cafetières et outils motorisés." },
         { icon: "flame", img: "/images/Installazioni.jpg", title: "Poêles et conduits de fumée", desc: "Poêles et thermopoêles à bois et à granulés des meilleures marques : installation, entretien et mise en service certifiée, conduits de fumée inclus." },
         { icon: "truck", img: "/images/ConsegnaDomicilio.jpg", title: "Granulés et livraison à domicile", desc: "Vente de granulés pur épicéa ENplus A1, notamment Salzburg Pellets en sacs de 10 kg, avec livraison à domicile." },
         { icon: "key", img: "/images/ChiaviSfondo.jpg", title: "Clés et télécommandes", desc: "Reproduction de clés et de télécommandes, y compris clés de voiture et de moto, directement en magasin." },
@@ -1004,7 +1004,7 @@ export const ui = {
       cards: {
         phone: { title: "Téléphone & WhatsApp", sub: "Aussi sur WhatsApp au même numéro." },
         email: { title: "E-mail", sub: "Nous répondons en général sous un jour ouvrable." },
-        address: { title: "Où nous trouver", sub: "Au centre de Domodossola, Ossola." },
+        address: { title: "Où nous trouver", sub: "Au centre de Domodossola, Ossola. Grand parking disponible." },
         social: { title: "Réseaux sociaux", sub: "Suivez-nous pour les offres et les nouveautés du magasin." },
       },
       form: {

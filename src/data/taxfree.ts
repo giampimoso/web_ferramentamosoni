@@ -251,10 +251,10 @@ export const TAXFREE_UI = {
     "Nous vous attendons au centre de Domodossola"
   ),
   visitLead: L(
-    "Via Romita 20, a pochi passi dal centro storico e comodo da raggiungere dal Sempione o dalla Val Vigezzo. Passa in negozio e chiedi del Tax-Free con STAMP alla cassa.",
-    "Via Romita 20, wenige Schritte vom historischen Zentrum, bequem über den Simplon oder das Centovalli erreichbar. Fragen Sie an der Kasse einfach nach Tax-Free mit STAMP.",
-    "Via Romita 20, steps from the historic centre, easily reached from the Simplon Pass or Centovalli. Drop by and ask for STAMP Tax-Free at checkout.",
-    "Via Romita 20, à deux pas du centre historique, facilement accessible depuis le Simplon ou les Centovalli. Demandez simplement le Tax-Free STAMP en caisse."
+    "Via Romita 20, nel centro di Domodossola, con largo posteggio disponibile e comodo da raggiungere dal Sempione o dalla Val Vigezzo. Passa in negozio e chiedi del Tax-Free con STAMP alla cassa.",
+    "Via Romita 20 im Zentrum von Domodossola, mit großem Parkplatz und bequem über den Simplon oder das Centovalli erreichbar. Fragen Sie an der Kasse einfach nach Tax-Free mit STAMP.",
+    "Via Romita 20 in central Domodossola, with spacious parking available and easily reached from the Simplon Pass or Centovalli. Drop by and ask for STAMP Tax-Free at checkout.",
+    "Via Romita 20 au centre de Domodossola, avec un grand parking disponible et un accès facile depuis le Simplon ou les Centovalli. Demandez simplement le Tax-Free STAMP en caisse."
   ),
   visitCtaHours: L("Orari e indicazioni", "Öffnungszeiten & Anfahrt", "Hours & directions", "Horaires et accès"),
   visitCtaCall: L("Chiama", "Anrufen", "Call", "Appeler"),
