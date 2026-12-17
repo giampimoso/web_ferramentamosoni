@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import ProductDetail from "../../../views/ProductDetail.astro";
 import { getUi } from "../../../i18n/ui";
+import { productAltUrls } from "../../../i18n/utils";
 
 export async function getStaticPaths() {
   const products = await getCollection("products");
@@ -19,6 +20,6 @@ const desc = p.desc ? (p.desc[lang as keyof typeof p.desc] ?? p.desc.it) : "";
 const title = `${p.name} | Ferramenta Mosoni`;
 const metaDesc = desc || getUi(lang).meta.prodotti.desc;
 ---
-<BaseLayout lang={lang} route="prodotti" title={title} description={metaDesc}>
+<BaseLayout lang={lang} route="prodotti" title={title} description={metaDesc} altUrls={productAltUrls(product.id)}>
   <ProductDetail product={product} related={related} lang={lang} />
 </BaseLayout>
