@@ -39,7 +39,7 @@ export const ui = {
       next: "Successivo",
       items: [
         { icon: "wrench", img: "/images/ManutenzioniMotori.jpg", title: "Assistenza tecnica", desc: "Assistenza su qualsiasi prodotto: elettrodomestici, elettroutensili come trapani, avvitatori e levigatrici, e utensileria a motore." },
-        { icon: "flame", img: "/images/Installazioni.jpg", title: "Stufe e canne fumarie", desc: "Stufe e termostufe a legna e a pellet delle migliori marche: installazione, manutenzione e collaudo certificato, con relative canne fumarie." },
+        { icon: "flame", img: "/images/Installazioni.jpg", title: "Stufe e canne fumarie", desc: "Stufe a legna e pellet, termostufe, cucine economiche a legna e termocucine delle migliori marche: installazione, manutenzione e collaudo certificato con canne fumarie." },
         { icon: "truck", img: "/images/ConsegnaDomicilio.jpg", title: "Pellet e consegna a domicilio", desc: "Vendita pellet di puro abete ENplus A1, in particolare Salzburg Pellets in sacchi da 10 kg, con servizio di consegna a domicilio." },
         { icon: "key", img: "/images/ChiaviSfondo.jpg", title: "Chiavi e radiocomandi", desc: "Duplicazione di chiavi e radiocomandi, anche chiavi per auto e moto, direttamente in negozio." },
         { icon: "scissors", img: "/images/AffilaturaSfondo.jpg", title: "Affilatura", desc: "Servizio di affilatura per coltelli, forbici e catene da motosega." },
@@ -81,7 +81,7 @@ export const ui = {
     gallery: {
       eyebrow: "Installazioni",
       title: "Le nostre installazioni",
-      lead: "Stufe a legna e a pellet installate in tutta l'Ossola.",
+      lead: "Stufe a legna e pellet, termostufe, cucine economiche a legna e termocucine installate in tutta l'Ossola.",
       before: "Prima",
       after: "Dopo",
       ariaPrev: "Foto precedente",
@@ -258,9 +258,9 @@ export const ui = {
       privacy: "Privacy & Cookie Policy",
     },
     meta: {
-      home: { title: "Ferramenta Mosoni | Ferramenta e utensileria a Domodossola dal 1917", desc: "Ferramenta Mosoni Remigio srl: ferramenta, utensileria, stufe a legna e pellet, elettrodomestici e articoli per casa e giardino a Domodossola. Dal 1917." },
+      home: { title: "Ferramenta Mosoni | Ferramenta e utensileria a Domodossola dal 1917", desc: "Ferramenta Mosoni Remigio srl a Domodossola: ferramenta, utensileria, stufe a legna e pellet, termostufe, cucine economiche a legna, termocucine, elettrodomestici e giardino. Dal 1917." },
       cataloghi: { title: "Marchi e Cataloghi: La Nordica, Rizzoli, Makita, Bosch, Ambrogio | Ferramenta Mosoni", desc: "Quasi 30 marchi e cataloghi ufficiali da Ferramenta Mosoni a Domodossola: La Nordica Extraflame, Rizzoli, Makita, Bosch, Ambrogio Robot, Electrolux, Lagostina, Pentole Agnelli, Machieraldo e Viglietta." },
-      installazioni: { title: "Installazioni | Ferramenta Mosoni", desc: "Stufe a legna e a pellet installate dal team Ferramenta Mosoni in tutta l'Ossola: installazione e collaudo certificato." },
+      installazioni: { title: "Installazioni stufe, termostufe e cucine a legna | Ferramenta Mosoni", desc: "Stufe a legna e pellet, termostufe, cucine economiche a legna, termocucine e canne fumarie installate dal team Ferramenta Mosoni in tutta l'Ossola." },
       storia: { title: "Chi siamo | Ferramenta Mosoni", desc: "La storia della Ferramenta Mosoni: dal 1917 a oggi, quattro generazioni a Domodossola." },
       contatti: { title: "Contatti & Orari | Ferramenta Mosoni", desc: "Contatta Ferramenta Mosoni: telefono, WhatsApp, email, indirizzo e orari di apertura. Via Romita 20, Domodossola (VB)." },
       prodotti: { title: "Vetrina | Ferramenta Mosoni", desc: "La vetrina Ferramenta Mosoni: una selezione di prodotti disponibili in negozio a Domodossola. Per l'assortimento completo sfoglia i cataloghi dei marchi." },

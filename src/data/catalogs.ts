@@ -53,6 +53,8 @@ export interface BrandDeepContent {
   productIds?: string[];
   /** true se il marchio beneficia di Conto Termico */
   contoTermico?: boolean;
+  /** FAQ SEO chiuse di default a fisarmonica (con schema FAQPage) */
+  faqs?: { q: LocalizedText; a: LocalizedText }[];
 }
 
 export interface CatBrand {
@@ -147,10 +149,10 @@ export const CAT_GROUPS: CatGroup[] = [
             "La Nordica Extraflame à Domodossola | Revendeur et installation | Ferramenta Mosoni"
           ),
           seoDesc: L(
-            "Rivenditore ufficiale La Nordica Extraflame a Domodossola (VB): stufe a pellet, stufe e cucine a legna, camini, installazione certificata in Ossola e incentivi Conto Termico.",
-            "Offizieller Händler für La Nordica Extraflame in Domodossola (VB): Pellet- und Holzöfen, Herde, zertifizierte Installation im Ossolatal und Conto Termico.",
-            "Official La Nordica Extraflame dealer in Domodossola (VB): pellet and wood stoves, cookers, certified installation across Ossola and Conto Termico incentives.",
-            "Revendeur officiel La Nordica Extraflame à Domodossola (VB) : poêles à granulés et à bois, cuisinières, installation certifiée en Ossola et Conto Termico."
+            "Rivenditore ufficiale La Nordica Extraflame a Domodossola (VB): stufe a pellet e legna, termostufe, cucine economiche a legna, termocucine, installazione certificata in Ossola e Conto Termico.",
+            "Offizieller Händler für La Nordica Extraflame in Domodossola (VB): Pellet- und Holzöfen, wasserführende Öfen, Holzherde, zertifizierte Installation im Ossolatal und Conto Termico.",
+            "Official La Nordica Extraflame dealer in Domodossola (VB): pellet and wood stoves, hydro stoves, wood cookers, thermo-cookers, certified installation across Ossola and Conto Termico.",
+            "Revendeur officiel La Nordica Extraflame à Domodossola (VB) : poêles à granulés et à bois, thermopoêles, cuisinières à bois, thermocuisinières et installation certifiée en Ossola."
           ),
           headline: L(
             "La Nordica Extraflame a Domodossola",
@@ -159,17 +161,17 @@ export const CAT_GROUPS: CatGroup[] = [
             "La Nordica Extraflame à Domodossola"
           ),
           subheadline: L(
-            "Stufe a pellet, stufe e cucine a legna, camini e termostufe Made in Italy: sfoglia le linee ufficiali e passa in negozio a Domodossola.",
-            "Pelletöfen, Holzöfen, Holzherde und Kamine Made in Italy: Entdecken Sie die offiziellen Linien und besuchen Sie uns in Domodossola.",
-            "Made-in-Italy pellet stoves, wood stoves, cookers and fireplaces: browse the official ranges and visit us in Domodossola.",
-            "Poêles à granulés, poêles et cuisinières à bois et cheminées Made in Italy : explorez les gammes et passez en magasin à Domodossola."
+            "Stufe a pellet e legna, termostufe, cucine economiche a legna, termocucine e camini Made in Italy: sfoglia le linee ufficiali e passa in negozio a Domodossola.",
+            "Pellet- und Holzöfen, wasserführende Öfen, Holzherde, Zentralheizungsherde und Kamine Made in Italy: Entdecken Sie die offiziellen Linien und besuchen Sie uns in Domodossola.",
+            "Made-in-Italy pellet and wood stoves, hydro stoves, wood cookers, thermo-cookers and fireplaces: browse the official ranges and visit us in Domodossola.",
+            "Poêles à granulés et à bois, thermopoêles, cuisinières à bois, thermocuisinières et cheminées Made in Italy : explorez les gammes et passez en magasin à Domodossola."
           ),
           paragraphs: [
             L(
-              "Da Ferramenta Mosoni trovi tutta la gamma La Nordica · Extraflame: dalle stufe a pellet ventilate e canalizzate alle classiche stufe e cucine a legna in ghisa. In Via Romita 20 valutiamo insieme dimensioni delle stanze, potenza termica e finiture per scegliere il modello più adatto alla tua casa.",
-              "Bei Ferramenta Mosoni finden Sie das gesamte Sortiment von La Nordica · Extraflame, von modernen Pelletöfen bis zu klassischen Holzöfen und Herden aus Gusseisen. In der Via Romita 20 stimmen wir Leistung, Maße und Ausführung gemeinsam auf Ihr Haus ab.",
-              "At Ferramenta Mosoni you will find the full La Nordica · Extraflame range, from ventilated and ducted pellet stoves to classic cast-iron wood stoves and cookers. In Via Romita 20 we match room size, output and finishes to your home.",
-              "Chez Ferramenta Mosoni, découvrez toute la gamme La Nordica · Extraflame : poêles à granulés ventilés ou canalisables, poêles et cuisinières à bois en fonte. Via Romita 20, nous définissons ensemble puissance, dimensions et finitions."
+              "Da Ferramenta Mosoni trovi tutta la gamma La Nordica · Extraflame: dalle stufe a pellet ventilate e canalizzate alle termostufe idro, fino alle classiche stufe in ghisa, cucine economiche a legna e termocucine. In Via Romita 20 valutiamo insieme dimensioni delle stanze, potenza termica e finiture per scegliere il modello più adatto alla tua casa.",
+              "Bei Ferramenta Mosoni finden Sie das gesamte Sortiment von La Nordica · Extraflame, von modernen Pelletöfen und wasserführenden Thermöfen bis zu klassischen Holzöfen, Holzherden und Zentralheizungsherden. In der Via Romita 20 stimmen wir Leistung, Maße und Ausführung gemeinsam auf Ihr Haus ab.",
+              "At Ferramenta Mosoni you will find the full La Nordica · Extraflame range, from ventilated and ducted pellet stoves to hydro stoves, classic cast-iron wood stoves, wood cookers and thermo-cookers. In Via Romita 20 we match room size, output and finishes to your home.",
+              "Chez Ferramenta Mosoni, découvrez toute la gamme La Nordica · Extraflame : poêles à granulés ventilés ou canalisables, thermopoêles hydro, poêles en fonte, cuisinières à bois et thermocuisinières. Via Romita 20, nous définissons ensemble puissance, dimensions et finitions."
             ),
           ],
           highlights: [
@@ -183,6 +185,50 @@ export const CAT_GROUPS: CatGroup[] = [
             label: L("Guarda le nostre installazioni reali", "Unsere realisierten Installationen ansehen", "View our real installations", "Voir nos installations réalisées"),
           },
           contoTermico: true,
+          faqs: [
+            {
+              q: L(
+                "Che differenza c'è tra stufa, termostufa, cucina economica a legna e termocucina?",
+                "Was ist der Unterschied zwischen Ofen, wasserführendem Ofen, Holzherd und Zentralheizungsherd?",
+                "What is the difference between a stove, hydro stove, wood cooker and thermo-cooker?",
+                "Quelle est la différence entre poêle, thermopoêle, cuisinière à bois et thermocuisinière ?"
+              ),
+              a: L(
+                "Le stufe a legna o pellet e le cucine economiche a legna riscaldano l'ambiente (o più stanze se canalizzate) e, nel caso delle cucine, permettono anche di cucinare su piastra e forno. Termostufe e termocucine si collegano invece all'impianto idraulico di casa per scaldare i termosifoni e produrre acqua calda.",
+                "Holz- oder Pelletöfen sowie klassische Holzherde heizen den Raum (oder mehrere Zimmer bei Kanalisierung) und ermöglichen das Kochen und Backen. Wasserführende Öfen und Zentralheizungsherde werden zusätzlich an Heizkörper und Warmwasser angeschlossen.",
+                "Wood or pellet stoves and traditional wood cookers heat the room (or adjacent rooms when ducted), with cookers also offering a hob and oven. Hydro stoves and thermo-cookers connect to your home's radiator and hot-water circuit.",
+                "Les poêles à bois ou granulés et les cuisinières à bois chauffent la pièce (ou plusieurs pièces si canalisés) tout en permettant de cuisiner. Les thermopoêles et thermocuisinières se raccordent au circuit de radiateurs et d'eau chaude."
+              ),
+            },
+            {
+              q: L(
+                "Vi occupate anche di canna fumaria, installazione e collaudo in Ossola?",
+                "Übernehmen Sie auch Schornstein, Installation und Abnahme im Ossolatal?",
+                "Do you also handle flue systems, installation and commissioning in Ossola?",
+                "Prenez-vous en charge le conduit de fumée, la pose et la mise en service en Ossola ?"
+              ),
+              a: L(
+                "Sì, seguiamo tutto chiavi in mano in tutta la Val d'Ossola e provincia di Verbania con tecnico abilitato lettera C (DM 37/08): sopralluogo tecnico, canne fumarie inox a norma UNI 10683, posa della stufa o cucina a legna, prima accensione, dichiarazione di conformità e registrazione del libretto d'impianto.",
+                "Ja, wir betreuen alles aus einer Hand im gesamten Ossolatal und der Provinz Verbania mit zertifiziertem Techniker (DM 37/08 Buchst. C): Besichtigung, Edelstahlschornstein nach UNI 10683, Montage, Erstinbetriebnahme, Konformitätserklärung und Anlagenbuch-Registrierung.",
+                "Yes, we provide a complete turnkey service across the Ossola Valley and Verbania province with a certified Letter C technician (DM 37/08): on-site survey, UNI 10683 stainless steel flues, stove or cooker installation, first ignition, declaration of conformity and plant booklet registration.",
+                "Oui, nous assurons un service clé en main en Ossola et province de Verbania avec un technicien habilité lettre C (DM 37/08) : visite technique, conduit inox conforme UNI 10683, pose, première mise en service, déclaration de conformité et enregistrement du livret d'installation."
+              ),
+            },
+            {
+              q: L(
+                "I modelli La Nordica Extraflame rientrano nel Conto Termico e nel Tax-Free Svizzera?",
+                "Sind La-Nordica-Extraflame-Modelle für Conto Termico und Schweizer Tax-Free geeignet?",
+                "Are La Nordica Extraflame models eligible for Conto Termico and Swiss Tax-Free?",
+                "Les modèles La Nordica Extraflame sont-ils éligibles au Conto Termico et au Tax-Free suisse ?"
+              ),
+              a: L(
+                "Sì: molti modelli a legna e pellet La Nordica Extraflame rispettano i requisiti ambientali per l'incentivo Conto Termico in caso di sostituzione di un vecchio generatore. Per chi risiede in Svizzera è invece attivo in negozio lo sconto immediato dell'IVA italiana con STAMP.",
+                "Ja: Viele Holz- und Pelletmodelle von La Nordica Extraflame erfüllen die Anforderungen für den Conto-Termico-Zuschuss beim Austausch alter Öfen. Für Kunden mit Wohnsitz in der Schweiz bieten wir im Laden den sofortigen MwSt.-Abzug über STAMP.",
+                "Yes: many La Nordica Extraflame wood and pellet models qualify for Italy's Conto Termico incentive when replacing an old stove. For customers living in Switzerland, we offer immediate Italian VAT deduction in store via STAMP.",
+                "Oui : de nombreux modèles bois et granulés La Nordica Extraflame sont éligibles à la prime Conto Termico en remplacement d'un ancien appareil. Pour les résidents suisses, la déduction immédiate de la TVA italienne via STAMP est disponible en magasin."
+              ),
+            },
+          ],
         },
       },
       {
@@ -221,9 +267,9 @@ export const CAT_GROUPS: CatGroup[] = [
             "Cuisinières à bois Rizzoli à Domodossola | Revendeur officiel | Ferramenta Mosoni"
           ),
           seoDesc: L(
-            "Cucine a legna, termocucine e inserti Rizzoli da Ferramenta Mosoni a Domodossola. Configurazione finiture, installazione certificata in Ossola e Conto Termico.",
+            "Cucine economiche a legna, termocucine e inserti Rizzoli da Ferramenta Mosoni a Domodossola. Configurazione finiture, installazione canna fumaria certificata in Ossola e Conto Termico.",
             "Rizzoli Holzherde, Zentralheizungsherde und Kamineinsätze bei Ferramenta Mosoni in Domodossola. Individuelle Konfiguration, Montage und Conto Termico.",
-            "Rizzoli wood cookers, thermo-cookers and inserts at Ferramenta Mosoni in Domodossola. Custom finishes, certified installation in Ossola and Conto Termico.",
+            "Rizzoli wood cookers, thermo-cookers and inserts at Ferramenta Mosoni in Domodossola. Custom finishes, certified flue installation in Ossola and Conto Termico.",
             "Cuisinières à bois, thermocuisinières et inserts Rizzoli chez Ferramenta Mosoni à Domodossola. Finitions sur mesure, pose certifiée en Ossola et Conto Termico."
           ),
           headline: L(
@@ -233,17 +279,17 @@ export const CAT_GROUPS: CatGroup[] = [
             "Cuisinières à bois Rizzoli à Domodossola"
           ),
           subheadline: L(
-            "Cucine a legna, termocucine e inserti artigianali dall'Alto Adige: sfoglia i cataloghi ufficiali e configura il tuo modello in negozio.",
+            "Cucine economiche a legna, termocucine e inserti artigianali dall'Alto Adige: sfoglia i cataloghi ufficiali e configura il tuo modello in negozio.",
             "Handgefertigte Holzherde, Zentralheizungsherde und Einsätze aus Südtirol: Kataloge entdecken und im Laden konfigurieren.",
             "South Tyrolean wood cookers, thermo-cookers and inserts: browse official catalogues and configure your model in store.",
             "Cuisinières à bois, thermocuisinières et inserts du Tyrol du Sud : feuilletez les catalogues et configurez votre modèle en magasin."
           ),
           paragraphs: [
             L(
-              "Le cucine a legna Rizzoli uniscono piastre radianti di precisione, forni ad alto rendimento e materiali costruttivi di altissima qualità, dalle linee rustiche di montagna alle soluzioni moderne da incasso. In negozio a Domodossola scegliamo insieme misure, lato uscita fumi, rivestimenti in maiolica o acciaio e accessori.",
-              "Rizzoli Holzherde verbinden präzise Kochplatten, leistungsstarke Backöfen und erstklassige Verarbeitung, von rustikalen Alpenmodellen bis zu modernen Einbaulösungen. Im Laden konfigurieren wir gemeinsam Maße, Rauchrohranschluss, Keramik- oder Stahlverkleidung und Zubehör.",
-              "Rizzoli wood cookers combine precision cooktops, high-efficiency ovens and top-grade construction, from classic alpine styles to sleek built-in models. In our Domodossola store we help you choose dimensions, flue outlet side, ceramic or steel cladding and accessories.",
-              "Les cuisinières à bois Rizzoli allient plaques radiantes de précision, fours performants et matériaux d'exception, du style montagnard aux modèles encastrables. En magasin, nous configurons ensemble dimensions, sortie de fumée, revêtements et accessoires."
+              "Le cucine economiche a legna e le termocucine Rizzoli uniscono piastre radianti di precisione, forni ad alto rendimento e materiali costruttivi di altissima qualità, dalle linee rustiche di montagna alle soluzioni moderne da incasso. In negozio a Domodossola scegliamo insieme misure, lato uscita fumi, rivestimenti in maiolica o acciaio e accessori.",
+              "Rizzoli Holzherde und Zentralheizungsherde verbinden präzise Kochplatten, leistungsstarke Backöfen und erstklassige Verarbeitung, von rustikalen Alpenmodellen bis zu modernen Einbaulösungen. Im Laden konfigurieren wir gemeinsam Maße, Rauchrohranschluss, Keramik- oder Stahlverkleidung und Zubehör.",
+              "Rizzoli wood cookers and thermo-cookers combine precision cooktops, high-efficiency ovens and top-grade construction, from classic alpine styles to sleek built-in models. In our Domodossola store we help you choose dimensions, flue outlet side, ceramic or steel cladding and accessories.",
+              "Les cuisinières à bois et thermocuisinières Rizzoli allient plaques radiantes de précision, fours performants et matériaux d'exception, du style montagnard aux modèles encastrables. En magasin, nous configurons ensemble dimensions, sortie de fumée, revêtements et accessoires."
             ),
           ],
           highlights: [
@@ -257,6 +303,50 @@ export const CAT_GROUPS: CatGroup[] = [
             label: L("Vedi le installazioni in Ossola", "Installationen im Ossolatal ansehen", "See installations in Ossola", "Voir les installations en Ossola"),
           },
           contoTermico: true,
+          faqs: [
+            {
+              q: L(
+                "Qual è la differenza tra cucina economica a legna e termocucina Rizzoli?",
+                "Was ist der Unterschied zwischen einem Rizzoli Holzherd und einem Zentralheizungsherd?",
+                "What is the difference between a Rizzoli wood cooker and a thermo-cooker?",
+                "Quelle est la différence entre une cuisinière à bois et une thermocuisinière Rizzoli ?"
+              ),
+              a: L(
+                "La cucina economica a legna riscalda direttamente l'ambiente per irraggiamento offrendo piastra radiante e forno per cucinare. La termocucina a legna unisce le stesse funzioni di cottura a uno scambiatore idraulico che alimenta i termosifoni e l'impianto di riscaldamento di tutta la casa.",
+                "Ein klassischer Holzherd beheizt den Raum direkt durch Strahlungswärme und bietet Kochplatte sowie Backofen. Ein Zentralheizungsherd verbindet Kochen und Backen mit einem Wasserwärmetauscher für die Heizkörper im ganzen Haus.",
+                "A traditional wood cooker heats the room directly by radiation while providing a cooking plate and oven. A thermo-cooker combines cooking with a water-jacket heat exchanger that feeds radiators throughout the home.",
+                "La cuisinière à bois chauffe la pièce par rayonnement tout en offrant plaque et four. La thermocuisinière associe la cuisson à un échangeur hydraulique qui alimente les radiateurs et le chauffage central."
+              ),
+            },
+            {
+              q: L(
+                "Posso personalizzare misure, lato uscita fumi e finiture della cucina a legna?",
+                "Kann ich Maße, Rauchrohranschluss und Oberflächen meines Holzherds individuell wählen?",
+                "Can I customize dimensions, flue outlet side and finishes on a Rizzoli wood cooker?",
+                "Puis-je personnaliser dimensions, sortie de fumée et finitions de ma cuisinière à bois ?"
+              ),
+              a: L(
+                "Sì: le cucine economiche e termocucine Rizzoli sono configurabili su misura (larghezza, lato fumi destro o sinistro, colori, inserimento tra mobili cucina). In negozio a Domodossola configuriamo il modello e programmiamo il sopralluogo tecnico per la canna fumaria.",
+                "Ja: Rizzoli Holz- und Zentralheizungsherde lassen sich nach Maß konfigurieren (Breite, Rauchanschluss links/rechts, Farben, Einbau in Küchenzeilen). In Domodossola planen wir das Modell und die technische Prüfung des Schornsteins.",
+                "Yes: Rizzoli wood cookers and thermo-cookers can be tailored in width, left or right flue outlet, colours and built-in kitchen integration. In our Domodossola store we configure your model and schedule the flue survey.",
+                "Oui : les cuisinières et thermocuisinières Rizzoli sont configurables sur mesure (largeur, sortie fumée gauche/droite, coloris, encastrement). En magasin à Domodossola nous configurons le modèle et planifions la visite technique."
+              ),
+            },
+            {
+              q: L(
+                "Le cucine economiche e termocucine Rizzoli accedono al Conto Termico e al Tax-Free?",
+                "Sind Rizzoli Holzherde für Conto Termico und Schweizer Tax-Free geeignet?",
+                "Are Rizzoli wood cookers and thermo-cookers eligible for Conto Termico and Tax-Free?",
+                "Les cuisinières et thermocuisinières Rizzoli sont-elles éligibles au Conto Termico et au Tax-Free ?"
+              ),
+              a: L(
+                "Sì: diversi modelli Rizzoli certificati accedono all'incentivo Conto Termico in caso di sostituzione di una vecchia cucina o stufa. Per i clienti residenti in Svizzera applichiamo in negozio lo sconto immediato dell'IVA con STAMP.",
+                "Ja: Mehrere zertifizierte Rizzoli-Modelle sind beim Austausch eines Altgeräts für den Conto Termico zugelassen. Für Schweizer Kunden gewähren wir im Laden den sofortigen MwSt.-Abzug mit STAMP.",
+                "Yes: several certified Rizzoli models qualify for Italy's Conto Termico incentive when replacing an old cooker or stove. For Swiss residents we apply immediate Italian VAT deduction in store via STAMP.",
+                "Oui : plusieurs modèles Rizzoli certifiés donnent droit au Conto Termico en remplacement d'un ancien appareil. Pour les résidents suisses, nous appliquons la déduction immédiate de la TVA via STAMP."
+              ),
+            },
+          ],
         },
       },
       {

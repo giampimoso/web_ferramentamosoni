@@ -75,10 +75,10 @@ export const INSTALLATIONS_UI = {
       tag: L("In negozio", "Im Laden", "In store", "En magasin"),
       title: L("Passa in Via Romita 20", "Besuchen Sie uns in der Via Romita 20", "Visit us at Via Romita 20", "Passez Via Romita 20"),
       text: L(
-        "Vediamo insieme stufe a legna, pellet e cucine a legna, valutiamo gli ambienti da scaldare e scegliamo il modello più adatto.",
-        "Wir schauen uns Holz-, Pelletöfen und Herde gemeinsam an, besprechen Ihre Räume und wählen das passende Modell.",
-        "We look at wood stoves, pellet stoves and cookers together, discuss your rooms and narrow down the right model.",
-        "Nous voyons ensemble poêles à bois, granulés et cuisinières, évaluons vos pièces et choisissons le modèle adapté."
+        "Vediamo insieme stufe a legna e pellet, termostufe, cucine economiche a legna e termocucine, valutiamo gli ambienti da scaldare e scegliamo il modello più adatto.",
+        "Wir schauen uns Holz- und Pelletöfen, wasserführende Öfen, Holzherde und Zentralheizungsherde gemeinsam an, besprechen Ihre Räume und wählen das passende Modell.",
+        "We look at wood and pellet stoves, hydro stoves, wood cookers and thermo-cookers together, discuss your rooms and narrow down the right model.",
+        "Nous voyons ensemble poêles à bois et granulés, thermopoêles, cuisinières à bois et thermocuisinières, évaluons vos pièces et choisissons le modèle adapté."
       ),
     },
     {
@@ -108,10 +108,10 @@ export const INSTALLATIONS_UI = {
       tag: L("Certificato", "Zertifiziert", "Certified", "Certifié"),
       title: L("Installazione, collaudo e documenti", "Montage, Abnahme & Dokumente", "Installation & certification", "Pose, mise en service & suivi"),
       text: L(
-        "Eseguiamo l'installazione completa, la prima accensione con spiegazione d'uso e rilasciamo la documentazione dell'impianto.",
-        "Fachgerechte Montage, Erstinbetriebnahme mit Einweisung sowie Übergabe aller Anlagendokumente.",
-        "We complete the installation, handle first ignition and user handover, and provide the official installation documents.",
-        "Nous réalisons la pose complète, la première mise en service avec explications et remettons les documents de conformité."
+        "Installazione a norma UNI 10683 con tecnico abilitato lettera C (DM 37/08), prima accensione con spiegazione d'uso, dichiarazione di conformità e registrazione del libretto d'impianto.",
+        "Fachgerechte Montage nach UNI 10683 durch zertifizierten Techniker (DM 37/08 Buchst. C), Erstinbetriebnahme mit Einweisung, Konformitätserklärung und Registrierung des Anlagenbuchs.",
+        "Installation to UNI 10683 standards by a certified Letter C technician (DM 37/08), first ignition and handover, declaration of conformity and plant booklet registration.",
+        "Pose conforme UNI 10683 par un technicien habilité lettre C (DM 37/08), première mise en service, déclaration de conformité et enregistrement du livret d'installation."
       ),
     },
   ],

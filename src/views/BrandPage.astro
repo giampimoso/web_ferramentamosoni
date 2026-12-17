@@ -221,6 +221,42 @@ const breadcrumbSchema = {
   </div>
 </section>
 
+{d.faqs && d.faqs.length > 0 && (
+  <>
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: d.faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q[lang],
+          acceptedAnswer: { "@type": "Answer", text: f.a[lang] },
+        })),
+      })}
+    />
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">{CATALOG_UI.hub.faqEyebrow[lang]}</span>
+          <h2>{brand.name}: {CATALOG_UI.hub.faqEyebrow[lang].toLowerCase()}</h2>
+        </div>
+        <div class="faq-list">
+          {d.faqs.map((f) => (
+            <details class="faq-item reveal">
+              <summary>
+                <span>{f.q[lang]}</span>
+                <Icon name="chevronL" size={18} />
+              </summary>
+              <p>{f.a[lang]}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </>
+)}
+
 <!-- ============ CTA FINALE DISCRETA ============ -->
 <section class="section section-alt">
   <div class="container">
