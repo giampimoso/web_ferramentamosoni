@@ -26,7 +26,7 @@ export const ui = {
     },
     hero: {
       badge: "Domodossola · dal 1917",
-      titleHtml: "La ferramenta <em>storica</em> per casa, lavoro e giardino <br>",
+      titleHtml: "Da <em>100 anni</em> il punto di riferimento in Ossola per privati, artigiani e imprese",
       ctaOffers: "Scopri le offerte",
       ctaContact: "Contattaci",
       chips: ["Stufe & pellet", "Utensileria", "Duplicazione chiavi", "Installazione certificata"],
@@ -50,12 +50,12 @@ export const ui = {
     categories: {
       eyebrow: "Cosa trovi da noi",
       title: "Un vasto assortimento in negozio",
-      lead: "Dalle stufe a pellet all'articolo per la cucina: vieni a trovarci e ti aiutiamo a trovare ciò di cui hai bisogno.",
+      lead: "Dalle stufe a pellet alla viteria sfusa, fino agli articoli per la cucina: vieni a trovarci e ti aiutiamo a trovare ciò di cui hai bisogno.",
       items: [
-        { title: "Ferramenta & utensileria", sub: "Trapani, avvitatori, seghetti, levigatrici" },
-        { title: "Stufe & riscaldamento", sub: "Stufe e termostufe a legna e pellet" },
-        { title: "Elettrodomestici", sub: "Anche da incasso, delle migliori marche" },
-        { title: "Casa & giardino", sub: "Articoli per la casa, cucina e giardino" },
+        { title: "Ferramenta", sub: "Viteria anche sfusa, serrature e utensili" },
+        { title: "Riscaldamento", sub: "Legna, pellet, cucine e canne fumarie" },
+        { title: "Casa", sub: "Elettrodomestici anche da incasso, pentole e cucina" },
+        { title: "Giardino", sub: "Motoseghe, decespugliatori, robot e idropulitrici" },
       ],
     },
     featured: {
@@ -296,7 +296,7 @@ export const ui = {
     },
     hero: {
       badge: "Domodossola · seit 1917",
-      titleHtml: "Die <em>traditionsreiche</em> Eisenwarenhandlung für Haus, Arbeit und Garten",
+      titleHtml: "Seit <em>100 Jahren</em> die Adresse im Ossolatal für Privatkunden, Handwerker und Betriebe",
       lead: "Eisenwaren und Werkzeuge, Holz- und Pelletöfen der besten Marken, Haushaltsgeräte und alles für das Zuhause. Seit vier Generationen im Dienst der Ossola.",
       ctaOffers: "Angebote entdecken",
       ctaContact: "Kontakt",
@@ -321,12 +321,12 @@ export const ui = {
     categories: {
       eyebrow: "Was Sie bei uns finden",
       title: "Ein großes Sortiment im Laden",
-      lead: "Vom Pelletofen bis zum Küchenartikel: Besuchen Sie uns, wir helfen Ihnen, das Richtige zu finden.",
+      lead: "Vom Pelletofen über lose Schrauben bis zum Küchenartikel: Besuchen Sie uns, wir helfen Ihnen gerne weiter.",
       items: [
-        { title: "Eisenwaren & Werkzeuge", sub: "Bohrmaschinen, Schrauber, Stichsägen, Schleifer" },
-        { title: "Öfen & Heizung", sub: "Holz- und Pelletöfen sowie Kombiöfen" },
-        { title: "Haushaltsgeräte", sub: "Auch Einbaugeräte der besten Marken" },
-        { title: "Haus & Garten", sub: "Artikel für Haus, Küche und Garten" },
+        { title: "Eisenwaren", sub: "Schrauben auch lose, Schlösser und Werkzeuge" },
+        { title: "Heizung", sub: "Holz, Pellets, Herde und Rauchrohre" },
+        { title: "Haus", sub: "Einbau- und Haushaltsgeräte, Töpfe und Küche" },
+        { title: "Garten", sub: "Motorsägen, Freischneider, Mähroboter und Reiniger" },
       ],
     },
     featured: {
@@ -564,7 +564,7 @@ export const ui = {
     },
     hero: {
       badge: "Domodossola · since 1917",
-      titleHtml: "The <em>historic</em> hardware store for home, work and garden",
+      titleHtml: "For <em>100 years</em>, the Ossola reference for homeowners, tradespeople and businesses",
       lead: "Hardware and tools, wood and pellet stoves from top brands, home appliances and everything for the home. Serving Ossola for four generations.",
       ctaOffers: "Discover offers",
       ctaContact: "Contact us",
@@ -589,12 +589,12 @@ export const ui = {
     categories: {
       eyebrow: "What you'll find",
       title: "A wide range in store",
-      lead: "From pellet stoves to kitchenware: visit us, we'll help you find the right one.",
+      lead: "From pellet stoves and loose fasteners to kitchenware: visit us and we will help you find what you need.",
       items: [
-        { title: "Hardware & Tools", sub: "Drills, drivers, jigsaws, sanders" },
-        { title: "Stoves & Heating", sub: "Wood and pellet stoves, combi stoves" },
-        { title: "Home Appliances", sub: "Including built-in appliances from top brands" },
-        { title: "Home & Garden", sub: "Items for home, kitchen and garden" },
+        { title: "Hardware", sub: "Loose fasteners, locks, pro and DIY tools" },
+        { title: "Heating", sub: "Wood & pellet stoves, cookers and flues" },
+        { title: "Home", sub: "Built-in appliances, cookware and kitchenware" },
+        { title: "Garden", sub: "Chainsaws, brushcutters, robotic mowers and washers" },
       ],
     },
     featured: {
@@ -832,7 +832,7 @@ export const ui = {
     },
     hero: {
       badge: "Domodossola · depuis 1917",
-      titleHtml: "La quincaillerie <em>historique</em> pour la maison, le travail et le jardin",
+      titleHtml: "Depuis <em>100 ans</em>, la référence en Ossola pour particuliers, artisans et entreprises",
       lead: "Quincaillerie et outillage, poêles à bois et à granulés des meilleures marques, électroménager et tout pour la maison. Au service de l'Ossola depuis quatre générations.",
       ctaOffers: "Découvrir les offres",
       ctaContact: "Contactez-nous",
@@ -857,12 +857,12 @@ export const ui = {
     categories: {
       eyebrow: "Ce que vous trouverez",
       title: "Un vaste assortiment en magasin",
-      lead: "Du poêle à granulés à l'article de cuisine : venez nous voir, nous vous aiderons à trouver ce qu'il vous faut.",
+      lead: "Du poêle à granulés à la visserie au détail jusqu'à la cuisine : passez en magasin, nous vous aidons à trouver ce qu'il vous faut.",
       items: [
-        { title: "Quincaillerie & outillage", sub: "Perceuses, visseuses, scies sauteuses, ponceuses" },
-        { title: "Poêles & chauffage", sub: "Poêles et thermopoêles à bois et à granulés" },
-        { title: "Électroménager", sub: "Y compris appareils encastrables des meilleures marques" },
-        { title: "Maison & jardin", sub: "Articles pour la maison, la cuisine et le jardin" },
+        { title: "Quincaillerie", sub: "Visserie au détail, serrures et outillage" },
+        { title: "Chauffage", sub: "Bois, granulés, cuisinières et conduits" },
+        { title: "Maison", sub: "Électroménager encastrable, casseroles et cuisine" },
+        { title: "Jardin", sub: "Tronçonneuses, débroussailleuses, robots et nettoyeurs" },
       ],
     },
     featured: {

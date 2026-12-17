@@ -500,6 +500,37 @@ export const CAT_GROUPS: CatGroup[] = [
         ],
       },
       {
+        slug: "ilsa",
+        name: "Ilsa",
+        badge: "instore",
+        desc: L(
+          "Storica azienda italiana dal 1946: pentole, bistecchiere in ghisa, caffettiere e attrezzature da cucina e caffetteria in acciaio inox.",
+          "Italienisches Traditionsunternehmen seit 1946: Töpfe, gusseiserne Grillpfannen, Kaffeekocher sowie Küchen- und Barista-Zubehör aus Edelstahl.",
+          "Historic Italian brand since 1946: cookware, cast-iron grill pans, coffee makers and stainless steel kitchen and barware.",
+          "Maison italienne historique depuis 1946 : batteries de cuisine, grils en fonte, cafetières et accessoires en acier inoxydable."
+        ),
+        keywords: "ilsa pentole ghisa bistecchiera caffettiera lattiera cucina inox casalinghi",
+        links: [
+          { label: L("Catalogo cucina e caffetteria", "Küche & Kaffee-Katalog", "Cookware & coffee catalogue", "Catalogue cuisine & café"), url: "https://shop.ilsa-italy.it/" },
+        ],
+      },
+      {
+        slug: "kaufgut",
+        name: "Kaufgut",
+        logo: "/images/brands/kaufgut.svg",
+        badge: "order",
+        desc: L(
+          "Fornitore grossista specializzato in casalinghi, utensili da cucina, pasticceria, tavola e piccoli elettrodomestici ordinabili in negozio.",
+          "Großhandelslieferant für Haushaltswaren, Küchenutensilien, Backzubehör, Tischkultur und Kleingeräte, im Laden bestellbar.",
+          "Wholesale supplier of housewares, kitchen utensils, bakeware, tableware and small appliances available to order in store.",
+          "Fournisseur grossiste en articles ménagers, ustensiles de cuisine, pâtisserie et arts de la table sur commande en magasin."
+        ),
+        keywords: "kaufgut fornitore grossista casalinghi cucina pasticceria eva forever bilance",
+        links: [
+          { label: L("Catalogo casalinghi e cucina", "Haushalts- & Küchenkatalog", "Housewares & kitchen catalogue", "Catalogue cuisine & maison"), url: "https://www.kaufgut.it/it/prodotti" },
+        ],
+      },
+      {
         slug: "le-creuset",
         name: "Le Creuset",
         logo: "/images/brands/lecreuset-logo.png",
@@ -897,6 +928,70 @@ export const CAT_GROUPS: CatGroup[] = [
         keywords: "vuemme ferramenta articoli tecnici ordinazione",
         links: [],
       },
+      {
+        slug: "oleo-mac",
+        name: "Oleo-Mac",
+        logo: "/images/brands/oleomac.png",
+        badge: "official",
+        desc: L(
+          "Concessionario per la cura del verde e il forestale: motoseghe, decespugliatori, rasaerba, soffiatori e abbigliamento protettivo.",
+          "Fachhändler für Garten- und Forsttechnik: Motorsägen, Freischneider, Rasenmäher, Laubbläser und Schutzkleidung.",
+          "Dealer for garden and forestry equipment: chainsaws, brushcutters, lawnmowers, blowers and protective gear.",
+          "Concessionnaire motoculture et forêt : tronçonneuses, débroussailleuses, tondeuses, souffleurs et équipements de protection."
+        ),
+        keywords: "oleo-mac oleomac motosega motoseghe decespugliatore rasaerba forestale giardinaggio verde",
+        links: [
+          { label: L("Catalogo giardino e forestale", "Garten- & Forstkatalog", "Garden & forestry catalogue", "Catalogue jardin & forêt"), url: "https://www.oleomac.it/it-it/" },
+        ],
+      },
+      {
+        slug: "fischer",
+        name: "Fischer",
+        logo: "/images/brands/fischer.svg",
+        badge: "instore",
+        desc: L(
+          "Sistemi di fissaggio professionali e per la casa: tasselli, ancoranti chimici e meccanici, viti e sigillanti per muratura, legno e cartongesso.",
+          "Befestigungssysteme für Profis und Heimwerker: Dübel, chemische und mechanische Anker, Schrauben und Dichtstoffe.",
+          "Professional and DIY fixing systems: wall plugs, chemical and mechanical anchors, screws and sealants.",
+          "Systèmes de fixation professionnels et bricolage : chevilles, scellements chimiques et mécaniques, vis et mastics."
+        ),
+        keywords: "fischer tasselli ancoranti chimici fissaggio viti muratura cartongesso",
+        links: [
+          { label: L("Catalogo fissaggi e tasselli", "Befestigungskatalog", "Fixing systems catalogue", "Catalogue fixations"), url: "https://www.fischer.it/it-it/prodotti" },
+        ],
+      },
+      {
+        slug: "beta",
+        name: "Beta",
+        logo: "/images/brands/beta.png",
+        badge: "instore",
+        desc: L(
+          "Utensileria manuale professionale per officine, artigiani e cantieri: chiavi, bussole, cacciaviti, cassettiere e abbigliamento da lavoro.",
+          "Profi-Handwerkzeuge für Werkstätten, Handwerker und Baustellen: Schlüssel, Steckschlüssel, Schraubendreher und Werkstattwagen.",
+          "Professional hand tools for workshops, tradespeople and job sites: wrenches, sockets, screwdrivers and tool chests.",
+          "Outillage à main professionnel pour ateliers, artisans et chantiers : clés, douilles, tournevis et servantes."
+        ),
+        keywords: "beta utensili chiavi bussole cacciaviti officina professionale artigiani",
+        links: [
+          { label: L("Catalogo utensili professionali", "Profi-Werkzeugkatalog", "Professional tools catalogue", "Catalogue outillage professionnel"), url: "https://www.beta-tools.com/it/prodotti.html" },
+        ],
+      },
+      {
+        slug: "cisa",
+        name: "Cisa",
+        logo: "/images/brands/cisa.png",
+        badge: "instore",
+        desc: L(
+          "Serrature meccaniche ed elettriche, cilindri europei di sicurezza, lucchetti, maniglioni antipanico e casseforti.",
+          "Mechanische und elektrische Schlösser, europäische Sicherheitszylinder, Vorhängeschlösser, Panikbeschläge und Tresore.",
+          "Mechanical and electric locks, European security cylinders, padlocks, panic exit devices and safes.",
+          "Serrures mécaniques et électriques, cylindres européens de sécurité, cadenas, barres antipanique et coffres-forts."
+        ),
+        keywords: "cisa serrature cilindri cilindro europeo sicurezza lucchetti casseforti porte blindate",
+        links: [
+          { label: L("Catalogo serrature e sicurezza", "Schlösser- & Sicherheitskatalog", "Locks & security catalogue", "Catalogue serrures & sécurité"), url: "https://cisa.com/it/prodotti/" },
+        ],
+      },
     ],
   },
 ];
@@ -1181,6 +1276,11 @@ export const BRAND_STRIP: { name: string; logo: string }[] = [
   { name: "Ryobi", logo: "/images/brands/ryobi.jpg" },
   { name: "Bosch", logo: "/images/brands/bosch-diy.png" },
   { name: "Usag", logo: "/images/brands/usag.svg" },
+  { name: "Beta", logo: "/images/brands/beta.png" },
+  { name: "Fischer", logo: "/images/brands/fischer.svg" },
+  { name: "Cisa", logo: "/images/brands/cisa.png" },
+  { name: "Oleo-Mac", logo: "/images/brands/oleomac.png" },
+  { name: "Kaufgut", logo: "/images/brands/kaufgut.svg" },
   { name: "Stanley", logo: "/images/brands/stanley.svg" },
   { name: "Ambrogio Robot", logo: "/images/brands/ambrogio.png" },
   { name: "Kärcher", logo: "/images/brands/kaercher.svg" },
