@@ -25,8 +25,7 @@ const images = [p.img, ...(p.gallery ?? [])];
 const stockKey = p.stock ?? "in-store";
 const stockLabel = s.productsPage.stock[stockKey];
 
-/* Contatti precompilati con il prodotto: il form in /contatti legge ?prodotto= */
-const reserveUrl = `${href(lang, "contatti")}?prodotto=${product.id}#contact-form`;
+/* Contatto WhatsApp precompilato con il link al prodotto */
 const waText = encodeURIComponent(
   s.offersPage.productMsg.replace("{url}", new URL(productHref(lang, p.id), Astro.site ?? Astro.url).toString())
 );
@@ -118,13 +117,10 @@ const breadcrumbSchema = {
         </div>
 
         <div class="pd-actions">
-          <a class="btn btn-primary" href={reserveUrl}>
-            {s.productsPage.reserve}
-            <Icon name="arrow" size={18} />
-          </a>
           <a class="btn btn-whatsapp" href={waUrl} target="_blank" rel="noopener">
             <Icon name="whatsapp" size={18} />
             {s.productsPage.askWhatsapp}
+            <Icon name="arrow" size={18} />
           </a>
         </div>
         <p class="product-note">{s.productsPage.reserveNote}</p>
