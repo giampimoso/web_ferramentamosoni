@@ -87,23 +87,43 @@ const chipIcons = ["flame", "wrench", "key", "check"];
     <div class="svc-carousel reveal" data-carousel>
       <div class="svc-track" id="svc-track" data-carousel-track data-lenis-prevent tabindex="0">
         {s.services.items.map((item) => {
+          const pelletWaMsg =
+            lang === "de"
+              ? "Hallo, ich hätte gerne Informationen zu Verfügbarkeit und Hauslieferung von Pellets (10-kg- oder 15-kg-Säcke)."
+              : lang === "en"
+                ? "Hello, I would like information on availability and home delivery for wood pellets (10 kg or 15 kg bags)."
+                : lang === "fr"
+                  ? "Bonjour, je souhaiterais des informations sur la disponibilité et la livraison à domicile de granulés (sacs de 10 kg ou 15 kg)."
+                  : "Ciao, vorrei informazioni su disponibilità e consegna a domicilio del pellet (sacchi da 10 kg o 15 kg).";
           const svcLink =
             item.icon === "globe"
-              ? { to: href(lang, "tax-free"), label: lang === "de" ? "So funktioniert STAMP" : lang === "en" ? "How STAMP works" : lang === "fr" ? "Comment fonctionne STAMP" : "Come funziona con STAMP" }
+              ? { to: href(lang, "tax-free"), label: lang === "de" ? "So funktioniert STAMP" : lang === "en" ? "How STAMP works" : lang === "fr" ? "Comment fonctionne STAMP" : "Come funziona con STAMP", external: false }
               : item.icon === "flame"
-                ? { to: href(lang, "installazioni"), label: s.gallery.cta }
-                : null;
+                ? { to: href(lang, "installazioni"), label: s.gallery.cta, external: false }
+                : item.icon === "truck"
+                  ? {
+                      to: `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(pelletWaMsg)}`,
+                      label: lang === "de" ? "Per WhatsApp anfragen" : lang === "en" ? "Ask on WhatsApp" : lang === "fr" ? "Demander sur WhatsApp" : "Chiedi su WhatsApp",
+                      external: true,
+                    }
+                  : null;
+          const isContain = item.img.endsWith(".webp");
           return (
             <article class="svc-card svc-slide" data-carousel-slide>
               <div class="svc-media">
-                <img class="svc-img" src={`${item.img}?v=3`} alt={item.title} loading="lazy" />
+                <img class={`svc-img${isContain ? " svc-img-contain" : ""}`} src={`${item.img}?v=3`} alt={item.title} loading="lazy" />
                 <div class="svc-icon-badge" aria-hidden="true"><Icon name={item.icon} size={20} /></div>
               </div>
               <div class="svc-body">
                 <h3>{item.title}</h3>
                 <p>{item.desc}</p>
                 {svcLink && (
-                  <a class="svc-more" href={svcLink.to}>
+                  <a
+                    class="svc-more"
+                    href={svcLink.to}
+                    target={svcLink.external ? "_blank" : undefined}
+                    rel={svcLink.external ? "noopener" : undefined}
+                  >
                     {svcLink.label}
                     <Icon name="arrow" size={15} />
                   </a>
