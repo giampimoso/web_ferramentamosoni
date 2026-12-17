@@ -74,10 +74,10 @@ export const TAXFREE_UI = {
     "Quatre étapes simples, du magasin à la douane"
   ),
   stepsLead: L(
-    "Con STAMP niente moduli cartacei né app da scaricare: basta il tuo cellulare e facciamo tutto insieme alla cassa in pochi minuti.",
-    "Mit STAMP brauchen Sie weder Papierformulare noch eine App: Ihr Handy genügt, den Rest erledigen wir in wenigen Minuten an der Kasse.",
-    "With STAMP there are no paper forms and no app to download: your mobile phone is all you need, and we handle everything at checkout in minutes.",
-    "Avec STAMP, pas de formulaires papier ni d'application à installer : votre téléphone suffit et nous préparons tout en caisse en quelques minutes."
+    "Con STAMP niente moduli cartacei: basta il tuo cellulare e facciamo tutto insieme alla cassa in pochi minuti.",
+    "Mit STAMP brauchen Sie keine Papierformulare: Ihr Handy genügt, den Rest erledigen wir in wenigen Minuten an der Kasse.",
+    "With STAMP there are no paper forms: your mobile phone is all you need, and we handle everything at checkout in minutes.",
+    "Avec STAMP, pas de formulaires papier : votre téléphone suffit et nous préparons tout en caisse en quelques minutes."
   ),
   steps: [
     {
@@ -85,10 +85,10 @@ export const TAXFREE_UI = {
       tag: L("Cosa portare", "Was Sie brauchen", "What to bring", "À apporter"),
       title: L("Cellulare, documento e carta", "Handy, Ausweis & Karte", "Phone, ID & payment card", "Téléphone, pièce d'identité & carte"),
       text: L(
-        "Non serve nessuna app: bastano il tuo numero di cellulare (per ricevere l'SMS di STAMP), un documento d'identità svizzero e una carta di credito o debito.",
-        "Keine App nötig: Es reichen Ihre Handynummer (für die STAMP-SMS), ein Schweizer Ausweis und eine Kredit- oder Debitkarte.",
-        "No app needed: just your mobile number (to receive the STAMP SMS), a Swiss ID or passport, and a credit or debit card.",
-        "Aucune application requise : il suffit de votre numéro de téléphone (pour le SMS STAMP), d'une pièce d'identité suisse et d'une carte bancaire."
+        "Bastano il tuo numero di cellulare (per ricevere l'SMS di STAMP), un documento d'identità svizzero e una carta di credito o debito.",
+        "Es reichen Ihre Handynummer (für die STAMP-SMS), ein Schweizer Ausweis und eine Kredit- oder Debitkarte.",
+        "Just your mobile number (to receive the STAMP SMS), a Swiss ID or passport, and a credit or debit card.",
+        "Il suffit de votre numéro de téléphone (pour le SMS STAMP), d'une pièce d'identité suisse et d'une carte bancaire."
       ),
     },
     {
@@ -125,6 +125,21 @@ export const TAXFREE_UI = {
       ),
     },
   ],
+  stampRef: {
+    url: L(
+      "https://askforstamp.com/it-it/solutions/for-shoppers",
+      "https://askforstamp.com/solutions/for-shoppers",
+      "https://askforstamp.com/solutions/for-shoppers",
+      "https://askforstamp.com/solutions/for-shoppers"
+    ),
+    text: L(
+      "Servizio Tax-Free ufficiale gestito con STAMP: consulta il sito per tutti i dettagli, le commissioni e l'app facoltativa.",
+      "Offizieller Tax-Free-Service mit STAMP: Alle Details, Gebühren und die optionale App finden Sie direkt auf der STAMP-Website.",
+      "Official Tax-Free service powered by STAMP: visit the STAMP website for full details, fees and the optional app.",
+      "Service Tax-Free officiel géré avec STAMP : consultez le site STAMP pour tous les détails, les frais et l'application facultative."
+    ),
+    cta: L("Scopri STAMP", "Zu STAMP", "Visit STAMP", "Découvrir STAMP"),
+  },
   customsEyebrow: L("Valichi doganali vicini", "Nahegelegene Grenzübergänge", "Nearby border crossings", "Postes-frontières proches"),
   customsTitle: L(
     "Dove effettuare il visto doganale rientrando in Svizzera",

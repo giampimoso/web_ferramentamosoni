@@ -11,8 +11,6 @@ export const CONTACT = {
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=46.118554,8.286626",
   facebook: "https://www.facebook.com/ferramentamosoni",
   piva: "00114160039",
-
-  formspreeEndpoint: "https://formspree.io/f/xwlpgzwz",
 };
 
 /* Coordinate del negozio (usate da JSON-LD e dai link mappa). */

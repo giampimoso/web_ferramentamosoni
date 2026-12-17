@@ -174,35 +174,45 @@ function initContactForm() {
     if (topic) topic.selectedIndex = 0; // "Informazioni su un prodotto"
   }
 
-  const endpoint = form.dataset.endpoint;
+  const isNetlify = form.hasAttribute("data-netlify");
   const mailto = form.dataset.mailto;
   const subjectLabel = form.dataset.subject || "Website message";
+  const submitBtn = form.querySelector('button[type="submit"]');
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const data = new FormData(form);
+    if (submitBtn) submitBtn.disabled = true;
 
-    if (endpoint) {
-      try {
-        const res = await fetch(endpoint, {
-          method: "POST",
-          body: data,
-          headers: { Accept: "application/json" },
-        });
-        if (res.ok) {
-          showSuccess(form);
-          return;
-        }
-      } catch (_) { /* fallback mailto sotto */ }
+    try {
+      if (isNetlify) {
+        try {
+          const encoded = new URLSearchParams();
+          data.forEach((value, key) => {
+            if (typeof value === "string") encoded.append(key, value);
+          });
+          const res = await fetch("/", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: encoded.toString(),
+          });
+          if (res.ok) {
+            showSuccess(form);
+            return;
+          }
+        } catch (_) { /* fallback mailto sotto */ }
+      }
+
+      // Fallback (es. in locale): apre il client mail dell'utente
+      const subject = encodeURIComponent(`${subjectLabel}: ${data.get("name")}`);
+      const body = encodeURIComponent(
+        `Nome: ${data.get("name")}\nEmail: ${data.get("email")}\nTelefono: ${data.get("phone") || "-"}\nArgomento: ${data.get("topic")}\n\n${data.get("message")}`
+      );
+      window.location.href = `mailto:${mailto}?subject=${subject}&body=${body}`;
+      showSuccess(form);
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
     }
-
-    // Fallback: apre il client mail dell'utente
-    const subject = encodeURIComponent(`${subjectLabel} — ${data.get("name")}`);
-    const body = encodeURIComponent(
-      `Nome: ${data.get("name")}\nEmail: ${data.get("email")}\nTelefono: ${data.get("phone") || "-"}\nArgomento: ${data.get("topic")}\n\n${data.get("message")}`
-    );
-    window.location.href = `mailto:${mailto}?subject=${subject}&body=${body}`;
-    showSuccess(form);
   });
 }
 

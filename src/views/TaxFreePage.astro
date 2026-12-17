@@ -105,6 +105,17 @@ const faqSchema = {
         </article>
       ))}
     </div>
+
+    <div class="tm-stamp-ref reveal">
+      <a class="tm-stamp-badge" href={t.stampRef.url[lang]} target="_blank" rel="noopener" aria-label="STAMP Tax-Free">
+        <img src="/images/stamp-logo.svg" alt="STAMP" width="108" height="30" loading="lazy" />
+      </a>
+      <p>{t.stampRef.text[lang]}</p>
+      <a class="btn btn-outline tm-stamp-cta" href={t.stampRef.url[lang]} target="_blank" rel="noopener">
+        {t.stampRef.cta[lang]}
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
   </div>
 </section>
 
