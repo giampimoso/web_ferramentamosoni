@@ -791,14 +791,21 @@ a.product-media { display: block; }
   transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 .tbb-chip:hover {
-  border-color: var(--brand); transform: translateY(-2px); box-shadow: var(--shadow);
+  border-color: var(--brand);
+}
+@media (hover: hover) {
+  .tbb-chip:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
 }
 .tbb-chip img { height: 24px; max-width: 92px; width: auto; object-fit: contain; }
 .tbb-chip svg { color: var(--brand-2); flex-shrink: 0; }
 @media (max-width: 720px) {
-  .tbb-strip { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .tbb-strip { flex-wrap: nowrap; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none; }
   .tbb-strip::-webkit-scrollbar { display: none; }
   .tbb-chip { flex-shrink: 0; }
+  .tbb-chip:hover, .tbb-chip:active { transform: none; box-shadow: none; }
 }
 
 /* Righe accordion compatte: H3 dentro summary, badge pagina dedicata, descrizione SEO, Le Creuset EOL */
