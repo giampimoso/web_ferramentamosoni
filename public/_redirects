@@ -50,7 +50,9 @@
 /de/gallery-installazioni/           /de/installazioni/    301
 /de/cataloghi-e-volantini-prodotti            /de/cataloghi     301
 /de/cataloghi-e-volantini-prodotti/           /de/cataloghi/    301
-# vecchie pagine allegato WP indicizzate sotto /de/
+# vecchie pagine allegato/prova WP indicizzate
+/sito                       /      301
+/sito/                      /      301
 /de/sito                    /de/   301
 /de/sito/                   /de/   301
 /de/logo-definitivo         /de/   301

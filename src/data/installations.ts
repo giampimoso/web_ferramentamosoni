@@ -31,6 +31,13 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   { img: "/images/gallery-08.jpg", location: "", caption: "" },
   { img: "/images/gallery-09.jpg", location: "", caption: "" },
   { img: "/images/gallery-10.jpg", location: "", caption: "" },
+  { img: "/images/gallery-15.jpg", location: "", caption: "" },
+  { img: "/images/gallery-16.jpg", location: "", caption: "" },
+  { img: "/images/gallery-17.jpg", location: "", caption: "" },
+  { img: "/images/gallery-18.jpg", location: "", caption: "" },
+  { img: "/images/gallery-19.jpg", location: "", caption: "" },
+  { img: "/images/gallery-20.jpg", location: "", caption: "" },
+  { img: "/images/gallery-21.jpg", location: "", caption: "" },
 ];
 
 /** Comuni principali della Val d'Ossola in cui operiamo regolarmente */
