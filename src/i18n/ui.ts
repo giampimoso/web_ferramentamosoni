@@ -26,7 +26,7 @@ export const ui = {
     },
     hero: {
       badge: "Domodossola · dal 1917",
-      titleHtml: "Da <em>100 anni</em> il punto di riferimento in Ossola per privati, artigiani e imprese",
+      titleHtml: "Da <em>100 anni</em> un punto di riferimento in Ossola per privati, artigiani e imprese",
       ctaOffers: "Scopri le offerte",
       ctaContact: "Contattaci",
       chips: ["Stufe & pellet", "Utensileria", "Duplicazione chiavi", "Installazione certificata"],
@@ -296,7 +296,7 @@ export const ui = {
     },
     hero: {
       badge: "Domodossola · seit 1917",
-      titleHtml: "Seit <em>100 Jahren</em> die Adresse im Ossolatal für Privatkunden, Handwerker und Betriebe",
+      titleHtml: "Seit <em>100 Jahren</em> eine feste Adresse im Ossolatal für Privatkunden, Handwerker und Betriebe",
       lead: "Eisenwaren und Werkzeuge, Holz- und Pelletöfen der besten Marken, Haushaltsgeräte und alles für das Zuhause. Seit vier Generationen im Dienst der Ossola.",
       ctaOffers: "Angebote entdecken",
       ctaContact: "Kontakt",
@@ -564,7 +564,7 @@ export const ui = {
     },
     hero: {
       badge: "Domodossola · since 1917",
-      titleHtml: "For <em>100 years</em>, the Ossola reference for homeowners, tradespeople and businesses",
+      titleHtml: "For <em>100 years</em>, a trusted reference in Ossola for homeowners, tradespeople and businesses",
       lead: "Hardware and tools, wood and pellet stoves from top brands, home appliances and everything for the home. Serving Ossola for four generations.",
       ctaOffers: "Discover offers",
       ctaContact: "Contact us",
@@ -832,7 +832,7 @@ export const ui = {
     },
     hero: {
       badge: "Domodossola · depuis 1917",
-      titleHtml: "Depuis <em>100 ans</em>, la référence en Ossola pour particuliers, artisans et entreprises",
+      titleHtml: "Depuis <em>100 ans</em>, une référence en Ossola pour particuliers, artisans et entreprises",
       lead: "Quincaillerie et outillage, poêles à bois et à granulés des meilleures marques, électroménager et tout pour la maison. Au service de l'Ossola depuis quatre générations.",
       ctaOffers: "Découvrir les offres",
       ctaContact: "Contactez-nous",
