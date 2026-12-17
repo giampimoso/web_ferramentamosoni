@@ -502,6 +502,7 @@ export const CAT_GROUPS: CatGroup[] = [
       {
         slug: "ilsa",
         name: "Ilsa",
+        logo: "/images/brands/ilsa.png",
         badge: "instore",
         desc: L(
           "Storica azienda italiana dal 1946: pentole, bistecchiere in ghisa, caffettiere e attrezzature da cucina e caffetteria in acciaio inox.",
@@ -510,9 +511,7 @@ export const CAT_GROUPS: CatGroup[] = [
           "Maison italienne historique depuis 1946 : batteries de cuisine, grils en fonte, cafetières et accessoires en acier inoxydable."
         ),
         keywords: "ilsa pentole ghisa bistecchiera caffettiera lattiera cucina inox casalinghi",
-        links: [
-          { label: L("Catalogo cucina e caffetteria", "Küche & Kaffee-Katalog", "Cookware & coffee catalogue", "Catalogue cuisine & café"), url: "https://shop.ilsa-italy.it/" },
-        ],
+        links: [],
       },
       {
         slug: "kaufgut",
@@ -940,9 +939,7 @@ export const CAT_GROUPS: CatGroup[] = [
           "Concessionnaire motoculture et forêt : tronçonneuses, débroussailleuses, tondeuses, souffleurs et équipements de protection."
         ),
         keywords: "oleo-mac oleomac motosega motoseghe decespugliatore rasaerba forestale giardinaggio verde",
-        links: [
-          { label: L("Catalogo giardino e forestale", "Garten- & Forstkatalog", "Garden & forestry catalogue", "Catalogue jardin & forêt"), url: "https://www.oleomac.it/it-it/" },
-        ],
+        links: [],
       },
       {
         slug: "fischer",
@@ -1280,6 +1277,7 @@ export const BRAND_STRIP: { name: string; logo: string }[] = [
   { name: "Fischer", logo: "/images/brands/fischer.svg" },
   { name: "Cisa", logo: "/images/brands/cisa.png" },
   { name: "Oleo-Mac", logo: "/images/brands/oleomac.png" },
+  { name: "Ilsa", logo: "/images/brands/ilsa.png" },
   { name: "Kaufgut", logo: "/images/brands/kaufgut.svg" },
   { name: "Stanley", logo: "/images/brands/stanley.svg" },
   { name: "Ambrogio Robot", logo: "/images/brands/ambrogio.png" },

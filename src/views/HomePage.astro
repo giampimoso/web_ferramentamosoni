@@ -89,12 +89,12 @@ const chipIcons = ["flame", "wrench", "key", "check"];
         {s.services.items.map((item) => {
           const pelletWaMsg =
             lang === "de"
-              ? "Hallo, ich hätte gerne Informationen zu Verfügbarkeit und Hauslieferung von Pellets (10-kg- oder 15-kg-Säcke)."
+              ? "Hallo, ich hätte gerne Informationen zu Verfügbarkeit und Hauslieferung von Pellets (10-kg-Säcke)."
               : lang === "en"
-                ? "Hello, I would like information on availability and home delivery for wood pellets (10 kg or 15 kg bags)."
+                ? "Hello, I would like information on availability and home delivery for wood pellets (10 kg bags)."
                 : lang === "fr"
-                  ? "Bonjour, je souhaiterais des informations sur la disponibilité et la livraison à domicile de granulés (sacs de 10 kg ou 15 kg)."
-                  : "Ciao, vorrei informazioni su disponibilità e consegna a domicilio del pellet (sacchi da 10 kg o 15 kg).";
+                  ? "Bonjour, je souhaiterais des informations sur la disponibilité et la livraison à domicile de granulés (sacs de 10 kg)."
+                  : "Ciao, vorrei informazioni su disponibilità e consegna a domicilio del pellet (sacchi da 10 kg).";
           const svcLink =
             item.icon === "globe"
               ? { to: href(lang, "tax-free"), label: lang === "de" ? "So funktioniert STAMP" : lang === "en" ? "How STAMP works" : lang === "fr" ? "Comment fonctionne STAMP" : "Come funziona con STAMP", external: false }
