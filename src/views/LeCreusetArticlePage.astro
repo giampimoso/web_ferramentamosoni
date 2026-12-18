@@ -1,6 +1,6 @@
 ---
 import { getUi, type Lang } from "../i18n/ui";
-import { brandHref, href, leCreusetHref } from "../i18n/utils";
+import { href, leCreusetHref } from "../i18n/utils";
 import Icon from "../components/Icon.astro";
 import { LE_CREUSET_ARTICLE } from "../data/catalogs";
 import { CONTACT } from "../data/site";
@@ -29,7 +29,7 @@ const articleSchema = {
   description: a.seoDesc[lang],
   url: pageUrl,
   datePublished: "2026-12-09",
-  dateModified: "2026-12-09",
+  dateModified: "2026-12-18",
   author: {
     "@type": "Organization",
     name: CONTACT.name,
@@ -54,15 +54,6 @@ const breadcrumbSchema = {
     { "@type": "ListItem", position: 3, name: "Le Creuset", item: pageUrl },
   ],
 };
-
-const alternatives = [
-  { name: "Lagostina", logo: "/images/brands/lagostina.png", href: `${href(lang, "cataloghi")}#lagostina` },
-  { name: "Pentole Agnelli", logo: "/images/brands/agnelli.png", href: `${href(lang, "cataloghi")}#pentole-agnelli` },
-  { name: "Bialetti", logo: "/images/brands/bialetti.png", href: `${href(lang, "cataloghi")}#bialetti` },
-  { name: "Victorinox", logo: "/images/brands/victorinox.svg", href: `${href(lang, "cataloghi")}#victorinox` },
-  { name: "Fontana Forni", logo: "/images/brands/fontana.svg", href: brandHref(lang, "fontana-forni") },
-  { name: "Ooni", logo: "/images/brands/ooni.png", href: `${href(lang, "cataloghi")}#ooni` },
-];
 ---
 
 <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
@@ -99,20 +90,7 @@ const alternatives = [
 
 <section class="section section-alt">
   <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">{s.nav.cataloghi}</span>
-      <h2>{a.alternativesTitle[lang]}</h2>
-    </div>
-    <div class="other-brands-grid">
-      {alternatives.map((alt) => (
-        <a class="other-brand-pill reveal" href={alt.href}>
-          <img src={alt.logo} alt={alt.name} loading="lazy" />
-          <span>{alt.name}</span>
-          <Icon name="arrow" size={15} />
-        </a>
-      ))}
-    </div>
-    <div class="brand-empty-actions" style="margin-top:2.2rem">
+    <div class="brand-empty-actions">
       <a class="btn btn-whatsapp" href={waUrl} target="_blank" rel="noopener">
         <Icon name="whatsapp" size={18} />
         {a.askAdvice[lang]}

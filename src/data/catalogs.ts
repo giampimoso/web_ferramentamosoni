@@ -1231,16 +1231,16 @@ export const LE_CREUSET_ARTICLE = {
       "Vous cherchez Le Creuset ? Nous ne sommes plus revendeur"
     ),
     text: L(
-      "Le Creuset ha scelto di concentrare le vendite su boutique monomarca e canali diretti, interrompendo la fornitura a molti negozi locali.",
-      "Le Creuset konzentriert den Vertrieb zunehmend auf eigene Boutiquen und Direktverkauf und beliefert viele lokale Fachgeschäfte nicht mehr.",
-      "Le Creuset has shifted its distribution toward monobrand boutiques and direct sales, discontinuing supply to many local independent retailers.",
-      "Le Creuset a recentré sa distribution sur ses boutiques monomarques et la vente directe, mettant fin à l'approvisionnement de nombreux commerces locaux."
+      "Le Creuset ha scelto di puntare su boutique monomarca, outlet e vendita diretta, tagliando fuori i piccoli negozi indipendenti.",
+      "Le Creuset setzt auf eigene Boutiquen, Outlets und Direktvertrieb und schließt viele kleine, unabhängige Fachgeschäfte aus.",
+      "Le Creuset has shifted to monobrand boutiques, outlets and direct sales, cutting out small independent local shops.",
+      "Le Creuset a choisi de miser sur ses boutiques monomarques, ses outlets et la vente directe, en écartant les petits commerces indépendants."
     ),
     cta: L(
-      "Leggi perché e scopri le alternative",
-      "Warum, und unsere Alternativen",
-      "Read why & see alternatives",
-      "Lire pourquoi & voir nos alternatives"
+      "Leggi perché",
+      "Warum das so ist",
+      "Read why",
+      "Lire pourquoi"
     ),
   },
   seoTitle: L(
@@ -1250,10 +1250,10 @@ export const LE_CREUSET_ARTICLE = {
     "Pourquoi les commerces locaux ne vendent plus Le Creuset | Ferramenta Mosoni"
   ),
   seoDesc: L(
-    "Ferramenta Mosoni non è più rivenditore Le Creuset: ecco come il marchio francese ha cambiato distribuzione puntando su vendita diretta, boutique e outlet, e quali alternative trovi in negozio a Domodossola.",
-    "Ferramenta Mosoni ist kein Le-Creuset-Händler mehr: Wie die französische Marke auf Direktvertrieb, eigene Boutiquen und Outlets setzt, und welche Alternativen Sie in Domodossola finden.",
-    "Ferramenta Mosoni is no longer a Le Creuset dealer: how the French brand shifted toward direct-to-consumer sales, flagship boutiques and outlets, and the cookware alternatives available in Domodossola.",
-    "Ferramenta Mosoni n'est plus revendeur Le Creuset : comment la marque a recentré sa distribution sur la vente directe, les boutiques et outlets, et les alternatives en magasin à Domodossola."
+    "Ferramenta Mosoni non è più rivenditore Le Creuset: ecco perché il marchio ha scelto boutique monomarca, outlet e vendita diretta tagliando fuori i piccoli negozi indipendenti.",
+    "Ferramenta Mosoni ist kein Le-Creuset-Händler mehr: Warum die Marke auf eigene Boutiquen, Outlets und Direktvertrieb setzt und kleine Fachgeschäfte ausschließt.",
+    "Ferramenta Mosoni is no longer a Le Creuset dealer: why the brand shifted to flagship boutiques, outlets and direct-to-consumer sales, sidelining independent local shops.",
+    "Ferramenta Mosoni n'est plus revendeur Le Creuset : pourquoi la marque privilégie boutiques monomarques, outlets et vente directe au détriment des commerces indépendants."
   ),
   eyebrow: L("Aggiornamento distribuzione · Cucina", "Vertriebs-Info · Küche", "Retail update · Cookware", "Information distribution · Cuisine"),
   headline: L(
@@ -1263,63 +1263,69 @@ export const LE_CREUSET_ARTICLE = {
     "Pourquoi nous ne sommes plus revendeur Le Creuset"
   ),
   lead: L(
-    "Molti clienti ci chiedono ancora le celebri cocotte in ghisa smaltata Le Creuset. Vogliamo spiegare con trasparenza cosa è cambiato nel mercato e perché oggi questo marchio è sempre più difficile da trovare nei negozi indipendenti di provincia.",
-    "Viele Kunden fragen noch nach den bekannten Gusseisen-Cocottes von Le Creuset. Wir möchten transparent erklären, was sich geändert hat und warum die Marke in lokalen Fachgeschäften kaum noch erhältlich ist.",
-    "Many customers still ask us for Le Creuset's iconic enamelled cast-iron cocottes. We want to explain transparently what changed in the brand's retail model and why it is increasingly absent from independent local stores.",
-    "De nombreux clients nous demandent encore les célèbres cocottes en fonte Le Creuset. Voici en toute transparence ce qui a changé et pourquoi la marque se fait rare dans les commerces indépendants."
+    "Molti clienti continuano a chiederci le pentole in ghisa smaltata Le Creuset. Preferiamo dirlo chiaramente: non abbiamo smesso noi di credere nel prodotto, ma l'azienda ha scelto una strada che taglia fuori i piccoli negozi indipendenti.",
+    "Viele Kunden fragen uns weiterhin nach den emaillierten Gusseisen-Töpfen von Le Creuset. Wir sagen es offen: Nicht wir haben das Produkt aufgegeben, sondern der Hersteller verfolgt eine Strategie, die kleine, unabhängige Fachgeschäfte ausschließt.",
+    "Many customers still ask us for Le Creuset enamelled cast-iron cookware. We prefer to be direct: we did not choose to drop the product, the company chose a path that cuts out small independent shops.",
+    "De nombreux clients nous demandent encore les cocottes en fonte émaillée Le Creuset. Autant le dire clairement : ce n'est pas nous qui avons renoncé au produit, mais la marque qui a choisi une voie qui écarte les petits commerces indépendants."
   ),
   sections: [
     {
       heading: L(
-        "La svolta verso boutique monomarca, outlet e vendita diretta online",
-        "Der Fokus auf eigene Boutiquen, Outlets und Direktvertrieb",
-        "The shift toward flagship boutiques, outlets and direct e-commerce",
-        "Le virage vers les boutiques monomarques, outlets et la vente directe"
+        "Dal negozio di fiducia alle boutique monomarca e alla vendita diretta",
+        "Vom Fachgeschäft vor Ort zu eigenen Boutiquen und Direktvertrieb",
+        "From local specialist shops to flagship boutiques and direct sales",
+        "Du commerce de proximité aux boutiques monomarques et à la vente directe"
       ),
       paragraphs: [
         L(
-          "Negli ultimi anni Le Creuset, storica fonderia francese nata nel 1925, ha riorganizzato profondamente la propria rete commerciale in Europa e a livello internazionale, privilegiando i canali a controllo diretto: il proprio e-commerce ufficiale, un numero ristretto di boutique monomarca nei grandi centri urbani e i punti vendita nei villaggi outlet.",
-          "In den letzten Jahren hat Le Creuset, die 1925 gegründete französische Traditionsgießerei, ihr Vertriebsnetz in Europa und weltweit stark neu ausgerichtet und setzt vor allem auf eigene Kanäle: den offiziellen Online-Shop, ausgewählte Flagship-Boutiquen in Großstädten und Outlet-Center.",
-          "In recent years Le Creuset, the historic French foundry founded in 1925, has reshaped its European and global distribution network to focus on directly controlled channels: its official e-commerce store, a select number of monobrand boutiques in major cities, and designer outlet villages.",
-          "Ces dernières années, Le Creuset, fonderie française historique fondée en 1925, a profondément réorganisé sa distribution en Europe et dans le monde en privilégiant ses canaux directs : boutique en ligne officielle, quelques boutiques monomarques en grande ville et villages outlets."
+          "Negli ultimi anni Le Creuset ha cambiato radicalmente modello commerciale in tutta Europa, passando dalla distribuzione tradizionale nei negozi specializzati a una strategia sempre più diretta (direct-to-consumer). Come dichiarato dalla stessa direzione retail del marchio, il focus oggi è su e-commerce ufficiale, boutique monomarca nelle grandi città, negozi nei villaggi outlet ed esclusive riservate ai grandi magazzini.",
+          "In den letzten Jahren hat Le Creuset sein Geschäftsmodell in ganz Europa grundlegend umgestellt: weg vom klassischen Fachhandel hin zu einer immer stärkeren Direct-to-Consumer-Strategie. Wie das Retail-Management der Marke selbst erklärt, liegt der Schwerpunkt heute auf dem eigenen Online-Shop, Monobrand-Boutiquen in Großstädten, Outlet-Centern und Exklusivaktionen mit großen Warenhäusern.",
+          "In recent years Le Creuset has reshaped its business model across Europe, moving away from traditional specialist wholesale toward a direct-to-consumer strategy. As the brand's own retail leadership has publicly stated, the priority today is its official e-commerce store, monobrand boutiques in major cities, outlet villages and exclusives with large department stores.",
+          "Ces dernières années, Le Creuset a profondément transformé son modèle commercial en Europe, passant de la distribution traditionnelle en magasin spécialisé à une stratégie directe (direct-to-consumer). Comme l'indique sa propre direction retail, la priorité va désormais à la boutique en ligne officielle, aux boutiques monomarques dans les grandes villes, aux villages outlets et aux exclusivités dans les grands magasins."
         ),
         L(
-          "Come riportato dalla stampa di settore retail, questa strategia di distribuzione selettiva consente al marchio di gestire direttamente assortimenti, edizioni limitate, prezzi e margini, riducendo progressivamente la collaborazione con i rivenditori indipendenti e i negozi storici di prossimità.",
-          "Wie die internationale Fachpresse berichtet, ermöglicht diese selektive Vertriebsstrategie der Marke die volle Kontrolle über Sortiment, Sondereditionen, Preise und Margen, zulasten traditioneller, unabhängiger Fachhändler vor Ort.",
-          "As widely covered in retail industry press, this direct-to-consumer and selective distribution strategy lets the brand control pricing, limited-edition colours and margins directly, while gradually phasing out supply to independent local cookware and hardware stores.",
-          "Comme le souligne la presse spécialisée, cette stratégie de distribution sélective permet à la marque de contrôler directement prix, éditions limitées et marges, en réduisant progressivement son réseau de revendeurs indépendants de proximité."
-        ),
-      ],
-    },
-    {
-      heading: L(
-        "Cosa cambia per chi cerca Le Creuset in Ossola e Svizzera",
-        "Was das für Kunden im Ossolatal und der Schweiz bedeutet",
-        "What this means for customers in Ossola and Switzerland",
-        "Ce que cela change pour nos clients en Ossola et en Suisse"
-      ),
-      paragraphs: [
-        L(
-          "Non è stata una nostra rinuncia al prodotto, ma una scelta aziendale del produttore che ha chiuso la fornitura verso la maggior parte dei piccoli rivenditori locali. Chi desidera specificamente un articolo Le Creuset oggi può acquistarlo sul sito ufficiale del marchio oppure nelle boutique e nei centri outlet dedicati.",
-          "Es war keine Entscheidung gegen das Produkt, sondern eine Vertriebsentscheidung des Herstellers gegenüber vielen kleineren Fachhändlern. Wer gezielt Le Creuset sucht, findet das Sortiment heute direkt im offiziellen Online-Shop oder in den jeweiligen Boutiquen und Outlets.",
-          "This was not a decision on our part to drop the brand, but a distribution policy change by the manufacturer affecting independent local shops. Customers specifically looking for Le Creuset can now purchase directly from the brand's official online store or monobrand boutiques and outlets.",
-          "Il ne s'agit pas d'un choix de notre part, mais d'une orientation commerciale du fabricant vis-à-vis de la majorité des détaillants locaux. Les articles Le Creuset restent disponibles sur le site officiel de la marque ou dans ses boutiques et outlets."
+          "In questo schema c'è sempre meno spazio per i negozi indipendenti e le attività storiche di provincia: realtà che per decenni hanno fatto conoscere il marchio, spiegando al banco come usare e curare la ghisa, e che oggi si vedono chiudere le forniture.",
+          "In diesem Modell bleibt kaum noch Platz für unabhängige Fachgeschäfte und Traditionsbetriebe in der Provinz: Geschäfte, die die Marke über Jahrzehnte aufgebaut und den Kunden persönlich erklärt haben, wie Gusseisen genutzt und gepflegt wird, und denen heute einfach die Belieferung gestrichen wird.",
+          "In that model there is less and less room for independent shops and historic local businesses: stores that spent decades introducing customers to the brand and explaining at the counter how to cook with and care for cast iron, and are now simply having their supply cut off.",
+          "Dans ce schéma, il y a de moins en moins de place pour les commerces indépendants et les maisons historiques de province : des magasins qui ont fait connaître la marque pendant des décennies, en conseillant les clients au comptoir, et qui se voient aujourd'hui couper l'approvisionnement."
         ),
       ],
     },
     {
       heading: L(
-        "Le alternative di qualità che continuiamo a garantire in negozio",
-        "Hochwertige Alternativen in unserem Geschäft in Domodossola",
-        "Quality alternatives we continue to stock and support in store",
-        "Les alternatives de qualité que nous continuons à proposer en magasin"
+        "Una logica che penalizza i territori e chi compra dal vivo",
+        "Eine Logik, die Regionen und persönliche Beratung benachteiligt",
+        "A model that sidelines local communities and in-person shopping",
+        "Une logique qui pénalise les territoires et l'achat de proximité"
       ),
       paragraphs: [
         L(
-          "Da Ferramenta Mosoni continuiamo a puntare sui grandi marchi che credono nel rapporto diretto con il negozio specializzato, nella consulenza al banco e nella disponibilità reale di ricambi: pentole in acciaio inox e a pressione Lagostina, pentole e utensili professionali Pentole Agnelli, caffettiere Bialetti, coltelleria Victorinox e forni per pizza Fontana Forni e Ooni.",
-          "Bei Ferramenta Mosoni setzen wir weiterhin auf starke Marken, die den Fachhandel, persönliche Beratung und echte Ersatzteilverfügbarkeit schätzen: Lagostina Edelstahl- und Schnellkochtöpfe, Agnelli Profi-Töpfe und -Utensilien, Bialetti Moka, Victorinox Messer sowie Fontana Forni und Ooni Pizzaöfen.",
-          "At Ferramenta Mosoni we continue to partner with respected brands that value specialist local retail, in-person advice and genuine spare parts: Lagostina stainless steel and pressure cookware, Pentole Agnelli professional pots & utensils, Bialetti coffee makers, Victorinox cutlery, and Fontana Forni & Ooni pizza ovens.",
-          "Chez Ferramenta Mosoni, nous privilégions les grandes marques qui soutiennent le commerce spécialisé, le conseil personnalisé et les pièces détachées : batteries inox et autocuiseurs Lagostina, casseroles et ustensiles professionnels Pentole Agnelli, cafetières Bialetti, couteaux Victorinox et fours Fontana Forni et Ooni."
+          "Concentrare tutto sui propri canali permette a un marchio di controllare prezzi, margini, dati dei clienti ed edizioni limitate da collezione. Ma il rovescio della medaglia è evidente: si trasforma uno strumento da cucina nato per durare una vita in un prodotto da boutique o da comprare a distanza, svuotando il commercio di prossimità.",
+          "Alles über eigene Kanäle zu bündeln, sichert einer Marke volle Kontrolle über Preise, Margen, Kundendaten und limitierte Sammlerfarben. Die Kehrseite liegt auf der Hand: Ein langlebiges Kochwerkzeug wird zum Boutique- und Versandprodukt gemacht, während der lokale Handel ausgehöhlt wird.",
+          "Keeping sales inside directly owned channels gives a brand tighter control over prices, margins, customer data and limited-edition collector drops. The downside is clear: a tool built to last a lifetime is turned into a boutique or mail-order lifestyle item, hollowing out local retail.",
+          "Tout concentrer sur ses propres canaux permet à une marque de contrôler prix, marges, données clients et éditions limitées de collection. Le revers de la médaille est clair : on transforme un ustensile conçu pour durer toute une vie en produit de boutique ou de vente à distance, au détriment du commerce local."
+        ),
+        L(
+          "Per chi vive in Ossola, nelle valli o nella vicina Svizzera significa non poter più vedere e pesare una pentola dal vivo vicino a casa, né avere un negoziante in carne e ossa a cui chiedere un consiglio sincero prima o dopo l'acquisto.",
+          "Für Menschen im Ossolatal, in den Tälern oder in der nahen Schweiz bedeutet das: Man kann einen Topf vor Ort weder in die Hand nehmen noch vergleichen und hat keinen Ansprechpartner vor Ort für ehrliche Beratung vor oder nach dem Kauf.",
+          "For people living in the Ossola valley or nearby Switzerland, that means no longer being able to see and hold a pot in person near home, or talk to a real shopkeeper for honest advice before and after buying.",
+          "Pour les habitants de l'Ossola, des vallées ou de la Suisse voisine, cela signifie ne plus pouvoir voir ni soupeser une cocotte près de chez soi, ni compter sur un commerçant pour un conseil sincère avant ou après l'achat."
+        ),
+      ],
+    },
+    {
+      heading: L(
+        "La nostra scelta",
+        "Unsere Haltung",
+        "Where we stand",
+        "Notre choix"
+      ),
+      paragraphs: [
+        L(
+          "Da oltre un secolo lavoriamo con un principio semplice: vendere prodotti solidi, consigliarli dal vivo e restare un punto di riferimento anche dopo l'acquisto. Preferiamo continuare a investire tempo e spazio sui marchi che rispettano ancora il lavoro dei negozi indipendenti e il rapporto diretto con il cliente.",
+          "Seit über einem Jahrhundert arbeiten wir nach einem einfachen Grundsatz: solide Produkte verkaufen, persönlich beraten und auch nach dem Kauf erreichbar bleiben. Deshalb investieren wir unsere Zeit und Ausstellungsfläche lieber in Marken, die unabhängige Fachgeschäfte und den direkten Kundenkontakt noch respektieren.",
+          "For over a century we have worked by a simple principle: sell solid products, advise customers face to face, and remain a point of reference after the sale. We prefer to invest our time and shelf space in brands that still respect independent local shops and direct relationships with customers.",
+          "Depuis plus d'un siècle, nous travaillons selon un principe simple : vendre des produits durables, conseiller en personne et rester disponibles après l'achat. Nous préférons consacrer notre temps et nos rayons aux marques qui respectent encore le travail des commerces indépendants et la relation directe avec le client."
         ),
       ],
     },

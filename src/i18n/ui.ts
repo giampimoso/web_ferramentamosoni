@@ -34,7 +34,7 @@ export const ui = {
     services: {
       eyebrow: "Cosa offriamo",
       title: "I servizi",
-      lead: "Assistenza tecnica su elettrodomestici e utensileria a motore, servizi in negozio e installazioni a domicilio.",
+      lead: "Oltre alla vendita, ti seguiamo in negozio e a casa: chiavi, affilatura, assistenza e installazione stufe.",
       prev: "Precedente",
       next: "Successivo",
       items: [
@@ -50,7 +50,7 @@ export const ui = {
     categories: {
       eyebrow: "Cosa trovi da noi",
       title: "Un vasto assortimento in negozio",
-      lead: "Dalle stufe a pellet alla viteria sfusa, fino agli articoli per la cucina: vieni a trovarci e ti aiutiamo a trovare ciò di cui hai bisogno.",
+      lead: "Passa in negozio in Via Romita 20: ti aiutiamo a trovare ciò di cui hai bisogno.",
       items: [
         { title: "Ferramenta", sub: "Viteria anche sfusa, serrature e utensili" },
         { title: "Riscaldamento", sub: "Legna, pellet, cucine e canne fumarie" },
@@ -305,7 +305,7 @@ export const ui = {
     services: {
       eyebrow: "Was wir anbieten",
       title: "Unsere Dienstleistungen",
-      lead: "Technischer Kundendienst für Haushaltsgeräte und Motorgeräte, Services im Laden und Installationen bei Ihnen zu Hause.",
+      lead: "Neben dem Verkauf betreuen wir Sie im Geschäft und zu Hause: Schlüssel, Schärfservice, Wartung und Ofeninstallation.",
       prev: "Zurück",
       next: "Weiter",
       items: [
@@ -321,7 +321,7 @@ export const ui = {
     categories: {
       eyebrow: "Was Sie bei uns finden",
       title: "Ein großes Sortiment im Laden",
-      lead: "Vom Pelletofen über lose Schrauben bis zum Küchenartikel: Besuchen Sie uns, wir helfen Ihnen gerne weiter.",
+      lead: "Besuchen Sie uns in der Via Romita 20: Wir helfen Ihnen zu finden, was Sie brauchen.",
       items: [
         { title: "Eisenwaren", sub: "Schrauben auch lose, Schlösser und Werkzeuge" },
         { title: "Heizung", sub: "Holz, Pellets, Herde und Rauchrohre" },
@@ -573,7 +573,7 @@ export const ui = {
     services: {
       eyebrow: "What we offer",
       title: "Our services",
-      lead: "Technical service for appliances and powered tools, in-store services and certified installations at your home.",
+      lead: "Beyond sales, we support you in store and at home: keys, sharpening, repairs and stove installation.",
       prev: "Previous",
       next: "Next",
       items: [
@@ -589,7 +589,7 @@ export const ui = {
     categories: {
       eyebrow: "What you'll find",
       title: "A wide range in store",
-      lead: "From pellet stoves and loose fasteners to kitchenware: visit us and we will help you find what you need.",
+      lead: "Visit us at Via Romita 20: we will help you find what you need.",
       items: [
         { title: "Hardware", sub: "Loose fasteners, locks, pro and DIY tools" },
         { title: "Heating", sub: "Wood & pellet stoves, cookers and flues" },
@@ -841,7 +841,7 @@ export const ui = {
     services: {
       eyebrow: "Ce que nous offrons",
       title: "Nos services",
-      lead: "Assistance technique pour électroménager et outils motorisés, services en magasin et installations à domicile.",
+      lead: "Au-delà de la vente, nous vous accompagnons en magasin et à domicile : clés, affûtage, dépannage et installation de poêles.",
       prev: "Précédent",
       next: "Suivant",
       items: [
@@ -857,7 +857,7 @@ export const ui = {
     categories: {
       eyebrow: "Ce que vous trouverez",
       title: "Un vaste assortiment en magasin",
-      lead: "Du poêle à granulés à la visserie au détail jusqu'à la cuisine : passez en magasin, nous vous aidons à trouver ce qu'il vous faut.",
+      lead: "Passez nous voir Via Romita 20 : nous vous aidons à trouver ce dont vous avez besoin.",
       items: [
         { title: "Quincaillerie", sub: "Visserie au détail, serrures et outillage" },
         { title: "Chauffage", sub: "Bois, granulés, cuisinières et conduits" },
