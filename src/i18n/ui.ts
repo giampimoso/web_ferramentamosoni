@@ -314,7 +314,7 @@ export const ui = {
         { icon: "truck", img: "/images/ServizioConsegna.jpg", title: "Pellets und Hauslieferung", desc: "Verkauf von reinen Fichtenpellets ENplus A1, insbesondere Salzburg Pellets in 10-kg-Säcken, mit Hauslieferung." },
         { icon: "key", img: "/images/ChiaviSfondo.jpg", title: "Schlüssel und Fernbedienungen", desc: "Duplikation von Schlüsseln und Fernbedienungen, auch Auto- und Motorradschlüssel, direkt im Laden." },
         { icon: "scissors", img: "/images/ServizioAffilatura.jpg", title: "Professionelles Schärfen", desc: "Schärfservice für Messer, Scheren und Kettensägenketten." },
-        { icon: "percent", img: "/images/negozio-2.jpg", title: "Conto Termico", desc: "Alten Ofen ersetzen? Wir begleiten Sie beim Zugang zur staatlichen Förderung Conto Termico." },
+        { icon: "percent", img: "/images/brands/conto-termico.png", title: "Conto Termico", desc: "Alten Ofen ersetzen? Wir begleiten Sie beim Zugang zur staatlichen Förderung Conto Termico." },
         { icon: "globe", img: "/images/TaxFree.jpg", title: "Tax-free für die Schweiz", desc: "Für Wohnsitz in der Schweiz: steuerfreie Rechnung mit sofortigem MwSt.-Abzug." },
       ],
     },
