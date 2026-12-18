@@ -40,7 +40,7 @@ export const ui = {
       items: [
         { icon: "wrench", img: "/images/ManutenzioniMotori.jpg", title: "Assistenza tecnica e ricambi", desc: "Assistenza e ricambi per stufe, elettrodomestici, elettroutensili, pentole a pressione, caffettiere e utensileria a motore." },
         { icon: "flame", img: "/images/ServizioStufe.jpg", title: "Stufe e canne fumarie", desc: "Stufe a legna e pellet, termostufe, cucine economiche a legna e termocucine delle migliori marche: installazione, manutenzione e collaudo certificato con canne fumarie." },
-        { icon: "truck", img: "/images/ConsegnaDomicilio.jpg", title: "Pellet e consegna a domicilio", desc: "Vendita pellet di puro abete ENplus A1, in particolare Salzburg Pellets in sacchi da 10 kg, con servizio di consegna a domicilio." },
+        { icon: "truck", img: "/images/ServizioConsegna.jpg", title: "Pellet e consegna a domicilio", desc: "Vendita pellet di puro abete ENplus A1, in particolare Salzburg Pellets in sacchi da 10 kg, con servizio di consegna a domicilio." },
         { icon: "key", img: "/images/ChiaviSfondo.jpg", title: "Chiavi e radiocomandi", desc: "Duplicazione di chiavi e radiocomandi, anche chiavi per auto e moto, direttamente in negozio." },
         { icon: "scissors", img: "/images/ServizioAffilatura.jpg", title: "Affilatura", desc: "Servizio di affilatura per coltelli, forbici e catene da motosega." },
         { icon: "percent", img: "/images/brands/conto-termico.png", title: "Conto termico", desc: "Vuoi sostituire la vecchia stufa? Ti guidiamo nell'accesso all'incentivo del conto termico." },
@@ -311,7 +311,7 @@ export const ui = {
       items: [
         { icon: "wrench", img: "/images/ManutenzioniMotori.jpg", title: "Kundendienst & Ersatzteile", desc: "Service und Ersatzteile für Öfen, Haushaltsgeräte, Elektrowerkzeuge, Schnellkochtöpfe, Espressokocher und Motorgeräte." },
         { icon: "flame", img: "/images/ServizioStufe.jpg", title: "Öfen und Rauchrohre", desc: "Holz- und Pelletöfen der besten Marken: Installation, Wartung und zertifizierte Abnahme inklusive Rauchrohre." },
-        { icon: "truck", img: "/images/ConsegnaDomicilio.jpg", title: "Pellets und Hauslieferung", desc: "Verkauf von reinen Fichtenpellets ENplus A1, insbesondere Salzburg Pellets in 10-kg-Säcken, mit Hauslieferung." },
+        { icon: "truck", img: "/images/ServizioConsegna.jpg", title: "Pellets und Hauslieferung", desc: "Verkauf von reinen Fichtenpellets ENplus A1, insbesondere Salzburg Pellets in 10-kg-Säcken, mit Hauslieferung." },
         { icon: "key", img: "/images/ChiaviSfondo.jpg", title: "Schlüssel und Fernbedienungen", desc: "Duplikation von Schlüsseln und Fernbedienungen, auch Auto- und Motorradschlüssel, direkt im Laden." },
         { icon: "scissors", img: "/images/ServizioAffilatura.jpg", title: "Professionelles Schärfen", desc: "Schärfservice für Messer, Scheren und Kettensägenketten." },
         { icon: "percent", img: "/images/negozio-2.jpg", title: "Conto Termico", desc: "Alten Ofen ersetzen? Wir begleiten Sie beim Zugang zur staatlichen Förderung Conto Termico." },
@@ -579,7 +579,7 @@ export const ui = {
       items: [
         { icon: "wrench", img: "/images/ManutenzioniMotori.jpg", title: "Technical service & spare parts", desc: "Service and spare parts for stoves, appliances, power tools, pressure cookers, coffee makers and motorised equipment." },
         { icon: "flame", img: "/images/ServizioStufe.jpg", title: "Stoves and flues", desc: "Wood and pellet stoves from the best brands: installation, maintenance and certified commissioning, including flues." },
-        { icon: "truck", img: "/images/ConsegnaDomicilio.jpg", title: "Pellets and home delivery", desc: "Pure spruce ENplus A1 wood pellets, including Salzburg Pellets in 10 kg bags, with home delivery service." },
+        { icon: "truck", img: "/images/ServizioConsegna.jpg", title: "Pellets and home delivery", desc: "Pure spruce ENplus A1 wood pellets, including Salzburg Pellets in 10 kg bags, with home delivery service." },
         { icon: "key", img: "/images/ChiaviSfondo.jpg", title: "Keys and remotes", desc: "Duplication of keys and remotes, including car and motorcycle keys, directly in-store." },
         { icon: "scissors", img: "/images/ServizioAffilatura.jpg", title: "Professional sharpening", desc: "Sharpening service for knives, scissors and chainsaw chains." },
         { icon: "percent", img: "/images/brands/conto-termico.png", title: "Conto Termico incentive", desc: "Replacing an old stove? We guide you through the Italian government incentive Conto Termico." },
@@ -847,7 +847,7 @@ export const ui = {
       items: [
         { icon: "wrench", img: "/images/ManutenzioniMotori.jpg", title: "Assistance technique & pièces", desc: "Assistance et pièces détachées pour poêles, électroménager, outillage électrique, autocuiseurs, cafetières et outils motorisés." },
         { icon: "flame", img: "/images/ServizioStufe.jpg", title: "Poêles et conduits de fumée", desc: "Poêles et thermopoêles à bois et à granulés des meilleures marques : installation, entretien et mise en service certifiée, conduits de fumée inclus." },
-        { icon: "truck", img: "/images/ConsegnaDomicilio.jpg", title: "Granulés et livraison à domicile", desc: "Vente de granulés pur épicéa ENplus A1, notamment Salzburg Pellets en sacs de 10 kg, avec livraison à domicile." },
+        { icon: "truck", img: "/images/ServizioConsegna.jpg", title: "Granulés et livraison à domicile", desc: "Vente de granulés pur épicéa ENplus A1, notamment Salzburg Pellets en sacs de 10 kg, avec livraison à domicile." },
         { icon: "key", img: "/images/ChiaviSfondo.jpg", title: "Clés et télécommandes", desc: "Reproduction de clés et de télécommandes, y compris clés de voiture et de moto, directement en magasin." },
         { icon: "scissors", img: "/images/ServizioAffilatura.jpg", title: "Affûtage professionnel", desc: "Service d'affûtage pour couteaux, ciseaux et chaînes de tronçonneuse." },
         { icon: "percent", img: "/images/brands/conto-termico.png", title: "Incitatif Conto Termico", desc: "Vous remplacez un vieux poêle ? Nous vous guidons dans l'accès à l'incitatif italien Conto Termico." },
