@@ -1,14 +1,18 @@
 ---
 import type { Lang } from "../i18n/ui";
-import { GOOGLE_RATING, GOOGLE_REVIEWS, REVIEWS_UI, formatRating } from "../data/reviews";
+import { GOOGLE_RATING, GOOGLE_REVIEWS, INSTALL_REVIEWS, INSTALL_REVIEWS_TITLE, REVIEWS_UI, formatRating } from "../data/reviews";
 
 interface Props {
   lang: Lang;
   altBg?: boolean;
+  /** "install" mostra recensioni reali su stufe e installazioni */
+  variant?: "general" | "install";
 }
 
-const { lang, altBg = false } = Astro.props;
+const { lang, altBg = false, variant = "general" } = Astro.props;
 const ui = REVIEWS_UI[lang];
+const reviews = variant === "install" ? INSTALL_REVIEWS : GOOGLE_REVIEWS;
+const title = variant === "install" ? INSTALL_REVIEWS_TITLE[lang] : ui.title;
 const ratingStr = formatRating(GOOGLE_RATING.ratingValue, lang);
 const ariaSummary = ui.starsAria
   .replace("{rating}", ratingStr)
@@ -20,7 +24,7 @@ const ariaSummary = ui.starsAria
     <div class="reviews-head reveal">
       <div class="reviews-head-copy">
         <span class="eyebrow">{ui.eyebrow}</span>
-        <h2>{ui.title}</h2>
+        <h2>{title}</h2>
       </div>
       <a
         class="google-rating-badge"
@@ -51,7 +55,7 @@ const ariaSummary = ui.starsAria
     </div>
 
     <div class="grid grid-3 reviews-grid">
-      {GOOGLE_REVIEWS.map((r) => (
+      {reviews.map((r) => (
         <blockquote class="card review-card reveal">
           <div class="review-stars" aria-hidden="true">
             {"★".repeat(r.rating)}
