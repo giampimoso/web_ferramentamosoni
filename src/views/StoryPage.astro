@@ -18,6 +18,7 @@ const showTeam = false;
 
 /* Foto reali dal sito originale (pagina "Chi siamo"): una per punto della timeline */
 const tlImgs = [
+  "/images/documento-1917.jpg",
   "/images/brands/ViaBriona.jpg",
   "/images/story-1950.jpg",
   "/images/story-1990.jpg",
@@ -59,11 +60,13 @@ const shopPhotos = [
       <h2>{sp.timelineTitle}</h2>
       <div class="timeline" data-timeline>
         {sp.timeline.map((t, i) => (
-          <div class="tl-item" data-tl-img={tlImgs[i]} data-tl-year={t.year} tabindex="0">
+          <div class="tl-item" data-tl-img={tlImgs[i]} data-tl-year={t.year} data-tl-pos={i === 0 ? "top" : "center"} tabindex="0">
             <span class="tl-year">{t.year}</span>
             <h3>{t.title}</h3>
             {tlImgs[i] && (
-              <img class="tl-item-img" src={tlImgs[i]} alt={`${t.year}: ${t.title}`} loading="lazy" />
+              <a class="tl-item-link" href={tlImgs[i]} data-lightbox aria-label={`${t.year}: ${t.title}`}>
+                <img class="tl-item-img" src={tlImgs[i]} alt={`${t.year}: ${t.title}`} style={i === 0 ? "object-position:top" : undefined} loading="lazy" />
+              </a>
             )}
             <p>{t.text}</p>
           </div>
@@ -71,7 +74,7 @@ const shopPhotos = [
       </div>
     </div>
     <div class="tl-preview" id="tl-preview">
-      <img id="tl-img" src={tlImgs[0]} alt={sp.timelineTitle} />
+      <img id="tl-img" src={tlImgs[0]} alt={sp.timelineTitle} style="object-position:top" />
       <div class="year-badge"><b id="tl-year">{sp.timeline[0].year}</b></div>
     </div>
   </div>

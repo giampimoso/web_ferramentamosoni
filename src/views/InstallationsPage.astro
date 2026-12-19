@@ -74,14 +74,15 @@ const faqSchema = {
       </div>
     </div>
 
-    <div class="gallery-grid">
+    <div class="gallery-grid" id="install-gallery-grid">
       {GALLERY_PHOTOS.map((photo, i) => {
         const hasCaption = Boolean(photo.location || photo.caption);
         const altText = hasCaption
           ? [photo.location, photo.caption].filter(Boolean).join(", ")
           : `${s.gallery.title} ${i + 1}`;
+        const extraClass = i >= 6 ? " g-extra g-extra-sm" : i >= 4 ? " g-extra-sm" : "";
         return (
-          <figure class={`g-card reveal${hasCaption ? " g-card-captioned" : ""}`}>
+          <figure class={`g-card reveal${hasCaption ? " g-card-captioned" : ""}${extraClass}`}>
             <a class="g-item" href={photo.img} data-lightbox aria-label={altText}>
               <img src={photo.img} alt={altText} loading="lazy" />
               <span class="g-zoom"><Icon name="zoom" size={18} /></span>
@@ -96,8 +97,48 @@ const faqSchema = {
         );
       })}
     </div>
+
+    {GALLERY_PHOTOS.length > 4 && (
+      <div class="gallery-more-wrap reveal">
+        <button
+          type="button"
+          class="btn btn-outline gallery-more-btn"
+          id="gallery-more-btn"
+          aria-expanded="false"
+          aria-controls="install-gallery-grid"
+          data-label-more={ui.galleryShowAll[lang].replace("{count}", String(GALLERY_PHOTOS.length))}
+          data-label-less={ui.galleryShowLess[lang]}
+        >
+          <span class="gallery-more-text">
+            {ui.galleryShowAll[lang].replace("{count}", String(GALLERY_PHOTOS.length))}
+          </span>
+          <Icon name="chevronR" size={16} />
+        </button>
+      </div>
+    )}
   </div>
 </section>
+
+<script is:inline>
+  (() => {
+    const grid = document.getElementById("install-gallery-grid");
+    const btn = document.getElementById("gallery-more-btn");
+    if (!grid || !btn) return;
+    const textEl = btn.querySelector(".gallery-more-text");
+    btn.addEventListener("click", () => {
+      const expanded = grid.classList.toggle("is-expanded");
+      btn.setAttribute("aria-expanded", String(expanded));
+      if (textEl) {
+        textEl.textContent = expanded ? btn.dataset.labelLess : btn.dataset.labelMore;
+      }
+      if (expanded) {
+        grid.querySelectorAll(".g-card.reveal").forEach((el) => el.classList.add("visible"));
+      } else {
+        grid.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  })();
+</script>
 
 <!-- ============ COME LAVORIAMO (4 PASSAGGI, IN-STORE FIRST) ============ -->
 <section class="section section-alt">

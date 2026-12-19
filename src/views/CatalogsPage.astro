@@ -189,7 +189,7 @@ const faqSchema = {
                   data-search={searchBlob}
                 >
                   <span class="cg-logo-box">
-                    {b.logo ? <img class="cg-logo" src={b.logo} alt={b.name} loading="lazy" /> : <span class="cg-dot"></span>}
+                    {b.logo ? <img class="cg-logo" src={b.logo} alt={b.name} loading="lazy" /> : <span class="cg-wordmark">{b.name}</span>}
                   </span>
                   <span class="cg-name">{b.name}</span>
                   <span class="eol-pill">
@@ -214,7 +214,7 @@ const faqSchema = {
                 >
                   <summary>
                     <span class="cg-logo-box">
-                      {b.logo ? <img class="cg-logo" src={b.logo} alt={b.name} loading="lazy" /> : <span class="cg-dot"></span>}
+                      {b.logo ? <img class="cg-logo" src={b.logo} alt={b.name} loading="lazy" /> : <span class="cg-wordmark">{b.name}</span>}
                     </span>
                     <h3 class="cg-name">{b.name}</h3>
                     {b.deep && (
@@ -291,7 +291,7 @@ const faqSchema = {
                   data-search={searchBlob}
                 >
                   <span class="cg-logo-box">
-                    {b.logo ? <img class="cg-logo" src={b.logo} alt={b.name} loading="lazy" /> : <span class="cg-dot"></span>}
+                    {b.logo ? <img class="cg-logo" src={b.logo} alt={b.name} loading="lazy" /> : <span class="cg-wordmark">{b.name}</span>}
                   </span>
                   <h3 class="cg-name">{b.name}</h3>
                   <span class="cs-label">{b.desc[lang]}</span>
@@ -312,7 +312,7 @@ const faqSchema = {
                 data-search={searchBlob}
               >
                 <span class="cg-logo-box">
-                  {b.logo ? <img class="cg-logo" src={b.logo} alt={b.name} loading="lazy" /> : <span class="cg-dot"></span>}
+                  {b.logo ? <img class="cg-logo" src={b.logo} alt={b.name} loading="lazy" /> : <span class="cg-wordmark">{b.name}</span>}
                 </span>
                 <h3 class="cg-name">{b.name}</h3>
                 <span class="cs-label">{b.links[0].label[lang]}</span>

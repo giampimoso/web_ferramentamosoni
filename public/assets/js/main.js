@@ -315,12 +315,19 @@ function initTimeline() {
     cur = i;
     items.forEach((it, j) => it.classList.toggle("active", j === i));
     const src = items[i].dataset.tlImg;
+    const pos = items[i].dataset.tlPos || "center";
     if (src && img.dataset.cur !== src) {
       const pre = new Image();
-      pre.onload = () => { img.src = src; img.style.opacity = "1"; };
+      pre.onload = () => {
+        img.src = src;
+        img.style.objectPosition = pos;
+        img.style.opacity = "1";
+      };
       pre.src = src;
       img.style.opacity = "0";
       img.dataset.cur = src;
+    } else {
+      img.style.objectPosition = pos;
     }
     if (yearEl) yearEl.textContent = items[i].dataset.tlYear || "";
   };

@@ -66,7 +66,7 @@ export const ui = {
     },
     story: {
       eyebrow: "La nostra storia",
-      title: "Oltre un secolo di tradizione famigliare",
+      title: "Oltre un secolo di storia",
       p1: "L'azienda Mosoni nasce nel 1917, quando Remigio Mosoni aprì un'attività di commercio al dettaglio e ingrosso nel centro di Domodossola.",
       p2: "Oggi la Ferramenta Mosoni è un'attività storica a Domodossola, specializzata in ferramenta e utensileria, stufe e termostufe a legna e a pellet delle migliori marche.",
       checks: [
@@ -95,7 +95,8 @@ export const ui = {
       timelineEyebrow: "1917 → oggi",
       timelineTitle: "Cento anni di storia",
       timeline: [
-        { year: "1917", title: "La fondazione", text: "La Ferramenta Mosoni è nata nel 1917 a Domodossola dal fondatore Remigio Mosoni per la vendita al dettaglio di articoli di ferramenta e di strumenti ed attrezzature per il lavoro e la vita in montagna, in via Briona 35, la sede storica." },
+        { year: "1917", title: "La fondazione", text: "Il 16 ottobre 1917 Remigio Mosoni rileva l'Antica Ditta Ved. G. Borgatta in Via Briona a Domodossola, avviando il commercio di ferramenta, coltelleria e cordami." },
+        { year: "Via Briona", title: "La sede storica", text: "La Ferramenta Mosoni è rimasta nella sede storica di via Briona 35 fino agli anni ’90, diventando un punto di riferimento per la vendita di ferramenta, strumenti e attrezzature per il lavoro e la vita in montagna." },
         { year: "1950", title: "L'attività cresce", text: "Durante gli anni 50 il negozio iniziò a trattare articoli per lo sport e la vita in montagna, principalmente per lo sci e cucine a legna, fornelli a gas e stufe, in particolar modo dello storico marchio Zoppas." },
         { year: "1990", title: "La specializzazione", text: "Negli anni ’80 si specializzò negli articoli del riscaldamento a legna trattando prodotti provenienti dalla Francia. Negli anni ’90 l’azienda si sdoppia: Mosoni Sport si trasferisce in via Giovanni XXIII mentre il negozio di ferramenta, stufe ed elettrodomestici prosegue la sua attività in Via Romita 20, in una struttura più ampia, dove tuttora si trova." },
         { year: "Oggi", title: "La quarta generazione", text: "Nella sede di via Romita 20 la Ferramenta Mosoni Remigio srl è il punto di riferimento per Domodossola e provincia: stufe e termostufe La Nordica Extraflame e Rizzoli, elettrodomestici anche da incasso Rex, Electrolux, AEG, Candy e La Germania, utensili elettrici e manuali Bosch, Makita e Ryobi, articoli per giardino, per la casa e per la cucina, barbecue e minuteria." },
@@ -337,7 +338,7 @@ export const ui = {
     },
     story: {
       eyebrow: "Unsere Geschichte",
-      title: "Über ein Jahrhundert Familientradition",
+      title: "Über ein Jahrhundert Geschichte",
       p1: "Das Unternehmen Mosoni wurde 1917 gegründet, als Remigio Mosoni ein Einzel- und Großhandelsgeschäft im Zentrum von Domodossola eröffnete.",
       p2: "Heute ist die Ferramenta Mosoni ein traditionsreiches Geschäft in Domodossola, spezialisiert auf Eisenwaren und Werkzeuge sowie Holz- und Pelletöfen der besten Marken.",
       checks: [
@@ -366,7 +367,8 @@ export const ui = {
       timelineEyebrow: "1917 → heute",
       timelineTitle: "Hundert Jahre Geschichte",
       timeline: [
-        { year: "1917", title: "Die Gründung", text: "Die Ferramenta Mosoni wurde 1917 in Domodossola vom Gründer Remigio Mosoni gegründet, für den Einzelverkauf von Eisenwaren sowie Werkzeugen und Ausrüstungen für die Arbeit und das Leben in den Bergen, in der Via Briona 35, dem historischen Sitz." },
+        { year: "1917", title: "Die Gründung", text: "Am 16. Oktober 1917 übernimmt Remigio Mosoni die Antica Ditta Ved. G. Borgatta in der Via Briona in Domodossola und startet den Handel mit Eisenwaren, Schneidwaren und Seilen." },
+        { year: "Via Briona", title: "Der historische Sitz", text: "Bis in die 90er-Jahre blieb die Ferramenta Mosoni am historischen Sitz in der Via Briona 35, als feste Anlaufstelle für Eisenwaren, Werkzeuge und Ausrüstung für Arbeit und Bergleben." },
         { year: "1950", title: "Das Geschäft wächst", text: "In den 50er-Jahren begann das Geschäft, Artikel für Sport und Bergleben zu führen, vor allem für den Skisport, sowie Holzküchen, Gasherde und Öfen, insbesondere der historischen Marke Zoppas." },
         { year: "1990", title: "Die Spezialisierung", text: "In den 80er-Jahren spezialisierte sich das Geschäft auf die Holzheizung und führte Produkte aus Frankreich. In den 90er-Jahren teilte sich das Unternehmen: Mosoni Sport zog in die Via Giovanni XXIII, während das Geschäft für Eisenwaren, Öfen und Haushaltsgeräte seine Tätigkeit in der Via Romita 20 in größeren Räumlichkeiten fortsetzte, wo es sich noch heute befindet." },
         { year: "Heute", title: "Die vierte Generation", text: "In der Via Romita 20 ist die Ferramenta Mosoni Remigio srl die Anlaufstelle für Domodossola und die Provinz: Holz- und Pelletöfen von La Nordica Extraflame und Rizzoli, Haushalts- und Einbaugeräte von Rex, Electrolux, AEG, Candy und La Germania, Elektro- und Handwerkzeuge von Bosch, Makita und Ryobi, Artikel für Garten, Haus und Küche, Grills und Kleineisenwaren." },
@@ -605,7 +607,7 @@ export const ui = {
     },
     story: {
       eyebrow: "Our story",
-      title: "Over a century of family tradition",
+      title: "Over a century of history",
       p1: "The Mosoni company was founded in 1917, when Remigio Mosoni opened a retail and wholesale business in the centre of Domodossola.",
       p2: "Today Ferramenta Mosoni is a long-established shop in Domodossola, specialised in hardware and tools and in wood and pellet stoves from top brands.",
       checks: [
@@ -634,7 +636,8 @@ export const ui = {
       timelineEyebrow: "1917 → today",
       timelineTitle: "A hundred years of history",
       timeline: [
-        { year: "1917", title: "The founding", text: "Ferramenta Mosoni was founded in 1917 in Domodossola by founder Remigio Mosoni for the retail sale of hardware and of tools and equipment for work and mountain life, at Via Briona 35, the historic premises." },
+        { year: "1917", title: "The founding", text: "On 16 October 1917 Remigio Mosoni takes over the Antica Ditta Ved. G. Borgatta on Via Briona in Domodossola, opening his hardware, cutlery and rope shop." },
+        { year: "Via Briona", title: "The historic shop", text: "Ferramenta Mosoni remained at its historic premises on Via Briona 35 until the 1990s, becoming a local landmark for hardware, tools and equipment for work and mountain life." },
         { year: "1950", title: "The business grows", text: "During the 1950s the shop began selling items for sport and mountain life, mainly for skiing, as well as wood-burning kitchens, gas cookers and stoves, particularly from the historic Zoppas brand." },
         { year: "1990", title: "The specialisation", text: "In the 1980s it specialised in wood-heating products, selling goods imported from France. In the 1990s the business split: Mosoni Sport moved to Via Giovanni XXIII, while the hardware, stove and appliance shop continued its activity at Via Romita 20, in larger premises, where it is still located today." },
         { year: "Today", title: "The fourth generation", text: "At Via Romita 20, Ferramenta Mosoni Remigio srl is the go-to store for Domodossola and the province: La Nordica Extraflame and Rizzoli wood and pellet stoves, home and built-in appliances by Rex, Electrolux, AEG, Candy and La Germania, power and hand tools by Bosch, Makita and Ryobi, items for garden, home and kitchen, barbecues and small hardware." },
@@ -873,7 +876,7 @@ export const ui = {
     },
     story: {
       eyebrow: "Notre histoire",
-      title: "Plus d'un siècle de tradition familiale",
+      title: "Plus d'un siècle d'histoire",
       p1: "L'entreprise Mosoni est née en 1917, lorsque Remigio Mosoni a ouvert un commerce de détail et de gros au centre de Domodossola.",
       p2: "Aujourd'hui, la Ferramenta Mosoni est un commerce historique à Domodossola, spécialisé dans la quincaillerie et l'outillage ainsi que dans les poêles et thermopoêles à bois et à granulés des meilleures marques.",
       checks: [
@@ -902,7 +905,8 @@ export const ui = {
       timelineEyebrow: "1917 → aujourd'hui",
       timelineTitle: "Cent ans d'histoire",
       timeline: [
-        { year: "1917", title: "La fondation", text: "La Ferramenta Mosoni est née en 1917 à Domodossola, fondée par Remigio Mosoni pour la vente au détail d'articles de quincaillerie ainsi que d'outils et d'équipements pour le travail et la vie en montagne, via Briona 35, le siège historique." },
+        { year: "1917", title: "La fondation", text: "Le 16 octobre 1917, Remigio Mosoni reprend l'Antica Ditta Ved. G. Borgatta dans la Via Briona à Domodossola, lançant son commerce de quincaillerie, coutellerie et cordages." },
+        { year: "Via Briona", title: "Le siège historique", text: "La Ferramenta Mosoni est restée au siège historique de la via Briona 35 jusque dans les années 90, devenant une référence pour la quincaillerie, les outils et l'équipement pour le travail et la vie en montagne." },
         { year: "1950", title: "L'activité grandit", text: "Dans les années 50, le magasin a commencé à vendre des articles pour le sport et la vie en montagne, principalement pour le ski, ainsi que des cuisinières à bois, des réchauds à gaz et des poêles, en particulier de la marque historique Zoppas." },
         { year: "1990", title: "La spécialisation", text: "Dans les années 80, le magasin s'est spécialisé dans les articles de chauffage au bois en important des produits de France. Dans les années 90, l'entreprise s'est scindée : Mosoni Sport a déménagé via Giovanni XXIII, tandis que le magasin de quincaillerie, poêles et électroménager a poursuivi son activité via Romita 20, dans des locaux plus grands, où il se trouve encore aujourd'hui." },
         { year: "Aujourd'hui", title: "La quatrième génération", text: "Via Romita 20, la Ferramenta Mosoni Remigio srl est la référence pour Domodossola et sa province : poêles et thermopoêles La Nordica Extraflame et Rizzoli, électroménager encastrable Rex, Electrolux, AEG, Candy et La Germania, outils électriques et manuels Bosch, Makita et Ryobi, articles pour le jardin, la maison et la cuisine, barbecues et petite quincaillerie." },

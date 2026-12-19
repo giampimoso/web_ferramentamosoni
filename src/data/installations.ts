@@ -207,4 +207,16 @@ export const INSTALLATIONS_UI = {
   ),
   visitCtaHours: L("Orari e indicazioni", "Öffnungszeiten & Anfahrt", "Hours & directions", "Horaires et accès"),
   visitCtaCall: L("Chiama", "Anrufen", "Call", "Appeler"),
+  galleryShowAll: L(
+    "Mostra tutte le {count} foto",
+    "Alle {count} Fotos anzeigen",
+    "Show all {count} photos",
+    "Afficher les {count} photos"
+  ),
+  galleryShowLess: L(
+    "Mostra meno foto",
+    "Weniger Fotos anzeigen",
+    "Show fewer photos",
+    "Afficher moins de photos"
+  ),
 };

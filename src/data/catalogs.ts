@@ -383,6 +383,54 @@ export const CAT_GROUPS: CatGroup[] = [
           { label: L("Sistemi fumari e raccordi", "Rauchabzugssysteme & Formteile", "Flue systems & fittings", "Systèmes d'évacuation des fumées"), url: "https://www.demarinissrl.it/prodotti", img: "/images/brands/demarinis-tubo.png" },
         ],
       },
+
+      {
+        slug: "mcz",
+        name: "MCZ",
+        logo: "/images/brands/mcz.png",
+        badge: "order",
+        desc: L(
+          "Stufe a pellet, stufe a legna, camini e sistemi di riscaldamento dal design italiano e ad alta efficienza.",
+          "Pelletöfen, Holzöfen, Kamine und Heizsysteme mit italienischem Design und hoher Effizienz.",
+          "Pellet stoves, wood stoves, fireplaces and high-efficiency Italian heating systems.",
+          "Poêles à granulés, poêles à bois, cheminées et systèmes de chauffage design italiens."
+        ),
+        keywords: "mcz stufe pellet legna camini riscaldamento termostufe",
+        links: [
+          { label: L("Catalogo stufe e camini", "Öfen- & Kaminkatalog", "Stoves & fireplaces catalogue", "Catalogue poêles & cheminées"), url: "https://www.mcz.it/" },
+        ],
+      },
+      {
+        slug: "nobis",
+        name: "Nobis",
+        badge: "order",
+        desc: L(
+          "Stufe a pellet, a legna e ibride di nuova generazione, con braciere autopulente e funzionamento silenzioso.",
+          "Pellet-, Holz- und Hybridöfen der neuen Generation mit selbstreinigender Brennschale.",
+          "Next-generation pellet, wood and hybrid stoves with self-cleaning brazier.",
+          "Poêles à granulés, à bois et hybrides nouvelle génération à brasero autonettoyant."
+        ),
+        keywords: "nobis fire stufe pellet legna ibride camini caldaie",
+        links: [
+          { label: L("Catalogo stufe Nobis Fire", "Nobis Fire Ofenkatalog", "Nobis Fire stoves catalogue", "Catalogue poêles Nobis Fire"), url: "https://www.nobisfire.it/" },
+        ],
+      },
+      {
+        slug: "lacunza",
+        name: "Lacunza",
+        logo: "/images/brands/lacunza.svg",
+        badge: "order",
+        desc: L(
+          "Stufe a legna, inserti, camini e cucine a legna in ghisa e acciaio costruiti in Navarra dal 1965.",
+          "Holzöfen, Kamineinsätze und Holzherde aus Gusseisen und Stahl seit 1965.",
+          "Cast-iron and steel wood stoves, inserts, fireplaces and wood cookers since 1965.",
+          "Poêles à bois, inserts, cheminées et cuisinières à bois en fonte et acier depuis 1965."
+        ),
+        keywords: "lacunza stufe legna camini inserti cucine ghisa",
+        links: [
+          { label: L("Catalogo stufe e cucine a legna", "Holzöfen- & Herdkatalog", "Wood stoves & cookers catalogue", "Catalogue poêles & cuisinières"), url: "https://www.lacunza.net/it/" },
+        ],
+      },
     ],
   },
   {
@@ -604,19 +652,145 @@ export const CAT_GROUPS: CatGroup[] = [
         links: [],
       },
       {
-        slug: "kaufgut",
-        name: "Kaufgut",
-        logo: "/images/brands/kaufgut.svg",
+        slug: "smeg",
+        name: "Smeg",
+        logo: "/images/brands/smeg.svg",
         badge: "order",
         desc: L(
-          "Fornitore grossista specializzato in casalinghi, utensili da cucina, pasticceria, tavola e piccoli elettrodomestici ordinabili in negozio.",
-          "Großhandelslieferant für Haushaltswaren, Küchenutensilien, Backzubehör, Tischkultur und Kleingeräte, im Laden bestellbar.",
-          "Wholesale supplier of housewares, kitchen utensils, bakeware, tableware and small appliances available to order in store.",
-          "Fournisseur grossiste en articles ménagers, ustensiles de cuisine, pâtisserie et arts de la table sur commande en magasin."
+          "Grandi e piccoli elettrodomestici di design Made in Italy: forni, piani cottura, frigoriferi, macchine da caffè e bollitori.",
+          "Groß- und Kleingeräte im italienischen Design: Backöfen, Kochfelder, Kühlschränke, Kaffeemaschinen und Wasserkocher.",
+          "Italian-design major and small appliances: ovens, hobs, fridges, coffee machines and kettles.",
+          "Gros et petit électroménager design Made in Italy : fours, plaques, réfrigérateurs, cafetières et bouilloires."
         ),
-        keywords: "kaufgut fornitore grossista casalinghi cucina pasticceria eva forever bilance",
+        keywords: "smeg elettrodomestici forni frigoriferi piani cottura tostapane bollitori design",
         links: [
-          { label: L("Catalogo casalinghi e cucina", "Haushalts- & Küchenkatalog", "Housewares & kitchen catalogue", "Catalogue cuisine & maison"), url: "https://www.kaufgut.it/it/prodotti" },
+          { label: L("Catalogo elettrodomestici", "Haushaltsgeräte-Katalog", "Appliances catalogue", "Catalogue électroménager"), url: "https://www.smeg.com/it" },
+        ],
+      },
+      {
+        slug: "beko",
+        name: "Beko",
+        logo: "/images/brands/beko.svg",
+        badge: "order",
+        desc: L(
+          "Elettrodomestici affidabili da incasso e libera installazione: lavatrici, asciugatrici, lavastoviglie, frigoriferi e forni.",
+          "Zuverlässige Einbau- und Standgeräte: Waschmaschinen, Trockner, Geschirrspüler, Kühlschränke und Backöfen.",
+          "Reliable built-in and freestanding appliances: washing machines, dryers, dishwashers, fridges and ovens.",
+          "Électroménager encastrable et pose libre : lave-linge, sèche-linge, lave-vaisselle, réfrigérateurs et fours."
+        ),
+        keywords: "beko elettrodomestici lavatrici lavastoviglie frigoriferi asciugatrici forni incasso",
+        links: [
+          { label: L("Catalogo elettrodomestici", "Haushaltsgeräte-Katalog", "Appliances catalogue", "Catalogue électroménager"), url: "https://www.beko.com/it-it" },
+        ],
+      },
+      {
+        slug: "delonghi",
+        name: "De'Longhi",
+        logo: "/images/brands/delonghi.svg",
+        badge: "instore",
+        desc: L(
+          "Macchine da caffè espresso e automatiche, piccoli elettrodomestici da cucina, climatizzatori portatili e deumidificatori.",
+          "Espresso- und Kaffeevollautomaten, Küchenkleingeräte, mobile Klimageräte und Luftentfeuchter.",
+          "Espresso and bean-to-cup coffee machines, kitchen appliances, portable air conditioners and dehumidifiers.",
+          "Machines à café expresso et automatiques, petit électroménager, climatiseurs mobiles et déshumidificateurs."
+        ),
+        keywords: "delonghi de longhi caffe macchine espresso pinguino deumidificatori climatizzatori piccoli elettrodomestici",
+        links: [
+          { label: L("Catalogo caffè e casa", "Kaffee- & Hausgerätekatalog", "Coffee & home catalogue", "Catalogue café & maison"), url: "https://www.delonghi.com/it-it" },
+        ],
+      },
+      {
+        slug: "argo",
+        name: "Argo",
+        logo: "/images/brands/argo.png",
+        badge: "instore",
+        desc: L(
+          "Climatizzatori, deumidificatori, ventilatori e stufette elettriche per il comfort di casa in ogni stagione.",
+          "Klimageräte, Luftentfeuchter, Ventilatoren und Elektroheizgeräte für jede Jahreszeit.",
+          "Air conditioners, dehumidifiers, fans and electric heaters for year-round home comfort.",
+          "Climatiseurs, déshumidificateurs, ventilateurs et chauffages d'appoint pour la maison."
+        ),
+        keywords: "argo argoclima climatizzatori deumidificatori ventilatori stufette elettriche riscaldamento",
+        links: [
+          { label: L("Catalogo clima e comfort", "Klima- & Komfortkatalog", "Climate & comfort catalogue", "Catalogue climatisation & confort"), url: "https://argoclima.com/" },
+        ],
+      },
+      {
+        slug: "ardes",
+        name: "Ardes",
+        badge: "instore",
+        desc: L(
+          "Piccoli elettrodomestici italiani: stufette, ventilatori, piastre, fornetti, bilance e articoli per la casa.",
+          "Italienische Kleingeräte: Heizlüfter, Ventilatoren, Kochplatten, Mini-Backöfen und Haushaltshelfer.",
+          "Italian small appliances: heaters, fans, hotplates, mini ovens, scales and home essentials.",
+          "Petit électroménager italien : chauffages d'appoint, ventilateurs, plaques, mini-fours et maison."
+        ),
+        keywords: "ardes piccoli elettrodomestici stufette ventilatori fornetti piastre casa",
+        links: [
+          { label: L("Catalogo piccoli elettrodomestici", "Kleingeräte-Katalog", "Small appliances catalogue", "Catalogue petit électroménager"), url: "https://www.ardes.it/" },
+        ],
+      },
+      {
+        slug: "reber",
+        name: "Reber",
+        badge: "instore",
+        desc: L(
+          "Macchine italiane per la trasformazione alimentare: spremipomodoro, tritacarne, insaccatrici, affettatrici e sottovuoto.",
+          "Italienische Geräte für die Lebensmittelverarbeitung: Tomatenpassiermaschinen, Fleischwölfe, Wurstfüller und Vakuumierer.",
+          "Italian food-processing machines: tomato pressers, meat mincers, sausage fillers, slicers and vacuum sealers.",
+          "Machines italiennes de préparation alimentaire : presse-tomates, hachoirs, poussoirs, trancheuses et mise sous vide."
+        ),
+        keywords: "reber spremipomodoro tritacarne insaccatrici sottovuoto affettatrici conserve cucina",
+        links: [
+          { label: L("Catalogo trasformazione alimentare", "Lebensmittelgeräte-Katalog", "Food processing catalogue", "Catalogue préparation alimentaire"), url: "https://www.rebersrl.it/" },
+        ],
+      },
+      {
+        slug: "campingaz",
+        name: "Campingaz",
+        logo: "/images/brands/campingaz.svg",
+        badge: "instore",
+        desc: L(
+          "Barbecue a gas, fornelli da campeggio, cartucce e bombole, frigoriferi portatili e accessori per la vita all'aria aperta.",
+          "Gasgrills, Campingkocher, Gaskartuschen, Kühlboxen und Zubehör für Outdoor und Camping.",
+          "Gas barbecues, camping stoves, gas cartridges, cooler boxes and outdoor gear.",
+          "Barbecues à gaz, réchauds de camping, cartouches, glacières et équipements plein air."
+        ),
+        keywords: "campingaz barbecue gas campeggio fornelli cartucce bombole outdoor",
+        links: [
+          { label: L("Catalogo barbecue e campeggio", "Grill- & Campingkatalog", "BBQ & camping catalogue", "Catalogue barbecue & camping"), url: "https://www.campingaz.it/" },
+        ],
+      },
+      {
+        slug: "sanelli",
+        name: "Sanelli",
+        logo: "/images/brands/sanelli.png",
+        badge: "instore",
+        desc: L(
+          "Coltelli professionali da cucina e macelleria realizzati a Premana: linea Premana Professional ergonomica e durevole.",
+          "Professionelle Küchen- und Metzgermesser aus Premana: ergonomische und langlebige Premana-Professional-Linie.",
+          "Professional kitchen and butcher knives made in Premana: ergonomic, durable Premana Professional line.",
+          "Couteaux professionnels de cuisine et boucherie fabriqués à Premana : gamme ergonomique Premana Professional."
+        ),
+        keywords: "sanelli coltelli cucina macelleria premana professional coltelleria",
+        links: [
+          { label: L("Catalogo coltelleria professionale", "Profi-Messerkatalog", "Professional cutlery catalogue", "Catalogue coutellerie professionnelle"), url: "https://www.sanelli.com/" },
+        ],
+      },
+      {
+        slug: "opinel",
+        name: "Opinel",
+        logo: "/images/brands/opinel.svg",
+        badge: "instore",
+        desc: L(
+          "Storici coltelli pieghevoli francesi con manico in legno e anello Virobloc, coltelli da cucina, da funghi e da tavola.",
+          "Traditionelle französische Klappmesser mit Holzgriff und Virobloc-Ring sowie Küchen- und Pilzmesser.",
+          "Iconic French folding knives with wooden handles and Virobloc lock, plus kitchen and mushroom knives.",
+          "Célèbres couteaux pliants français à manche en bois et bague Virobloc, couteaux de cuisine et à champignons."
+        ),
+        keywords: "opinel coltelli pieghevoli legno funghi cucina coltelleria francia",
+        links: [
+          { label: L("Catalogo coltelli Opinel", "Opinel Messerkatalog", "Opinel knives catalogue", "Catalogue couteaux Opinel"), url: "https://www.opinel.com/" },
         ],
       },
       {
@@ -853,90 +1027,6 @@ export const CAT_GROUPS: CatGroup[] = [
         ],
       },
       {
-        slug: "machieraldo",
-        name: "Machieraldo",
-        logo: "/images/brands/machieraldo.png",
-        badge: "order",
-        desc: L(
-          "Oltre 60.000 articoli di ferramenta, utensileria, giardinaggio e casalinghi: cerca online e ordina direttamente tramite noi senza spese di spedizione.",
-          "Über 60.000 Artikel für Eisenwaren, Werkzeug, Garten und Haushalt: online suchen und bequem über uns bestellen.",
-          "Over 60,000 hardware, tool, garden and household items: browse online and order directly through our store.",
-          "Plus de 60 000 articles de quincaillerie, outillage, jardin et maison : cherchez en ligne et commandez via notre magasin."
-        ),
-        keywords: "machieraldo grossista ingrosso ferramenta casalinghi catalogo generale ordine",
-        links: [
-          { label: L("Cerca nell'assortimento online", "Im Online-Sortiment suchen", "Search online assortment", "Chercher dans l'assortiment"), url: "http://www.machieraldo.it/Vetrina/it/assortimento/" },
-          { label: L("Catalogo ferramenta 2025 PDF", "Eisenwaren-Katalog 2025 PDF", "2025 Hardware catalogue PDF", "Catalogue quincaillerie 2025 PDF"), url: "http://www.machieraldo.it/Vetrina/documenti/cataloghi/catalogo-generale-ferramenta-2025.pdf", img: "/images/brands/machieraldo-ferramenta.jpg" },
-          { label: L("Catalogo casalinghi 2025 PDF", "Haushalts-Katalog 2025 PDF", "2025 Household catalogue PDF", "Catalogue maison 2025 PDF"), url: "http://www.machieraldo.it/Vetrina/documenti/cataloghi/catalogo-generale-casalinghi-2025.pdf", img: "/images/brands/machieraldo-casalinghi.jpg" },
-        ],
-      },
-      {
-        slug: "viglietta-guido",
-        name: "Viglietta Guido",
-        logo: "/images/brands/viglietta.webp",
-        badge: "order",
-        desc: L(
-          "Storico distributore italiano di ferramenta, utensileria, serrature, giardinaggio ed edilizia con consegne rapide in negozio.",
-          "Traditionsreicher italienischer Großhändler für Eisenwaren, Werkzeuge, Schlösser, Garten und Bau mit schneller Lieferung.",
-          "Long-established Italian distributor of hardware, tools, locks, gardening and building supplies with fast store delivery.",
-          "Distributeur italien historique en quincaillerie, outillage, serrures, jardin et bâtiment avec livraison rapide en magasin."
-        ),
-        keywords: "viglietta guido grossista ingrosso ferramenta serrature utensili catalogo",
-        links: [
-          { label: L("Cerca prodotti ferramenta", "Eisenwaren-Produkte suchen", "Search hardware products", "Rechercher en quincaillerie"), url: "https://vigliettaguido.com/prodotti-ferramenta" },
-          { label: L("Catalogo generale", "Gesamtkatalog", "General catalogue", "Catalogue général"), url: "https://vigliettaguido.com/prodotti/Catalogo", img: "/images/brands/viglietta-catalogo.jpg" },
-          { label: L("Elenco marchi trattati", "Markenübersicht", "List of brands", "Liste des marques"), url: "https://sfa.viglietta.com/vgl/vetrina/marchi.php", img: "/images/brands/viglietta-marchi.png" },
-        ],
-      },
-      {
-        slug: "fissore-domenico",
-        name: "Fissore Domenico",
-        logo: "/images/brands/fissore.jpg",
-        badge: "order",
-        desc: L(
-          "Grossista di ferramenta, edilizia e giardinaggio: vasto assortimento ordinabile con consegna in negozio.",
-          "Großhändler für Eisenwaren, Bau & Garten: großes Sortiment auf Bestellung mit Lieferung ins Geschäft.",
-          "Hardware, building & garden wholesaler: wide assortment available to order with store delivery.",
-          "Grossiste quincaillerie, bâtiment & jardin : large assortiment disponible sur commande."
-        ),
-        keywords: "fissore grossista ingrosso ferramenta edilizia giardinaggio ordinazione",
-        links: [
-          { label: L("Ferramenta, edilizia e giardinaggio all'ingrosso", "Großhandel Eisenwaren, Bau & Garten", "Hardware, building & garden wholesale", "Gros quincaillerie, bâtiment & jardin"), url: "https://www.fissoredomenico.it/" },
-        ],
-      },
-      {
-        slug: "malfatti-tacchini",
-        name: "Malfatti & Tacchini",
-        logo: "/images/brands/malfatti.jpg",
-        badge: "order",
-        desc: L(
-          "Gruppo specializzato in sicurezza sul lavoro e ferramenta professionale con catalogo online consultabile e ordinabile da noi.",
-          "Spezialist für Arbeitssicherheit und professionelle Eisenwaren mit Online-Katalog, Bestellung über uns.",
-          "Group specialised in work safety and professional hardware with an online catalogue you can order through us.",
-          "Groupe spécialisé en sécurité au travail et quincaillerie professionnelle avec catalogue en ligne commandable via nous."
-        ),
-        keywords: "malfatti tacchini sicurezza dpi antinfortunistica ferramenta catalogo",
-        links: [
-          { label: L("Catalogo online sicurezza e ferramenta", "Online-Katalog Sicherheit & Eisenwaren", "Security & hardware online catalogue", "Catalogue en ligne sécurité & quincaillerie"), url: "https://www.malfattitacchinigroup.it/" },
-        ],
-      },
-      {
-        slug: "vigor",
-        name: "Vigor",
-        logo: "/images/brands/vigor.svg",
-        badge: "order",
-        desc: L(
-          "Vasta gamma di articoli per ferramenta, giardino ed edilizia del gruppo Viglietta Matteo: sfoglia il catalogo e ordina in negozio.",
-          "Große Auswahl an Eisenwaren, Garten- und Bauartikeln der Viglietta-Matteo-Gruppe: Katalog durchstöbern und im Laden bestellen.",
-          "Wide range of hardware, garden and building items from the Viglietta Matteo group: browse the catalogue and order in store.",
-          "Large gamme d'articles de quincaillerie, jardin et bâtiment du groupe Viglietta Matteo : parcourez le catalogue et commandez en magasin."
-        ),
-        keywords: "vigor ferramenta utensili giardino edilizia viglietta catalogo ordinazione",
-        links: [
-          { label: L("Catalogo prodotti Vigor", "Vigor Produktkatalog", "Vigor product catalogue", "Catalogue produits Vigor"), url: "https://www.vigoritalia.it/prodotti.php?m=prodotti" },
-        ],
-      },
-      {
         slug: "friulsider",
         name: "Friulsider",
         logo: "/images/brands/friulsider.png",
@@ -1077,6 +1167,453 @@ export const CAT_GROUPS: CatGroup[] = [
         keywords: "cisa serrature cilindri cilindro europeo sicurezza lucchetti casseforti porte blindate",
         links: [
           { label: L("Catalogo serrature e sicurezza", "Schlösser- & Sicherheitskatalog", "Locks & security catalogue", "Catalogue serrures & sécurité"), url: "https://cisa.com/it/prodotti/" },
+        ],
+      },
+      {
+        slug: "knipex",
+        name: "Knipex",
+        logo: "/images/brands/knipex.svg",
+        badge: "instore",
+        desc: L(
+          "Pinze, tronchesi, pappagalli Cobra e utensili professionali tedeschi di altissima precisione.",
+          "Zangen, Seitenschneider, Cobra-Wasserpumpenzangen und präzise deutsche Profi-Werkzeuge.",
+          "Pliers, cutters, Cobra water pump pliers and precision German professional hand tools.",
+          "Pinces, pinces coupantes, pinces Cobra et outillage à main professionnel allemand."
+        ),
+        keywords: "knipex pinze tronchesi cobra pappagallo utensili elettricisti meccanici",
+        links: [
+          { label: L("Catalogo pinze e utensili", "Zangen- & Werkzeugkatalog", "Pliers & tools catalogue", "Catalogue pinces & outils"), url: "https://www.knipex.com/it-it" },
+        ],
+      },
+      {
+        slug: "stabila",
+        name: "Stabila",
+        logo: "/images/brands/stabila.svg",
+        badge: "instore",
+        desc: L(
+          "Livelle a bolla professionali, livelle laser, metri e strumenti di misura di precisione per edilizia e artigiani.",
+          "Profi-Wasserwaagen, Laser, Maßbänder und präzise Messwerkzeuge für Bau und Handwerk.",
+          "Professional spirit levels, laser levels, tape measures and precision measuring tools.",
+          "Niveaux à bulle professionnels, lasers, mètres et instruments de mesure de précision."
+        ),
+        keywords: "stabila livelle bolla laser misura metri edilizia cantiere",
+        links: [
+          { label: L("Catalogo strumenti di misura", "Messwerkzeug-Katalog", "Measuring tools catalogue", "Catalogue instruments de mesure"), url: "https://www.stabila.com/it/" },
+        ],
+      },
+      {
+        slug: "telwin",
+        name: "Telwin",
+        logo: "/images/brands/telwin.png",
+        badge: "order",
+        desc: L(
+          "Saldatrici inverter MMA, MIG-MAG e TIG, sistemi di taglio al plasma, caricabatterie e avviatori professionali.",
+          "Inverter-Schweißgeräte (MMA, MIG-MAG, TIG), Plasmaschneider, Batterieladegeräte und Starter.",
+          "Inverter MMA, MIG-MAG and TIG welders, plasma cutters, battery chargers and jump starters.",
+          "Postes à souder inverter MMA, MIG-MAG et TIG, découpeurs plasma, chargeurs et boosters."
+        ),
+        keywords: "telwin saldatrici inverter tig mig caricabatterie avviatori officina",
+        links: [
+          { label: L("Catalogo saldatura e ricarica", "Schweiß- & Ladetechnik-Katalog", "Welding & charging catalogue", "Catalogue soudage & charge"), url: "https://www.telwin.com/it/" },
+        ],
+      },
+      {
+        slug: "krino",
+        name: "Krino",
+        logo: "/images/brands/krino.png",
+        badge: "instore",
+        desc: L(
+          "Punte da trapano per metallo, legno e muro, maschi, filiere, frese a tazza e utensili da taglio italiani.",
+          "Bohrer für Metall, Holz und Stein, Gewindebohrer, Schneideisen, Lochsägen und Schneidwerkzeuge.",
+          "Drill bits for metal, wood and masonry, taps, dies, hole saws and Italian cutting tools.",
+          "Forets métal, bois et béton, tarauds, filières, scies trépans et outils de coupe."
+        ),
+        keywords: "krino punte trapano metallo legno muro maschi filiere frese taglio",
+        links: [
+          { label: L("Catalogo utensili da taglio", "Schneidwerkzeug-Katalog", "Cutting tools catalogue", "Catalogue outils de coupe"), url: "https://www.krino.it/" },
+        ],
+      },
+      {
+        slug: "facal-scale",
+        name: "Facal Scale",
+        logo: "/images/brands/facal-scale.png",
+        badge: "order",
+        desc: L(
+          "Scale in alluminio domestiche e professionali, scale trasformabili, telescopiche e trabattelli Made in Italy.",
+          "Haushalts- und Profi-Aluleitern, Mehrzweck- und Teleskopleitern sowie Fahrgerüste Made in Italy.",
+          "Domestic and professional aluminium ladders, multi-purpose and telescopic ladders, and scaffold towers.",
+          "Échelles aluminium domestiques et pro, échelles transformables, télescopiques et échafaudages."
+        ),
+        keywords: "facal scale alluminio trabattelli ponteggi sgabelli telescopiche",
+        links: [
+          { label: L("Catalogo scale e trabattelli", "Leitern- & Gerüstkatalog", "Ladders & towers catalogue", "Catalogue échelles & échafaudages"), url: "https://www.facalscale.it/" },
+        ],
+      },
+      {
+        slug: "silca",
+        name: "Silca",
+        badge: "instore",
+        desc: L(
+          "Leader mondiale nelle chiavi grezze, duplicazione chiavi casa, auto e moto, transponder e radiocomandi.",
+          "Weltmarktführer für Schlüsselrohlinge, Haus-, Auto- und Motorradschlüssel, Transponder und Fernbedienungen.",
+          "Global leader in key blanks, home, car and motorcycle key duplication, transponders and remotes.",
+          "Leader mondial des ébauches de clés, reproduction de clés maison, auto et moto et télécommandes."
+        ),
+        keywords: "silca chiavi duplicazione chiavi auto moto radiocomandi transponder",
+        links: [
+          { label: L("Catalogo chiavi e soluzioni", "Schlüssel- & Systemkatalog", "Keys & solutions catalogue", "Catalogue clés & solutions"), url: "https://www.silca.it/" },
+        ],
+      },
+      {
+        slug: "viro",
+        name: "Viro",
+        logo: "/images/brands/viro.png",
+        badge: "instore",
+        desc: L(
+          "Lucchetti corazzati, catene cementate, serrature elettriche e meccaniche, cilindri e casseforti Made in Italy.",
+          "Panzer-Vorhängeschlösser, gehärtete Ketten, Elektro- und Mechanikschlösser, Zylinder und Tresore.",
+          "Armoured padlocks, hardened chains, electric and mechanical locks, cylinders and safes.",
+          "Cadenas blindés, chaînes cémentées, serrures électriques et mécaniques, cylindres et coffres."
+        ),
+        keywords: "viro lucchetti catene serrature elettriche cilindri casseforti sicurezza",
+        links: [
+          { label: L("Catalogo lucchetti e serrature", "Schlösser- & Sicherheitskatalog", "Padlocks & locks catalogue", "Catalogue cadenas & serrures"), url: "https://www.viro.it/" },
+        ],
+      },
+      {
+        slug: "mottura",
+        name: "Mottura",
+        logo: "/images/brands/mottura.png",
+        badge: "instore",
+        desc: L(
+          "Serrature di sicurezza per porte blindate, cilindri europei Champions ad alta sicurezza e casseforti.",
+          "Sicherheitsschlösser für Panzer- und Haustüren, Champions-Sicherheitszylinder und Tresore.",
+          "High-security armoured door locks, Champions European security cylinders and safes.",
+          "Serrures haute sécurité pour portes blindées, cylindres européens Champions et coffres-forts."
+        ),
+        keywords: "mottura serrature porte blindate cilindri champions sicurezza casseforti",
+        links: [
+          { label: L("Catalogo serrature e cilindri", "Schlösser- & Zylinderkatalog", "Locks & cylinders catalogue", "Catalogue serrures & cylindres"), url: "https://www.mottura.it/" },
+        ],
+      },
+      {
+        slug: "x-lira",
+        name: "X-Lira",
+        logo: "/images/brands/x-lira.png",
+        badge: "instore",
+        desc: L(
+          "Sifoni salvaspazio, pilette Basket, scarichi e ricambi idraulici per lavelli da cucina e bagno (Lira, dal 1925).",
+          "Raumsparsiphons, Ablaufventile und Sanitär-Ersatzteile für Küche und Bad (Lira, seit 1925).",
+          "Space-saving traps, basket strainers and plumbing spare parts for kitchen sinks and bathrooms (Lira).",
+          "Siphons gain de place, bondes et pièces sanitaires pour éviers de cuisine et salle de bain (Lira)."
+        ),
+        keywords: "x-lira xlira lira sifoni pilette scarichi lavello idraulica ricambi cucina bagno",
+        links: [
+          { label: L("Catalogo sifoni e pilette", "Siphon- & Ablaufkatalog", "Traps & strainers catalogue", "Catalogue siphons & bondes"), url: "https://www.lira.com/index.php/it/" },
+        ],
+      },
+      {
+        slug: "vinavil",
+        name: "Vinavil",
+        logo: "/images/brands/vinavil.png",
+        badge: "instore",
+        desc: L(
+          "Storiche colle viniliche e adesivi per legno, carta, edilizia, fai-da-te e falegnameria.",
+          "Traditionelle Weißleime und Klebstoffe für Holz, Papier, Bau, Heimwerken und Schreinerei.",
+          "Iconic PVA glues and adhesives for wood, paper, construction, DIY and woodworking.",
+          "Colles vinyliques historiques et adhésifs pour bois, papier, bâtiment, bricolage et menuiserie."
+        ),
+        keywords: "vinavil colla vinilica adesivi legno falegnameria bricolage",
+        links: [
+          { label: L("Catalogo colle e adesivi", "Klebstoff-Katalog", "Glues & adhesives catalogue", "Catalogue colles & adhésifs"), url: "https://www.vinavil.com/" },
+        ],
+      },
+      {
+        slug: "duracell",
+        name: "Duracell",
+        logo: "/images/brands/duracell.svg",
+        badge: "instore",
+        desc: L(
+          "Pile alcaline, batterie a bottone al litio, batterie speciali per radiocomandi, torce e dispositivi di casa.",
+          "Alkaline-Batterien, Lithium-Knopfzellen und Spezialbatterien für Fernbedienungen, Lampen und Haushalt.",
+          "Alkaline batteries, lithium coin cells and specialty batteries for remotes, torches and home devices.",
+          "Piles alcalines, piles boutons lithium et piles spéciales pour télécommandes et appareils."
+        ),
+        keywords: "duracell pile batterie stilo ministilo bottone litio radiocomandi",
+        links: [
+          { label: L("Gamma pile e batterie", "Batterie-Sortiment", "Batteries range", "Gamme piles & batteries"), url: "https://www.duracell.it/" },
+        ],
+      },
+      {
+        slug: "claber",
+        name: "Claber",
+        badge: "instore",
+        desc: L(
+          "Sistemi completi per l'irrigazione di giardini, orti e terrazzi: raccordi, tubi, avvolgitubo, irrigatori e centraline.",
+          "Komplette Bewässerungssysteme für Garten, Gemüsegarten und Terrasse: Kupplungen, Schläuche, Regner und Zeitschaltuhren.",
+          "Complete irrigation systems for gardens, vegetable plots and terraces: couplings, hoses, reels and timers.",
+          "Systèmes d'arrosage complets pour jardins, potagers et terrasses : raccords, tuyaux, dévidoirs et programmateurs."
+        ),
+        keywords: "claber irrigazione giardino orto raccordi tubi avvolgitubo centraline goccia",
+        links: [
+          { label: L("Catalogo irrigazione giardino", "Gartenbewässerungs-Katalog", "Garden irrigation catalogue", "Catalogue arrosage jardin"), url: "https://www.claber.com/it/" },
+        ],
+      },
+      {
+        slug: "ipierre",
+        name: "Ipierre",
+        logo: "/images/brands/ipierre.png",
+        badge: "instore",
+        desc: L(
+          "Raccordi, lance, irrigatori, tubi e accessori per il giardinaggio e l'irrigazione Made in Italy.",
+          "Kupplungen, Spritzdüsen, Regner, Schläuche und Gartenzubehör Made in Italy.",
+          "Made-in-Italy fittings, spray nozzles, sprinklers, hoses and garden watering accessories.",
+          "Raccords, lances, arroseurs, tuyaux et accessoires d'arrosage Made in Italy."
+        ),
+        keywords: "ipierre irrigazione giardino raccordi lance tubi acqua",
+        links: [
+          { label: L("Catalogo giardino e irrigazione", "Garten- & Bewässerungskatalog", "Garden & watering catalogue", "Catalogue jardin & arrosage"), url: "https://ipierre.eu/" },
+        ],
+      },
+      {
+        slug: "felco",
+        name: "Felco",
+        badge: "instore",
+        desc: L(
+          "Forbici da potatura svizzere, troncarami, segacci e ricambi originali per viticoltura, frutteto e giardino.",
+          "Schweizer Baumscheren, Astscheren, Klappsägen und Original-Ersatzteile für Garten und Weinbau.",
+          "Swiss pruning shears, loppers, folding saws and genuine spare parts for vineyards and gardens.",
+          "Sécateurs suisses, ébrancheurs, scies et pièces détachées d'origine pour jardin et viticulture."
+        ),
+        keywords: "felco forbici potatura troncarami segacci giardino ricambi svizzera",
+        links: [
+          { label: L("Catalogo potatura Felco", "Felco Schnittwerkzeug-Katalog", "Felco pruning catalogue", "Catalogue taille Felco"), url: "https://eu.felco.com/it" },
+        ],
+      },
+      {
+        slug: "falci",
+        name: "Falci",
+        logo: "/images/brands/falci.png",
+        badge: "instore",
+        desc: L(
+          "Attrezzi agricoli, falci, zappe, badili, rastrelli e utensili da giardino e cantiere forgiati in Italia.",
+          "Landwirtschafts- und Gartengeräte: Sensen, Hacken, Schaufeln, Rechen und Bauwerkzeuge aus Italien.",
+          "Italian-made agricultural and garden tools: scythes, hoes, shovels, rakes and construction tools.",
+          "Outils agricoles et de jardin fabriqués en Italie : faux, houes, pelles, râteaux et outils de chantier."
+        ),
+        keywords: "falci attrezzi agricoli giardinaggio zappe badili rastrelli fienagione",
+        links: [
+          { label: L("Catalogo agricoltura e giardino", "Landwirtschafts- & Gartenkatalog", "Agriculture & garden catalogue", "Catalogue agriculture & jardin"), url: "https://www.falcitools.com/" },
+        ],
+      },
+      {
+        slug: "rinaldi",
+        name: "Rinaldi",
+        logo: "/images/brands/rinaldi.png",
+        badge: "instore",
+        desc: L(
+          "Asce, accette, scuri, roncole, mazze e attrezzi agricoli ed edili forgiati a mano in Italia da oltre 200 anni.",
+          "Äxte, Beile, Hippen, Vorschlaghämmer sowie Land- und Bauwerkzeuge, seit über 200 Jahren in Italien geschmiedet.",
+          "Axes, hatchets, billhooks, sledges and agricultural/building tools hand-forged in Italy for over 200 years.",
+          "Haches, hachettes, serpes, masses et outils agricoles et de chantier forgés en Italie depuis plus de 200 ans."
+        ),
+        keywords: "rinaldi br rinaldi asce accette scuri roncole mazze legna forgiato",
+        links: [
+          { label: L("Catalogo attrezzi forgiati", "Geschmiedete Werkzeuge", "Forged tools catalogue", "Catalogue outils forgés"), url: "https://www.br-rinaldi.it/" },
+        ],
+      },
+      {
+        slug: "mass",
+        name: "Mass",
+        logo: "/images/brands/mass.svg",
+        badge: "instore",
+        desc: L(
+          "Utensili da cantiere, attrezzature per muratori, tirafili, cazzuole, squadre e ferramenta professionale italiana.",
+          "Baustellenwerkzeuge, Maurerbedarf, Drahtspanner, Kellen, Winkel und italienische Eisenwaren.",
+          "Construction tools, masonry gear, wire tensioners, trowels, squares and Italian hardware.",
+          "Outils de chantier, outillage de maçonnerie, tendeurs, truelles, équerres et quincaillerie."
+        ),
+        keywords: "mass cantiere edilizia muratori cazzuole tirafili spatole ferramenta",
+        links: [
+          { label: L("Catalogo utensili da cantiere", "Baustellenwerkzeug-Katalog", "Construction tools catalogue", "Catalogue outils de chantier"), url: "https://masssrl.it/" },
+        ],
+      },
+      {
+        slug: "camp",
+        name: "C.A.M.P. (Premana)",
+        badge: "order",
+        desc: L(
+          "Dispositivi anticaduta e sicurezza per lavoro in quota (C.A.M.P. Safety) e attrezzatura tecnica da montagna da Premana.",
+          "Absturzsicherung und PSA für Höhenarbeiten (C.A.M.P. Safety) sowie Bergsportausrüstung aus Premana.",
+          "Fall-protection PPE for work at height (C.A.M.P. Safety) and technical mountain gear from Premana.",
+          "EPI antichute pour travaux en hauteur (C.A.M.P. Safety) et équipement technique de montagne de Premana."
+        ),
+        keywords: "camp premana lavoro in quota anticaduta imbracature moschettoni caschi dpi sicurezza montagna",
+        links: [
+          { label: L("Catalogo lavoro in quota e montagna", "Höhensicherung & Bergsport", "Work at height & mountain", "Travail en hauteur & montagne"), url: "https://www.camp.it/" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "grossisti",
+    title: L(
+      "Grossisti e distributori",
+      "Großhändler und Distributoren",
+      "Wholesalers and distributors",
+      "Grossistes et distributeurs"
+    ),
+    intro: L(
+      "Cataloghi generali dei nostri principali grossisti di ferramenta, utensileria professionale, giardinaggio e casalinghi: se cerchi un articolo specifico, lo ordiniamo per te.",
+      "Gesamtkataloge unserer wichtigsten Großhändler für Eisenwaren, Profi-Werkzeuge, Garten und Haushalt: Gesuchte Artikel bestellen wir gerne für Sie.",
+      "General catalogues from our main hardware, professional tool, garden and homeware wholesalers: if you need a specific item, we can order it for you.",
+      "Catalogues généraux de nos principaux grossistes en quincaillerie, outillage pro, jardin et maison : nous commandons sur demande l'article qu'il vous faut."
+    ),
+    brands: [
+      {
+        slug: "machieraldo",
+        name: "Machieraldo",
+        logo: "/images/brands/machieraldo.png",
+        badge: "order",
+        desc: L(
+          "Oltre 60.000 articoli di ferramenta, utensileria, giardinaggio e casalinghi: cerca online e ordina direttamente tramite noi senza spese di spedizione.",
+          "Über 60.000 Artikel für Eisenwaren, Werkzeug, Garten und Haushalt: online suchen und bequem über uns bestellen.",
+          "Over 60,000 hardware, tool, garden and household items: browse online and order directly through our store.",
+          "Plus de 60 000 articles de quincaillerie, outillage, jardin et maison : cherchez en ligne et commandez via notre magasin."
+        ),
+        keywords: "machieraldo grossista ingrosso ferramenta casalinghi catalogo generale ordine",
+        links: [
+          { label: L("Cerca nell'assortimento online", "Im Online-Sortiment suchen", "Search online assortment", "Chercher dans l'assortiment"), url: "http://www.machieraldo.it/Vetrina/it/assortimento/" },
+          { label: L("Catalogo ferramenta 2025 PDF", "Eisenwaren-Katalog 2025 PDF", "2025 Hardware catalogue PDF", "Catalogue quincaillerie 2025 PDF"), url: "http://www.machieraldo.it/Vetrina/documenti/cataloghi/catalogo-generale-ferramenta-2025.pdf", img: "/images/brands/machieraldo-ferramenta.jpg" },
+          { label: L("Catalogo casalinghi 2025 PDF", "Haushalts-Katalog 2025 PDF", "2025 Household catalogue PDF", "Catalogue maison 2025 PDF"), url: "http://www.machieraldo.it/Vetrina/documenti/cataloghi/catalogo-generale-casalinghi-2025.pdf", img: "/images/brands/machieraldo-casalinghi.jpg" },
+        ],
+      },
+      {
+        slug: "viglietta-guido",
+        name: "Viglietta Guido",
+        logo: "/images/brands/viglietta.webp",
+        badge: "order",
+        desc: L(
+          "Storico distributore italiano di ferramenta, utensileria, serrature, giardinaggio ed edilizia con consegne rapide in negozio.",
+          "Traditionsreicher italienischer Großhändler für Eisenwaren, Werkzeuge, Schlösser, Garten und Bau mit schneller Lieferung.",
+          "Long-established Italian distributor of hardware, tools, locks, gardening and building supplies with fast store delivery.",
+          "Distributeur italien historique en quincaillerie, outillage, serrures, jardin et bâtiment avec livraison rapide en magasin."
+        ),
+        keywords: "viglietta guido grossista ingrosso ferramenta serrature utensili catalogo",
+        links: [
+          { label: L("Cerca prodotti ferramenta", "Eisenwaren-Produkte suchen", "Search hardware products", "Rechercher en quincaillerie"), url: "https://vigliettaguido.com/prodotti-ferramenta" },
+          { label: L("Catalogo generale", "Gesamtkatalog", "General catalogue", "Catalogue général"), url: "https://vigliettaguido.com/prodotti/Catalogo", img: "/images/brands/viglietta-catalogo.jpg" },
+          { label: L("Elenco marchi trattati", "Markenübersicht", "List of brands", "Liste des marques"), url: "https://sfa.viglietta.com/vgl/vetrina/marchi.php", img: "/images/brands/viglietta-marchi.png" },
+        ],
+      },
+      {
+        slug: "fissore-domenico",
+        name: "Fissore Domenico",
+        logo: "/images/brands/fissore.jpg",
+        badge: "order",
+        desc: L(
+          "Grossista di ferramenta, edilizia e giardinaggio: vasto assortimento ordinabile con consegna in negozio.",
+          "Großhändler für Eisenwaren, Bau & Garten: großes Sortiment auf Bestellung mit Lieferung ins Geschäft.",
+          "Hardware, building & garden wholesaler: wide assortment available to order with store delivery.",
+          "Grossiste quincaillerie, bâtiment & jardin : large assortiment disponible sur commande."
+        ),
+        keywords: "fissore grossista ingrosso ferramenta edilizia giardinaggio ordinazione",
+        links: [
+          { label: L("Ferramenta, edilizia e giardinaggio all'ingrosso", "Großhandel Eisenwaren, Bau & Garten", "Hardware, building & garden wholesale", "Gros quincaillerie, bâtiment & jardin"), url: "https://www.fissoredomenico.it/" },
+        ],
+      },
+      {
+        slug: "malfatti-tacchini",
+        name: "Malfatti & Tacchini",
+        logo: "/images/brands/malfatti.jpg",
+        badge: "order",
+        desc: L(
+          "Gruppo specializzato in sicurezza sul lavoro e ferramenta professionale con catalogo online consultabile e ordinabile da noi.",
+          "Spezialist für Arbeitssicherheit und professionelle Eisenwaren mit Online-Katalog, Bestellung über uns.",
+          "Group specialised in work safety and professional hardware with an online catalogue you can order through us.",
+          "Groupe spécialisé en sécurité au travail et quincaillerie professionnelle avec catalogue en ligne commandable via nous."
+        ),
+        keywords: "malfatti tacchini sicurezza dpi antinfortunistica ferramenta catalogo",
+        links: [
+          { label: L("Catalogo online sicurezza e ferramenta", "Online-Katalog Sicherheit & Eisenwaren", "Security & hardware online catalogue", "Catalogue en ligne sécurité & quincaillerie"), url: "https://www.malfattitacchinigroup.it/" },
+        ],
+      },
+      {
+        slug: "vigor",
+        name: "Vigor",
+        logo: "/images/brands/vigor.svg",
+        badge: "order",
+        desc: L(
+          "Vasta gamma di articoli per ferramenta, giardino ed edilizia del gruppo Viglietta Matteo: sfoglia il catalogo e ordina in negozio.",
+          "Große Auswahl an Eisenwaren, Garten- und Bauartikeln der Viglietta-Matteo-Gruppe: Katalog durchstöbern und im Laden bestellen.",
+          "Wide range of hardware, garden and building items from the Viglietta Matteo group: browse the catalogue and order in store.",
+          "Large gamme d'articles de quincaillerie, jardin et bâtiment du groupe Viglietta Matteo : parcourez le catalogue et commandez en magasin."
+        ),
+        keywords: "vigor ferramenta utensili giardino edilizia viglietta catalogo ordinazione",
+        links: [
+          { label: L("Catalogo prodotti Vigor", "Vigor Produktkatalog", "Vigor product catalogue", "Catalogue produits Vigor"), url: "https://www.vigoritalia.it/prodotti.php?m=prodotti" },
+        ],
+      },
+      {
+        slug: "kaufgut",
+        name: "Kaufgut",
+        logo: "/images/brands/kaufgut.svg",
+        badge: "order",
+        desc: L(
+          "Fornitore grossista specializzato in casalinghi, utensili da cucina, pasticceria, tavola e piccoli elettrodomestici ordinabili in negozio.",
+          "Großhandelslieferant für Haushaltswaren, Küchenutensilien, Backzubehör, Tischkultur und Kleingeräte, im Laden bestellbar.",
+          "Wholesale supplier of housewares, kitchen utensils, bakeware, tableware and small appliances available to order in store.",
+          "Fournisseur grossiste en articles ménagers, ustensiles de cuisine, pâtisserie et arts de la table sur commande en magasin."
+        ),
+        keywords: "kaufgut fornitore grossista casalinghi cucina pasticceria eva forever bilance",
+        links: [
+          { label: L("Catalogo casalinghi e cucina", "Haushalts- & Küchenkatalog", "Housewares & kitchen catalogue", "Catalogue cuisine & maison"), url: "https://www.kaufgut.it/it/prodotti" },
+        ],
+      },
+      {
+        slug: "maniver",
+        name: "Maniver",
+        badge: "order",
+        desc: L(
+          "Distributore di articoli per giardinaggio, ferramenta, cordami, reti, teli e fai-da-te (Comignago, NO).",
+          "Großhändler für Gartenbedarf, Eisenwaren, Seile, Netze, Planen und Heimwerkerartikel.",
+          "Distributor of gardening supplies, hardware, ropes, nets, tarps and DIY products.",
+          "Distributeur d'articles de jardinage, quincaillerie, cordages, filets, bâches et bricolage."
+        ),
+        keywords: "maniver grossista giardinaggio ferramenta cordami reti teli comignago",
+        links: [
+          { label: L("Catalogo giardinaggio e ferramenta", "Garten- & Eisenwarenkatalog", "Garden & hardware catalogue", "Catalogue jardin & quincaillerie"), url: "https://maniver.it/" },
+        ],
+      },
+      {
+        slug: "sicutool",
+        name: "Sicutool",
+        logo: "/images/brands/sicutool.png",
+        badge: "order",
+        desc: L(
+          "Grande catalogo di utensileria professionale per officina, meccanica, industria e artigiani.",
+          "Umfangreicher Katalog für Profi-Werkzeuge in Werkstatt, Mechanik, Industrie und Handwerk.",
+          "Extensive catalogue of professional tools for workshops, mechanics, industry and trades.",
+          "Grand catalogue d'outillage professionnel pour atelier, mécanique, industrie et artisans."
+        ),
+        keywords: "sicutool grossista utensileria professionale officina meccanica industria catalogo",
+        links: [
+          { label: L("Catalogo utensili Sicutool", "Sicutool Werkzeugkatalog", "Sicutool tools catalogue", "Catalogue outils Sicutool"), url: "https://www.sicutool.it/it-it/Catalogo" },
+        ],
+      },
+      {
+        slug: "abc-tools",
+        name: "ABC Tools",
+        badge: "order",
+        desc: L(
+          "Catalogo utensileria professionale, strumenti di misura, officina e ferramenta tecnica per professionisti.",
+          "Katalog für Profi-Werkzeuge, Messtechnik, Werkstattbedarf und technische Eisenwaren.",
+          "Professional tools, measuring instruments, workshop supplies and technical hardware catalogue.",
+          "Catalogue d'outillage professionnel, mesure, atelier et quincaillerie technique."
+        ),
+        keywords: "abc tools grossista utensileria professionale officina misura ferramenta tecnica",
+        links: [
+          { label: L("Catalogo utensili ABC Tools", "ABC Tools Werkzeugkatalog", "ABC Tools catalogue", "Catalogue ABC Tools"), url: "https://www.abctools.it/it/prodotti.html" },
         ],
       },
     ],
