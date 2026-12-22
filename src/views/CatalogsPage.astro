@@ -1,4 +1,5 @@
 ---
+import { getCollection } from "astro:content";
 import { getUi, type Lang } from "../i18n/ui";
 import { brandHref, href, leCreusetHref, productHref } from "../i18n/utils";
 import Icon from "../components/Icon.astro";
@@ -16,6 +17,7 @@ const { lang } = Astro.props;
 const s = getUi(lang);
 const ui = CATALOG_UI.hub;
 
+const visibleProductIds = new Set((await getCollection("products")).map((p) => p.id));
 const activeBrands = ALL_BRANDS.filter((b) => !b.discontinued);
 const origin = Astro.site ?? Astro.url;
 const pageUrl = new URL(href(lang, "cataloghi"), origin).toString();
@@ -172,10 +174,13 @@ const faqSchema = {
           {g.brands.map((b, bi) => {
             const searchBlob = `${b.name} ${b.desc[lang]} ${b.keywords} ${g.title[lang]}`.toLowerCase();
             const internalHref = b.internalLink?.productId
-              ? productHref(lang, b.internalLink.productId)
+              ? (visibleProductIds.has(b.internalLink.productId) ? productHref(lang, b.internalLink.productId) : null)
               : b.internalLink?.route
                 ? href(lang, b.internalLink.route)
                 : null;
+            const visibleBrandProducts = (b.products || []).filter(
+              (p) => !p.productId || visibleProductIds.has(p.productId)
+            );
 
             /* 1) Marchio a fine vita (es. Le Creuset): opacità ridotta + simbolo info → articolo */
             if (b.discontinued) {
@@ -202,7 +207,7 @@ const faqSchema = {
             }
 
             /* 2) Marchio con più link, prodotti, o pagina dedicata → menu a tendina <details> */
-            if (b.links.length > 1 || b.products || b.deep || internalHref) {
+            if (b.links.length > 1 || visibleBrandProducts.length > 0 || b.deep || internalHref) {
               return (
                 <details
                   class={`cat-group reveal${b.secondary ? " cat-group-secondary" : ""}`}
@@ -244,9 +249,9 @@ const faqSchema = {
                       </div>
                     )}
 
-                    {b.products && b.products.length > 0 && (
+                    {visibleBrandProducts.length > 0 && (
                       <div class="cat-products">
-                        {b.products.map((p) => {
+                        {visibleBrandProducts.map((p) => {
                           const pHref = p.productId ? productHref(lang, p.productId) : (p.url ?? "#");
                           const isExternal = !p.productId;
                           return (

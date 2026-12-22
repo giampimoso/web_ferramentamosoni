@@ -13,7 +13,8 @@
       },
       "cat": "giardino",
       "tag": "bestseller",
-      "id": "ambrogio-twenty-zr-evo"
+      "id": "ambrogio-twenty-zr-evo",
+      "hidden": true
     },
     {
       "oldPrice": 1299,
@@ -28,7 +29,8 @@
       },
       "cat": "giardino",
       "tag": "new",
-      "id": "ambrogio-zeta-r-vision"
+      "id": "ambrogio-zeta-r-vision",
+      "hidden": true
     },
     {
       "id": "ambrogio-l60-elite",
@@ -42,7 +44,8 @@
         "de": "Mähroboter ohne Begrenzungsdraht, ideal für kleine Gärten.",
         "en": "Boundary-wire-free robotic mower, ideal for small gardens.",
         "fr": "Robot tondeuse sans fil périphérique, idéal pour les petits jardins."
-      }
+      },
+      "hidden": true
     },
     {
       "id": "ambrogio-l60-elite-s-plus",
@@ -56,7 +59,8 @@
         "de": "Verstärkte Version des L60, für Flächen bis 400 m².",
         "en": "Boosted version of the L60, for areas up to 400 m².",
         "fr": "Version renforcée du L60, pour des surfaces jusqu'à 400 m²."
-      }
+      },
+      "hidden": true
     },
     {
       "id": "karcher-k3",
@@ -70,7 +74,8 @@
         "de": "Hochdruckreiniger für Haus, Auto und Garten.",
         "en": "High-pressure washer for home, car and garden.",
         "fr": "Nettoyeur haute pression pour la maison, la voiture et le jardin."
-      }
+      },
+      "hidden": true
     },
     {
       "id": "giacca-delta-plus-nera",
@@ -84,7 +89,8 @@
         "de": "Robuste und bequeme Arbeitsjacke.",
         "en": "Durable and comfortable work jacket.",
         "fr": "Veste de travail résistante et confortable."
-      }
+      },
+      "hidden": true
     },
     {
       "id": "giacca-delta-plus-nera-gialla",
@@ -98,7 +104,8 @@
         "de": "Zweifarbige Arbeitsjacke mit teilweiser Warnwirkung.",
         "en": "Two-tone work jacket with partial high visibility.",
         "fr": "Veste de travail bicolore à visibilité partielle."
-      }
+      },
+      "hidden": true
     },
     {
       "id": "giacca-delta-plus-catarifrangente",
@@ -112,7 +119,8 @@
         "de": "Zertifizierte Warnjacke für sicheres Arbeiten.",
         "en": "Certified high-visibility jacket for safe working.",
         "fr": "Haute visibilité certifiée pour travailler en sécurité."
-      }
+      },
+      "hidden": true
     },
     {
       "id": "scarpa-vega",
@@ -126,7 +134,8 @@
         "de": "Leichter, atmungsaktiver Sicherheitsschuh.",
         "en": "Lightweight, breathable safety shoe.",
         "fr": "Chaussure de sécurité légère et respirante."
-      }
+      },
+      "hidden": true
     },
     {
       "id": "set-padelle-mirtillo",
@@ -140,7 +149,8 @@
         "de": "Zwei antihaftbeschichtete Pfannen in Profiqualität.",
         "en": "A pair of professional-quality non-stick pans.",
         "fr": "Paire de poêles antiadhésives de qualité professionnelle."
-      }
+      },
+      "hidden": true
     },
     {
       "id": "novecento-paint-pavimenti",
@@ -154,7 +164,8 @@
         "de": "Hochbelastbarer Lack für Böden und Flächen.",
         "en": "High-resistance paint for floors and surfaces.",
         "fr": "Émail pour sols et revêtements, haute résistance."
-      }
+      },
+      "hidden": true
     },
     {
       "id": "guanti-wileda-sensitive",
@@ -168,7 +179,8 @@
         "de": "12 Paar Spülhandschuhe im Multipack.",
         "en": "12 pairs of dishwashing gloves, multipack.",
         "fr": "Lot de 12 paires de gants de vaisselle."
-      }
+      },
+      "hidden": true
     },
     {
       "id": "friggitrice-ad-aria-friggisana-infinity-win",
@@ -180,7 +192,8 @@
       "desc": {
         "it": "Friggitrice ad aria. Display digitale touch. 10 programmi preimpostati. Finestra e luce interna. Capacità 8L. Potenza 1700W."
       },
-      "featured": true
+      "featured": true,
+      "hidden": true
     },
     {
       "id": "friggitrice-ad-aria-friggisana-infinity-8l",
@@ -192,7 +205,8 @@
       "desc": {
         "it": "Friggitrice ad aria. Display digitale touch. 10 programmi preimpostati. Capacità 8L. Potenza 1700W."
       },
-      "featured": true
+      "featured": true,
+      "hidden": true
     }
   ]
 }

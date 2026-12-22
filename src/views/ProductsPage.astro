@@ -63,25 +63,29 @@ const listSchema = {
       <Icon name="info" size={20} />
       <p>{s.productsPage.showcase} <a href={href(lang, "cataloghi")}><strong>{s.productsPage.showcaseCta}</strong></a></p>
     </div>
-    <div class="product-toolbar">
-      <input
-        type="search"
-        id="products-search"
-        class="products-search"
-        placeholder={s.productsPage.searchPlaceholder}
-        autocomplete="off"
-        aria-label={s.productsPage.searchPlaceholder}
-      />
-      <div class="filters" id="filters">
-        {cats.map((c, i) => (
-          <button class={`filter-btn${i === 0 ? " active" : ""}`} data-cat={c}>{s.cats[c]}</button>
-        ))}
+    {products.length > 0 && (
+      <div class="product-toolbar">
+        <input
+          type="search"
+          id="products-search"
+          class="products-search"
+          placeholder={s.productsPage.searchPlaceholder}
+          autocomplete="off"
+          aria-label={s.productsPage.searchPlaceholder}
+        />
+        <div class="filters" id="filters">
+          {cats.map((c, i) => (
+            <button class={`filter-btn${i === 0 ? " active" : ""}`} data-cat={c}>{s.cats[c]}</button>
+          ))}
+        </div>
       </div>
-    </div>
-    <div class="grid grid-4" id="products-grid">
-      {products.map((p) => <ProductCard product={p} lang={lang} />)}
-    </div>
-    <p class="products-empty" id="products-empty" hidden>{s.productsPage.empty}</p>
+    )}
+    {products.length > 0 && (
+      <div class="grid grid-4" id="products-grid">
+        {products.map((p) => <ProductCard product={p} lang={lang} />)}
+      </div>
+    )}
+    <p class="products-empty" id="products-empty" hidden={products.length > 0}>{s.productsPage.empty}</p>
   </div>
 </section>
 

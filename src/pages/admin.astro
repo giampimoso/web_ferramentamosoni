@@ -52,6 +52,7 @@ const jsV = assetHash("public/assets/js/admin.js");
           <span class="bulk-count" id="bulk-count">0 selezionati</span>
           <div class="bulk-actions">
             <button type="button" class="btn btn-secondary btn-sm" id="btn-select-all">Tutti</button>
+            <button type="button" class="btn btn-warn btn-sm" id="btn-bulk-hide" disabled>Nascondi</button>
             <button type="button" class="btn btn-danger btn-sm" id="btn-bulk-delete" disabled>Elimina</button>
             <button type="button" class="btn btn-ghost btn-sm" id="btn-select-cancel">Annulla</button>
           </div>
@@ -60,7 +61,12 @@ const jsV = assetHash("public/assets/js/admin.js");
           I salvataggi non aggiornano subito il sito: premi «Pubblica» quando hai finito.
         </p>
         <ul id="product-list" class="product-list"></ul>
-        <p class="muted" id="empty-msg" hidden>Nessun prodotto.</p>
+        <p class="muted empty-msg" id="empty-msg" hidden>Nessun prodotto in vetrina.</p>
+
+        <details id="hidden-section" class="hidden-section" hidden>
+          <summary id="hidden-summary">Prodotti nascosti (0)</summary>
+          <ul id="hidden-list" class="product-list hidden-list"></ul>
+        </details>
       </main>
     </div>
 
@@ -141,6 +147,9 @@ const jsV = assetHash("public/assets/js/admin.js");
 
           <label class="check">
             <input type="checkbox" id="f-featured" /> In evidenza sulla home
+          </label>
+          <label class="check">
+            <input type="checkbox" id="f-hidden" /> Nascondi dalla vetrina (non visibile sul sito)
           </label>
 
           <div class="field">

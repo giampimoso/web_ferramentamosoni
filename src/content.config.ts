@@ -11,7 +11,9 @@ import { z } from "astro/zod";
 const products = defineCollection({
   loader: file("src/data/products.json", {
     parser: (text) =>
-      (JSON.parse(text) as { products: Record<string, unknown>[] }).products,
+      (JSON.parse(text) as { products: Record<string, unknown>[] }).products.filter(
+        (p) => !p.hidden
+      ),
   }),
   schema: z.object({
     id: z.string(),
@@ -21,6 +23,7 @@ const products = defineCollection({
     oldPrice: z.number().optional(),
     tag: z.enum(["bestseller", "new"]).optional(),
     featured: z.boolean().optional(),
+    hidden: z.boolean().optional(),
     barcode: z.string().optional(),
     sku: z.string().optional(),
     brand: z.string().optional(),

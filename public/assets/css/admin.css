@@ -65,6 +65,8 @@ body {
 .btn-ghost { background: transparent; color: var(--muted); }
 .btn-danger { background: var(--danger); color: #fff; }
 .btn-danger:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-warn { background: #374151; color: #fff; }
+.btn-warn:disabled { opacity: 0.45; cursor: not-allowed; }
 .btn-sm { padding: 8px 12px; font-size: 14px; min-height: 38px; }
 .btn-select-active { background: #1c1e21; color: #fff; }
 .btn-lg { padding: 14px 24px; font-size: 17px; width: 100%; }
@@ -99,13 +101,14 @@ body {
   border-radius: var(--radius);
 }
 .bulk-count { font-size: 14px; font-weight: 600; color: var(--text); }
-.bulk-actions { display: flex; align-items: center; gap: 6px; }
+.bulk-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 
 .muted { color: var(--muted); font-size: 13px; }
 #save-note { margin: 0 16px 8px; }
+.empty-msg { margin: 8px 16px 20px; }
 
 /* Lista prodotti */
-.product-list { list-style: none; margin: 0; padding: 0 16px 32px; display: grid; gap: 8px; }
+.product-list { list-style: none; margin: 0; padding: 0 16px 20px; display: grid; gap: 8px; }
 .product-item {
   display: flex;
   align-items: center;
@@ -116,9 +119,62 @@ body {
   padding: 10px;
   cursor: pointer;
 }
+.product-item.is-hidden {
+  opacity: 0.78;
+  background: #f9fafb;
+}
 .product-item.selected {
   border-color: var(--danger);
   background: #fef2f2;
+  opacity: 1;
+}
+.hidden-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: #e5e7eb;
+  color: #4b5563;
+  font-size: 11px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+/* Sotto-menu a tendina prodotti nascosti */
+.hidden-section {
+  margin: 8px 16px 40px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.hidden-section > summary {
+  padding: 13px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.hidden-section > summary::-webkit-details-marker { display: none; }
+.hidden-section > summary::after {
+  content: "▾";
+  font-size: 15px;
+  transition: transform 0.2s ease;
+}
+.hidden-section[open] > summary::after {
+  transform: rotate(180deg);
+}
+.hidden-section[open] > summary {
+  border-bottom: 1px solid var(--border);
+}
+.hidden-list {
+  padding: 10px;
+  background: var(--bg);
 }
 .select-check {
   width: 22px;

@@ -271,6 +271,14 @@ function getFilteredProducts() {
   );
 }
 
+function getSelectableProducts() {
+  const filtered = getFilteredProducts();
+  const active = filtered.filter((p) => !p.hidden);
+  const hiddenSec = $('#hidden-section');
+  const includeHidden = (hiddenSec && hiddenSec.open) || active.length === 0;
+  return includeHidden ? filtered : active;
+}
+
 function updateBulkBar() {
   const bar = $('#bulk-bar');
   const toggleBtn = $('#btn-select-mode');
@@ -278,8 +286,9 @@ function updateBulkBar() {
   toggleBtn.classList.toggle('btn-select-active', state.selectMode);
   if (!state.selectMode) return;
 
-  const visible = getFilteredProducts();
-  const count = state.selectedIds.size;
+  const selectable = getSelectableProducts();
+  const selected = state.products.filter((p) => state.selectedIds.has(p.id));
+  const count = selected.length;
   $('#bulk-count').textContent =
     count === 1 ? '1 selezionato' : `${count} selezionati`;
 
@@ -287,10 +296,18 @@ function updateBulkBar() {
   delBtn.disabled = count === 0;
   delBtn.textContent = count > 0 ? `Elimina (${count})` : 'Elimina';
 
+  const hideBtn = $('#btn-bulk-hide');
+  const allSelectedHidden = count > 0 && selected.every((p) => !!p.hidden);
+  hideBtn.disabled = count === 0;
+  hideBtn.textContent =
+    count > 0
+      ? `${allSelectedHidden ? 'Mostra' : 'Nascondi'} (${count})`
+      : 'Nascondi';
+
   const allVisibleSelected =
-    visible.length > 0 && visible.every((p) => state.selectedIds.has(p.id));
+    selectable.length > 0 && selectable.every((p) => state.selectedIds.has(p.id));
   $('#btn-select-all').textContent = allVisibleSelected ? 'Nessuno' : 'Tutti';
-  $('#btn-select-all').disabled = visible.length === 0;
+  $('#btn-select-all').disabled = selectable.length === 0;
 }
 
 function toggleSelectMode(force) {
@@ -300,15 +317,59 @@ function toggleSelectMode(force) {
 }
 
 function toggleSelectAll() {
-  const visible = getFilteredProducts();
-  const allVisibleSelected =
-    visible.length > 0 && visible.every((p) => state.selectedIds.has(p.id));
-  if (allVisibleSelected) {
-    for (const p of visible) state.selectedIds.delete(p.id);
+  const selectable = getSelectableProducts();
+  const allSelected =
+    selectable.length > 0 && selectable.every((p) => state.selectedIds.has(p.id));
+  if (allSelected) {
+    for (const p of selectable) state.selectedIds.delete(p.id);
   } else {
-    for (const p of visible) state.selectedIds.add(p.id);
+    for (const p of selectable) state.selectedIds.add(p.id);
   }
   renderList();
+}
+
+async function onBulkToggleHide() {
+  const selected = state.products.filter((p) => state.selectedIds.has(p.id));
+  if (!selected.length) return;
+  const allHidden = selected.every((p) => !!p.hidden);
+  const nextHidden = !allHidden;
+  const verb = nextHidden ? 'Nascondere' : 'Mostrare in vetrina';
+  const label =
+    selected.length === 1
+      ? `"${selected[0].name}"`
+      : `${selected.length} prodotti selezionati`;
+  if (!confirm(`${verb} ${label}?`)) return;
+
+  const btn = $('#btn-bulk-hide');
+  btn.disabled = true;
+  try {
+    const ids = new Set(selected.map((p) => p.id));
+    for (const p of state.products) {
+      if (!ids.has(p.id)) continue;
+      if (nextHidden) p.hidden = true;
+      else delete p.hidden;
+    }
+    const actionWord = nextHidden
+      ? (selected.length === 1 ? 'nascosto' : 'nascosti')
+      : (selected.length === 1 ? 'ripristinato' : 'ripristinati');
+    const msg =
+      selected.length === 1
+        ? `Admin: ${actionWord} "${selected[0].name}"`
+        : `Admin: ${actionWord} ${selected.length} prodotti`;
+    await saveProducts(msg);
+    state.selectedIds.clear();
+    state.selectMode = false;
+    renderList();
+    toast(
+      selected.length === 1
+        ? `${nextHidden ? 'Nascosto' : 'Ripristinato'}, premi «Pubblica» per aggiornare il sito.`
+        : `${selected.length} prodotti ${nextHidden ? 'nascosti' : 'ripristinati'}, premi «Pubblica» per aggiornare il sito.`
+    );
+  } catch (err) {
+    console.error(err);
+    toast('Errore aggiornamento: ' + err.message, true);
+    updateBulkBar();
+  }
 }
 
 async function onBulkDelete() {
@@ -345,83 +406,105 @@ async function onBulkDelete() {
   }
 }
 
+function buildProductItem(p) {
+  const li = document.createElement('li');
+  const isSelected = state.selectMode && state.selectedIds.has(p.id);
+  li.className =
+    'product-item' +
+    (p.hidden ? ' is-hidden' : '') +
+    (isSelected ? ' selected' : '');
+
+  if (state.selectMode) {
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.className = 'select-check';
+    cb.checked = isSelected;
+    cb.setAttribute('aria-label', `Seleziona ${p.name}`);
+    cb.addEventListener('click', (e) => e.stopPropagation());
+    cb.addEventListener('change', () => {
+      if (cb.checked) state.selectedIds.add(p.id);
+      else state.selectedIds.delete(p.id);
+      li.classList.toggle('selected', cb.checked);
+      updateBulkBar();
+    });
+    li.appendChild(cb);
+
+    li.addEventListener('click', () => {
+      const next = !state.selectedIds.has(p.id);
+      if (next) state.selectedIds.add(p.id);
+      else state.selectedIds.delete(p.id);
+      cb.checked = next;
+      li.classList.toggle('selected', next);
+      updateBulkBar();
+    });
+  } else {
+    li.addEventListener('click', () => openForm(p));
+  }
+
+  if (p.img) {
+    const img = document.createElement('img');
+    img.src = p.img;
+    img.alt = '';
+    img.loading = 'lazy';
+    li.appendChild(img);
+  } else {
+    const ph = document.createElement('div');
+    ph.className = 'no-img';
+    ph.innerHTML =
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>';
+    li.appendChild(ph);
+  }
+
+  const info = document.createElement('div');
+  info.className = 'product-info';
+
+  const name = document.createElement('div');
+  name.className = 'name';
+  name.textContent = p.name + (p.featured && !p.hidden ? ' ★' : '');
+  if (p.hidden) {
+    const badge = document.createElement('span');
+    badge.className = 'hidden-badge';
+    badge.textContent = 'Nascosto';
+    name.appendChild(badge);
+  }
+  info.appendChild(name);
+
+  const meta = document.createElement('div');
+  meta.className = 'meta';
+  const bits = [];
+  if (p.price != null) bits.push(`€${p.price}`);
+  if (p.oldPrice != null) bits.push(`(era €${p.oldPrice})`);
+  if (p.brand) bits.push(`· ${p.brand}`);
+  if (p.stock === 'limited') bits.push('· ultimi pezzi');
+  else if (p.stock === 'order') bits.push('· su ordinazione');
+  if (p.barcode) bits.push(`· ${p.barcode}`);
+  meta.textContent = bits.join(' ');
+  info.appendChild(meta);
+
+  li.appendChild(info);
+  return li;
+}
+
 function renderList() {
   const list = $('#product-list');
+  const hiddenList = $('#hidden-list');
+  const hiddenSec = $('#hidden-section');
+  const hiddenSummary = $('#hidden-summary');
   list.innerHTML = '';
+  hiddenList.innerHTML = '';
 
   const items = getFilteredProducts();
-  $('#empty-msg').hidden = items.length > 0;
+  const activeItems = items.filter((p) => !p.hidden);
+  const hiddenItems = items.filter((p) => !!p.hidden);
+
+  $('#empty-msg').hidden = activeItems.length > 0;
+  for (const p of activeItems) list.appendChild(buildProductItem(p));
+
+  hiddenSec.hidden = hiddenItems.length === 0;
+  hiddenSummary.textContent = `Prodotti nascosti (${hiddenItems.length})`;
+  for (const p of hiddenItems) hiddenList.appendChild(buildProductItem(p));
+
   updateBulkBar();
-
-  for (const p of items) {
-    const li = document.createElement('li');
-    const isSelected = state.selectMode && state.selectedIds.has(p.id);
-    li.className = 'product-item' + (isSelected ? ' selected' : '');
-
-    if (state.selectMode) {
-      const cb = document.createElement('input');
-      cb.type = 'checkbox';
-      cb.className = 'select-check';
-      cb.checked = isSelected;
-      cb.setAttribute('aria-label', `Seleziona ${p.name}`);
-      cb.addEventListener('click', (e) => e.stopPropagation());
-      cb.addEventListener('change', () => {
-        if (cb.checked) state.selectedIds.add(p.id);
-        else state.selectedIds.delete(p.id);
-        li.classList.toggle('selected', cb.checked);
-        updateBulkBar();
-      });
-      li.appendChild(cb);
-
-      li.addEventListener('click', () => {
-        const next = !state.selectedIds.has(p.id);
-        if (next) state.selectedIds.add(p.id);
-        else state.selectedIds.delete(p.id);
-        cb.checked = next;
-        li.classList.toggle('selected', next);
-        updateBulkBar();
-      });
-    } else {
-      li.addEventListener('click', () => openForm(p));
-    }
-
-    if (p.img) {
-      const img = document.createElement('img');
-      img.src = p.img;
-      img.alt = '';
-      img.loading = 'lazy';
-      li.appendChild(img);
-    } else {
-      const ph = document.createElement('div');
-      ph.className = 'no-img';
-      ph.innerHTML =
-        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>';
-      li.appendChild(ph);
-    }
-
-    const info = document.createElement('div');
-    info.className = 'product-info';
-
-    const name = document.createElement('div');
-    name.className = 'name';
-    name.textContent = p.name + (p.featured ? ' ★' : '');
-    info.appendChild(name);
-
-    const meta = document.createElement('div');
-    meta.className = 'meta';
-    const bits = [];
-    if (p.price != null) bits.push(`€${p.price}`);
-    if (p.oldPrice != null) bits.push(`(era €${p.oldPrice})`);
-    if (p.brand) bits.push(`· ${p.brand}`);
-    if (p.stock === 'limited') bits.push('· ultimi pezzi');
-    else if (p.stock === 'order') bits.push('· su ordinazione');
-    if (p.barcode) bits.push(`· ${p.barcode}`);
-    meta.textContent = bits.join(' ');
-    info.appendChild(meta);
-
-    li.appendChild(info);
-    list.appendChild(li);
-  }
 }
 
 /* ---------- Form ---------- */
@@ -441,6 +524,7 @@ function openForm(product) {
   $('#f-cat').value = product?.cat || 'giardino';
   $('#f-tag').value = product?.tag || '';
   $('#f-featured').checked = !!product?.featured;
+  $('#f-hidden').checked = !!product?.hidden;
   $('#f-img-url').value = product?.img || '';
   $('#f-desc-it').value = product?.desc?.it || '';
   $('#f-desc-de').value = product?.desc?.de || '';
@@ -527,6 +611,8 @@ async function onSubmit(e) {
     else delete product.tag;
     if ($('#f-featured').checked) product.featured = true;
     else delete product.featured;
+    if ($('#f-hidden').checked) product.hidden = true;
+    else delete product.hidden;
     if (imgPath) product.img = imgPath;
     else delete product.img;
     const barcode = $('#f-barcode').value.trim();
@@ -770,8 +856,10 @@ function init() {
   $('#search').addEventListener('input', renderList);
   $('#btn-select-mode').addEventListener('click', () => toggleSelectMode());
   $('#btn-select-all').addEventListener('click', toggleSelectAll);
+  $('#btn-bulk-hide').addEventListener('click', onBulkToggleHide);
   $('#btn-bulk-delete').addEventListener('click', onBulkDelete);
   $('#btn-select-cancel').addEventListener('click', () => toggleSelectMode(false));
+  $('#hidden-section').addEventListener('toggle', updateBulkBar);
   $('#btn-new').addEventListener('click', () => {
     if (state.selectMode) toggleSelectMode(false);
     openForm(null);
