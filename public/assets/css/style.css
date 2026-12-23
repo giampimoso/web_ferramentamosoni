@@ -41,6 +41,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   line-height: 1.6;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -1599,6 +1600,7 @@ figure.brand-hero-media { margin: 0; position: relative; }
 }
 
 /* ---------- Home: foto installazioni a "mazzo" ---------- */
+.section:has(.deck-wrap) { overflow-x: clip; }
 .deck-wrap { max-width: 560px; margin-inline: auto; }
 .photo-deck {
   position: relative; height: clamp(290px, 46vw, 400px);
@@ -1615,7 +1617,7 @@ figure.brand-hero-media { margin: 0; position: relative; }
   user-select: none; -webkit-user-drag: none;
 }
 .deck-card.deck-exit {
-  transform: translate(120%, -6%) rotate(10deg) !important;
+  transform: translate(65%, -4%) rotate(8deg) scale(0.95) !important;
   opacity: 0 !important;
 }
 .deck-count {
