@@ -78,15 +78,35 @@ const deckImgs = GALLERY_PHOTOS.map((p) => p.img);
 <!-- ============ HERO ============ -->
 <section class="hero">
   <div class="hero-bg"></div>
-  <div class="container hero-content">
-    <h1 set:html={s.hero.titleHtml}></h1>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href={primaryCtaHref}>
-        {primaryCtaLabel}
-        <Icon name="arrow" size={18} />
-      </a>
-      <a class="btn btn-ghost" href={href(lang, "contatti")}>{s.hero.ctaContact}</a>
+  <div class="container hero-layout">
+    <div class="hero-content">
+      <h1 set:html={s.hero.titleHtml}></h1>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={primaryCtaHref}>
+          {primaryCtaLabel}
+          <Icon name="arrow" size={18} />
+        </a>
+        <a class="btn btn-ghost" href={href(lang, "contatti")}>{s.hero.ctaContact}</a>
+      </div>
     </div>
+    <aside class="hero-info-box" aria-label={visitCopy.title}>
+      <span
+        class="status-pill"
+        data-status-pill
+        data-intervals={intervalsJson}
+        data-open={s.hours.open}
+        data-closed={s.hours.closed}
+      ></span>
+      <a class="hero-info-addr" href={href(lang, "contatti")}>Via Romita 20, Domodossola</a>
+      <a class="hero-info-phone" href={`tel:${CONTACT.phone}`}>
+        <Icon name="phone" size={16} />
+        {CONTACT.phoneDisplay}
+      </a>
+      <span class="hero-info-note">
+        <Icon name="pin" size={14} />
+        {visitCopy.parking}
+      </span>
+    </aside>
   </div>
 </section>
 
@@ -190,7 +210,7 @@ const deckImgs = GALLERY_PHOTOS.map((p) => p.img);
       <h2>{s.categories.title}</h2>
       <p class="lead">{s.categories.lead}</p>
     </div>
-    <div class="grid grid-4">
+    <div class="cat-grid">
       {s.categories.items.map((c, i) => (
         <a class="cat-card reveal" href={href(lang, "cataloghi")} style={`--img:url('${catImgs[i]}')`}>
           <div><h3>{c.title}</h3><span>{c.sub}</span></div>

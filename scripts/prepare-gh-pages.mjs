@@ -34,9 +34,9 @@ function rewriteCssUrls(text) {
 }
 
 function rewriteHtml(html) {
-  // Rewrite href, src, action, poster attributes with root-relative paths
+  // Rewrite href, src, action, poster, data-tl-img attributes with root-relative paths
   let out = html.replace(
-    /\b(href|src|action|poster)=(["'])(\/(?!\/)[^"']*)\2/g,
+    /\b(href|src|action|poster|data-tl-img)=(["'])(\/(?!\/)[^"']*)\2/g,
     (_m, attr, quote, urlPath) => `${attr}=${quote}${prefixPath(urlPath)}${quote}`
   );
 

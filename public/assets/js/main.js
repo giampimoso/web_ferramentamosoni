@@ -86,11 +86,11 @@ function initReveal() {
 
 /* ---------- Orari: badge aperto/chiuso + riga "oggi" ---------- */
 function initHours() {
-  const pill = document.getElementById("status-pill");
+  const pills = document.querySelectorAll("#status-pill, [data-status-pill]");
   const rows = document.querySelectorAll(".hours-table tr[data-jsday]");
-  if (!pill) return;
+  if (!pills.length) return;
 
-  const intervals = JSON.parse(pill.dataset.intervals || "[]");
+  const intervals = JSON.parse(pills[0].dataset.intervals || "[]");
   const now = new Date();
   const today = now.getDay();
   const mins = now.getHours() * 60 + now.getMinutes();
@@ -111,8 +111,10 @@ function initHours() {
     return mins >= ah * 60 + am && mins < bh * 60 + bm;
   });
 
-  pill.textContent = open ? pill.dataset.open : pill.dataset.closed;
-  pill.classList.add(open ? "open" : "closed");
+  pills.forEach((pill) => {
+    pill.textContent = open ? pill.dataset.open : pill.dataset.closed;
+    pill.classList.add(open ? "open" : "closed");
+  });
 }
 
 /* ---------- Filtro prodotti (categoria + ricerca opzionale) ---------- */
