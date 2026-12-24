@@ -340,154 +340,97 @@ h3 { font-size: 1.25rem; }
 
 /* ---------- Servizi: carosello editoriale 50% / 50% ---------- */
 .svc-carousel { position: relative; }
-.svc-stage {
-  position: relative;
-  border-radius: 6px;
-  overflow: hidden;
-  border: 1.5px solid var(--border-ed);
-  box-shadow: var(--shadow-lg);
-  background: var(--dark);
-}
 .svc-track {
   display: flex;
-  gap: 0;
+  gap: 1.4rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  padding: 0.35rem 0.15rem 0.75rem;
   scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-  touch-action: pan-x pan-y;
 }
 .svc-track::-webkit-scrollbar { display: none; }
 
-.svc-slide {
-  position: relative;
-  flex: 0 0 100%;
-  min-width: 100%;
-  min-height: 490px;
+.svc-card {
+  flex: 0 0 calc((100% - 1.4rem) / 2);
+  min-width: 0;
   scroll-snap-align: start;
   scroll-snap-stop: always;
   display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1.5px solid var(--border-ed);
+  border-radius: var(--radius);
   overflow: hidden;
-  background: var(--dark);
+  box-shadow: 0 4px 18px rgba(15, 35, 48, 0.06);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
 }
-.svc-bg {
-  position: absolute;
-  inset: 0;
+.svc-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(78, 158, 58, 0.35);
+}
+.svc-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--bg);
+}
+.svc-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
   display: block;
+  transition: transform 0.55s ease;
 }
-.svc-scrim {
+.svc-img-contain {
+  object-fit: contain;
+  padding: 0.75rem 1.25rem;
+}
+.svc-card:hover .svc-img { transform: scale(1.04); }
+.svc-icon-badge {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    115deg,
-    rgba(11, 29, 40, 0.56) 0%,
-    rgba(11, 29, 40, 0.22) 52%,
-    rgba(11, 29, 40, 0.1) 100%
-  );
-  pointer-events: none;
-}
-.svc-overlay {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  padding: 2rem 4.75rem 2.2rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 2rem;
-}
-.svc-counter {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: rgba(15, 35, 48, 0.72);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  border-radius: 3px;
-  color: #9cccec;
-  padding: 0.45rem 0.85rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-}
-.svc-box {
-  max-width: 520px;
-  background: rgba(15, 35, 48, 0.78);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-left: 4px solid var(--brand);
-  border-radius: 3px;
-  padding: 1.65rem 1.85rem;
-  color: #fff;
-}
-.svc-box h3 {
-  margin: 0 0 0.55rem;
-  font-size: clamp(1.45rem, 2.5vw, 1.95rem);
-  line-height: 1.15;
-  color: #fff;
-}
-.svc-box p {
-  margin: 0;
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 0.98rem;
-  line-height: 1.55;
-}
-.svc-box .svc-more {
-  margin-top: 1.15rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  background: var(--brand);
-  color: #fff;
-  padding: 0.62rem 1.1rem;
-  border-radius: 8px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-.svc-box .svc-more:hover {
-  background: var(--brand-2);
-  transform: translateY(-1px);
-}
-.svc-box .svc-more svg { transition: transform 0.2s ease; }
-.svc-box .svc-more:hover svg { transform: translateX(3px); }
-
-.svc-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 4;
-  width: 46px;
-  height: 46px;
-  border-radius: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  background: rgba(15, 35, 48, 0.48);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: #fff;
+  left: 1rem;
+  bottom: 0.85rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
   display: grid;
   place-items: center;
-  cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--brand-2);
+  box-shadow: 0 6px 18px rgba(15, 35, 48, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.7);
 }
-.svc-arrow:hover {
-  background: var(--brand);
-  border-color: var(--brand);
+.svc-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.35rem 1.45rem 1.5rem;
 }
-.svc-arrow-prev { left: 1rem; }
-.svc-arrow-next { right: 1rem; }
-
-.svc-dots {
-  justify-content: center;
-  margin-top: 1.15rem;
+.svc-body h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  color: var(--ink);
 }
+.svc-body p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+.svc-body .svc-more {
+  margin-top: auto;
+  padding-top: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--brand-2);
+}
+.svc-body .svc-more svg { transition: transform 0.2s ease; }
+.svc-body .svc-more:hover svg { transform: translateX(3px); }
 
 .carousel-nav {
   display: flex;
@@ -528,24 +471,14 @@ h3 { font-size: 1.25rem; }
   transition: width 0.25s, background 0.25s;
 }
 .carousel-dot.is-active {
-  width: 24px;
+  width: 22px;
   background: var(--brand);
 }
 
 @media (max-width: 768px) {
-  .svc-slide { min-height: 430px; }
-  .svc-overlay { padding: 1.15rem 1.15rem 1.25rem; }
-  .svc-box { max-width: 100%; padding: 1.2rem 1.25rem; }
-  .svc-box h3 { font-size: 1.35rem; }
-  .svc-box p { font-size: 0.9rem; }
-  .svc-arrow {
-    width: 38px;
-    height: 38px;
-    top: 38%;
-    background: rgba(15, 35, 48, 0.44);
-  }
-  .svc-arrow-prev { left: 0.65rem; }
-  .svc-arrow-next { right: 0.65rem; }
+  .svc-track { gap: 1rem; }
+  .svc-card { flex: 0 0 84vw; max-width: 390px; }
+  .svc-body { padding: 1.15rem 1.2rem 1.3rem; }
 }
 
 /* ---------- Category strip ---------- */
@@ -2223,11 +2156,8 @@ figure.brand-hero-media { margin: 0; position: relative; }
 .card,
 .card-icon,
 .pol-card,
-.svc-stage,
-.svc-counter,
-.svc-box,
-.svc-box .svc-more,
-.svc-arrow,
+.svc-card,
+.svc-icon-badge,
 .carousel-btn,
 .carousel-dot,
 .cat-card,
