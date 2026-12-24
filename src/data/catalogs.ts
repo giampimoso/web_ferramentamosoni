@@ -1687,10 +1687,10 @@ export const CATALOG_UI = {
     eyebrow: L("Marchi & Cataloghi", "Marken & Kataloge", "Brands & Catalogues", "Marques & Catalogues"),
     title: L("I nostri marchi e cataloghi", "Unsere Marken und Kataloge", "Our brands and catalogues", "Nos marques et catalogues"),
     lead: L(
-      "Oltre 30 marchi selezionati tra stufe, elettroutensili, elettrodomestici, cucina e ferramenta. Cerca un marchio, sfoglia i cataloghi ufficiali o scrivici per ordinare qualsiasi codice.",
-      "Über 30 ausgewählte Marken für Öfen, Elektrowerkzeuge, Haushaltsgeräte, Küche und Eisenwaren. Marke suchen, offizielle Kataloge entdecken oder direkt bestellen.",
-      "Over 30 selected brands across stoves, power tools, appliances, cookware and hardware. Search a brand, browse official catalogues or message us to order any item.",
-      "Plus de 30 marques sélectionnées en poêles, outillage, électroménager, cuisine et quincaillerie. Cherchez une marque, feuilletez les catalogues officiels ou commandez sur demande."
+      "Molti marchi selezionati tra stufe, elettroutensili, elettrodomestici, cucina e ferramenta. Cerca un marchio, sfoglia i cataloghi ufficiali o scrivici per ordinare qualsiasi codice.",
+      "Zahlreiche ausgewählte Marken für Öfen, Elektrowerkzeuge, Haushaltsgeräte, Küche und Eisenwaren. Marke suchen, offizielle Kataloge entdecken oder direkt bestellen.",
+      "Many selected brands across stoves, power tools, appliances, cookware and hardware. Search a brand, browse official catalogues or message us to order any item.",
+      "De nombreuses marques sélectionnées en poêles, outillage, électroménager, cuisine et quincaillerie. Cherchez une marque, feuilletez les catalogues officiels ou commandez sur demande."
     ),
     searchPlaceholder: L(
       "Cerca marchio o prodotto (es. Makita, stufe, pentole…)",

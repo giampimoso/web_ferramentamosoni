@@ -260,7 +260,7 @@ export const ui = {
     },
     meta: {
       home: { title: "Ferramenta Mosoni | Ferramenta e utensileria a Domodossola dal 1917", desc: "Ferramenta Mosoni Remigio srl a Domodossola: ferramenta, utensileria, stufe a legna e pellet, termostufe, cucine economiche a legna, termocucine, elettrodomestici e giardino. Dal 1917." },
-      cataloghi: { title: "Marchi e Cataloghi: La Nordica, Rizzoli, Makita, Bosch, Ambrogio | Ferramenta Mosoni", desc: "Quasi 30 marchi e cataloghi ufficiali da Ferramenta Mosoni a Domodossola: La Nordica Extraflame, Rizzoli, Makita, Bosch, Ambrogio Robot, Electrolux, Lagostina, Pentole Agnelli, Machieraldo e Viglietta." },
+      cataloghi: { title: "Marchi e Cataloghi: La Nordica, Rizzoli, Makita, Bosch, Ambrogio | Ferramenta Mosoni", desc: "Molti marchi e cataloghi ufficiali da Ferramenta Mosoni a Domodossola: La Nordica Extraflame, Rizzoli, Makita, Bosch, Ambrogio Robot, Electrolux, Lagostina, Pentole Agnelli, Machieraldo e Viglietta." },
       installazioni: { title: "Installazioni stufe, termostufe e cucine a legna | Ferramenta Mosoni", desc: "Stufe a legna e pellet, termostufe, cucine economiche a legna, termocucine e canne fumarie installate dal team Ferramenta Mosoni in tutta l'Ossola." },
       storia: { title: "Chi siamo | Ferramenta Mosoni", desc: "La storia della Ferramenta Mosoni: dal 1917 a oggi, quattro generazioni a Domodossola." },
       contatti: { title: "Contatti & Orari | Ferramenta Mosoni", desc: "Contatta Ferramenta Mosoni: telefono, WhatsApp, email, indirizzo e orari di apertura. Via Romita 20, Domodossola (VB)." },
@@ -529,7 +529,7 @@ export const ui = {
     },
     meta: {
       home: { title: "Ferramenta Mosoni | Eisenwaren und Werkzeuge in Domodossola seit 1917", desc: "Ferramenta Mosoni Remigio srl: Eisenwaren, Werkzeuge, Holz- und Pelletöfen, Haushaltsgeräte und Artikel für Haus und Garten in Domodossola. Seit 1917." },
-      cataloghi: { title: "Marken & Kataloge: La Nordica, Rizzoli, Makita, Bosch, Ambrogio | Ferramenta Mosoni", desc: "Rund 30 Marken und offizielle Kataloge bei Ferramenta Mosoni in Domodossola: La Nordica Extraflame, Rizzoli, Makita, Bosch, Ambrogio Robot, Electrolux, Lagostina, Pentole Agnelli und viele mehr." },
+      cataloghi: { title: "Marken & Kataloge: La Nordica, Rizzoli, Makita, Bosch, Ambrogio | Ferramenta Mosoni", desc: "Zahlreiche Marken und offizielle Kataloge bei Ferramenta Mosoni in Domodossola: La Nordica Extraflame, Rizzoli, Makita, Bosch, Ambrogio Robot, Electrolux, Lagostina, Pentole Agnelli und viele mehr." },
       installazioni: { title: "Installationen | Ferramenta Mosoni", desc: "Holz- und Pelletöfen, vom Ferramenta-Mosoni-Team in ganz Ossola installiert, zertifizierte Installation und Abnahme." },
       storia: { title: "Über uns | Ferramenta Mosoni", desc: "Die Geschichte der Ferramenta Mosoni: seit 1917, vier Generationen in Domodossola." },
       contatti: { title: "Kontakt & Zeiten | Ferramenta Mosoni", desc: "Kontaktieren Sie Ferramenta Mosoni: Telefon, WhatsApp, E-Mail, Adresse und Öffnungszeiten. Via Romita 20, Domodossola (VB)." },
@@ -798,7 +798,7 @@ export const ui = {
     },
     meta: {
       home: { title: "Ferramenta Mosoni | Hardware and tools in Domodossola since 1917", desc: "Ferramenta Mosoni Remigio srl: hardware, tools, wood and pellet stoves, home appliances and items for home and garden in Domodossola. Since 1917." },
-      cataloghi: { title: "Brands & Catalogues: La Nordica, Rizzoli, Makita, Bosch, Ambrogio | Ferramenta Mosoni", desc: "Nearly 30 brands and official catalogues at Ferramenta Mosoni in Domodossola: La Nordica Extraflame, Rizzoli, Makita, Bosch, Ambrogio Robot, Electrolux, Lagostina, Pentole Agnelli and more." },
+      cataloghi: { title: "Brands & Catalogues: La Nordica, Rizzoli, Makita, Bosch, Ambrogio | Ferramenta Mosoni", desc: "Many brands and official catalogues at Ferramenta Mosoni in Domodossola: La Nordica Extraflame, Rizzoli, Makita, Bosch, Ambrogio Robot, Electrolux, Lagostina, Pentole Agnelli and more." },
       installazioni: { title: "Installations | Ferramenta Mosoni", desc: "Wood and pellet stoves installed by the Ferramenta Mosoni team across Ossola, certified installation and commissioning." },
       storia: { title: "About us | Ferramenta Mosoni", desc: "The story of Ferramenta Mosoni: since 1917, four generations in Domodossola." },
       contatti: { title: "Contact & Hours | Ferramenta Mosoni", desc: "Contact Ferramenta Mosoni: phone, WhatsApp, email, address and opening hours. Via Romita 20, Domodossola (VB)." },
@@ -1067,7 +1067,7 @@ export const ui = {
     },
     meta: {
       home: { title: "Ferramenta Mosoni | Quincaillerie et outillage à Domodossola depuis 1917", desc: "Ferramenta Mosoni Remigio srl : quincaillerie, outillage, poêles à bois et à granulés, électroménager et articles pour la maison et le jardin à Domodossola. Depuis 1917." },
-      cataloghi: { title: "Marques & Catalogues : La Nordica, Rizzoli, Makita, Bosch, Ambrogio | Ferramenta Mosoni", desc: "Près de 30 marques et catalogues officiels chez Ferramenta Mosoni à Domodossola : La Nordica Extraflame, Rizzoli, Makita, Bosch, Ambrogio Robot, Electrolux, Lagostina, Pentole Agnelli et bien d'autres." },
+      cataloghi: { title: "Marques & Catalogues : La Nordica, Rizzoli, Makita, Bosch, Ambrogio | Ferramenta Mosoni", desc: "De nombreuses marques et catalogues officiels chez Ferramenta Mosoni à Domodossola : La Nordica Extraflame, Rizzoli, Makita, Bosch, Ambrogio Robot, Electrolux, Lagostina, Pentole Agnelli et bien d'autres." },
       installazioni: { title: "Installations | Ferramenta Mosoni", desc: "Poêles à bois et à granulés installés par l'équipe Ferramenta Mosoni dans toute l'Ossola : installation et mise en service certifiées." },
       storia: { title: "Qui sommes-nous | Ferramenta Mosoni", desc: "L'histoire de la Ferramenta Mosoni : depuis 1917, quatre générations à Domodossola." },
       contatti: { title: "Contact & Horaires | Ferramenta Mosoni", desc: "Contactez la Ferramenta Mosoni : téléphone, WhatsApp, e-mail, adresse et horaires d'ouverture. Via Romita 20, Domodossola (VB)." },
