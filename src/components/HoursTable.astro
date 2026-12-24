@@ -1,6 +1,6 @@
 ---
 import { getUi, type Lang } from "../i18n/ui";
-import { HOURS } from "../data/site";
+import { HOURS, CLOSED_DATES } from "../data/site";
 import Icon from "./Icon.astro";
 
 interface Props { lang: Lang }
@@ -22,6 +22,7 @@ const label = (h: (typeof HOURS)[number]) =>
       data-open={s.hours.open}
       data-closed={s.hours.closed}
       data-intervals={JSON.stringify(HOURS)}
+      data-closed-dates={JSON.stringify(CLOSED_DATES)}
     >…</span>
   </h3>
   <table class="hours-table">

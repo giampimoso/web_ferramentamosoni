@@ -91,9 +91,41 @@ function initHours() {
   if (!pills.length) return;
 
   const intervals = JSON.parse(pills[0].dataset.intervals || "[]");
+  const closedDates = JSON.parse(pills[0].dataset.closedDates || "[]");
+
+  // Calcola data e ora locali del negozio (Europe/Rome)
   const now = new Date();
-  const today = now.getDay();
-  const mins = now.getHours() * 60 + now.getMinutes();
+  let today = now.getDay();
+  let mins = now.getHours() * 60 + now.getMinutes();
+  let fullDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  try {
+    const parts = Object.fromEntries(
+      new Intl.DateTimeFormat("en-US", {
+        timeZone: "Europe/Rome",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        weekday: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      })
+        .formatToParts(now)
+        .map((p) => [p.type, p.value])
+    );
+    const wdMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+    if (parts.weekday in wdMap) today = wdMap[parts.weekday];
+    const h = Number(parts.hour) % 24;
+    const m = Number(parts.minute);
+    if (!Number.isNaN(h) && !Number.isNaN(m)) mins = h * 60 + m;
+    if (parts.year && parts.month && parts.day) {
+      fullDate = `${parts.year}-${parts.month}-${parts.day}`;
+    }
+  } catch {
+    // fallback all'ora locale del dispositivo
+  }
+  const monthDay = fullDate.slice(5);
+  const isClosedDate = closedDates.includes(fullDate) || closedDates.includes(monthDay);
 
   // evidenzia la riga di oggi
   rows.forEach((row) => {
@@ -105,7 +137,7 @@ function initHours() {
   });
 
   const day = intervals.find((h) => h.jsDay === today);
-  const open = !!day && day.intervals.some(([a, b]) => {
+  const open = !isClosedDate && !!day && day.intervals.some(([a, b]) => {
     const [ah, am] = a.split(":").map(Number);
     const [bh, bm] = b.split(":").map(Number);
     return mins >= ah * 60 + am && mins < bh * 60 + bm;

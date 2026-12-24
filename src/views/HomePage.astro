@@ -4,7 +4,7 @@ import { getUi, type Lang } from "../i18n/ui";
 import { href } from "../i18n/utils";
 import { BRAND_STRIP } from "../data/catalogs";
 import { GALLERY_PHOTOS } from "../data/installations";
-import { CONTACT, HOURS } from "../data/site";
+import { CONTACT, HOURS, CLOSED_DATES } from "../data/site";
 import Icon from "../components/Icon.astro";
 import ProductCard from "../components/ProductCard.astro";
 import CtaBanner from "../components/CtaBanner.astro";
@@ -290,6 +290,7 @@ const deckImgs = GALLERY_PHOTOS.map((p) => p.img);
         id="status-pill"
         class="status-pill"
         data-intervals={intervalsJson}
+        data-closed-dates={JSON.stringify(CLOSED_DATES)}
         data-open={s.hours.open}
         data-closed={s.hours.closed}
       ></span>
