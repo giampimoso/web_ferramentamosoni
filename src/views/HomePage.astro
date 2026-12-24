@@ -122,62 +122,66 @@ const deckImgs = GALLERY_PHOTOS.map((p) => p.img);
       <p class="lead">{s.services.lead}</p>
     </div>
     <div class="svc-carousel reveal" data-carousel>
-      <div class="svc-track" id="svc-track" data-carousel-track data-lenis-prevent tabindex="0">
-        {s.services.items.map((item) => {
-          const pelletWaMsg =
-            lang === "de"
-              ? "Hallo, ich hätte gerne Informationen zu Verfügbarkeit und Hauslieferung von Pellets (10-kg-Säcke)."
-              : lang === "en"
-                ? "Hello, I would like information on availability and home delivery for wood pellets (10 kg bags)."
-                : lang === "fr"
-                  ? "Bonjour, je souhaiterais des informations sur la disponibilité et la livraison à domicile de granulés (sacs de 10 kg)."
-                  : "Ciao, vorrei informazioni su disponibilità e consegna a domicilio del pellet (sacchi da 10 kg).";
-          const svcLink =
-            item.icon === "globe"
-              ? { to: href(lang, "tax-free"), label: lang === "de" ? "So funktioniert STAMP" : lang === "en" ? "How STAMP works" : lang === "fr" ? "Comment fonctionne STAMP" : "Come funziona con STAMP", external: false }
-              : item.icon === "flame"
-                ? { to: href(lang, "installazioni"), label: lang === "de" ? "Unsere Installationen" : lang === "en" ? "Our installations" : lang === "fr" ? "Nos installations" : "Come lavoriamo e foto", external: false }
-                : item.icon === "truck"
-                  ? { to: `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(pelletWaMsg)}`, label: lang === "de" ? "Per WhatsApp anfragen" : lang === "en" ? "Ask on WhatsApp" : lang === "fr" ? "Demander sur WhatsApp" : "Chiedi su WhatsApp", external: true }
-                  : null;
-          const isContain = item.img.endsWith(".webp");
-          return (
-            <article class="svc-card svc-slide" data-carousel-slide>
-              <div class="svc-media">
-                <img class={`svc-img${isContain ? " svc-img-contain" : ""}`} src={`${item.img}?v=3`} alt={item.title} loading="lazy" />
-                <div class="svc-icon-badge" aria-hidden="true"><Icon name={item.icon} size={20} /></div>
-              </div>
-              <div class="svc-body">
-                <h3>{item.title}</h3>
-                <p>{item.desc}</p>
-                {svcLink && (
-                  <a
-                    class="svc-more"
-                    href={svcLink.to}
-                    target={svcLink.external ? "_blank" : undefined}
-                    rel={svcLink.external ? "noopener" : undefined}
-                  >
-                    {svcLink.label}
-                    <Icon name="arrow" size={15} />
-                  </a>
-                )}
-              </div>
-            </article>
-          );
-        })}
-      </div>
-      <div class="carousel-nav">
-        <button class="carousel-btn" type="button" data-carousel-prev aria-label={s.services.prev}>
-          <Icon name="chevronL" size={18} />
+      <div class="svc-stage">
+        <button class="svc-arrow svc-arrow-prev" type="button" data-carousel-prev aria-label={s.services.prev}>
+          <Icon name="chevronL" size={22} />
         </button>
-        <div class="carousel-dots" data-carousel-dots aria-hidden="true">
-          {s.services.items.map((_, i) => (
-            <button type="button" class={`carousel-dot${i === 0 ? " is-active" : ""}`} data-dot={i} tabindex="-1"></button>
-          ))}
+        <div class="svc-track" id="svc-track" data-carousel-track data-lenis-prevent tabindex="0">
+          {s.services.items.map((item, idx) => {
+            const pelletWaMsg =
+              lang === "de"
+                ? "Hallo, ich hätte gerne Informationen zu Verfügbarkeit und Hauslieferung von Pellets (10-kg-Säcke)."
+                : lang === "en"
+                  ? "Hello, I would like information on availability and home delivery for wood pellets (10 kg bags)."
+                  : lang === "fr"
+                    ? "Bonjour, je souhaiterais des informations sur la disponibilité et la livraison à domicile de granulés (sacs de 10 kg)."
+                    : "Ciao, vorrei informazioni su disponibilità e consegna a domicilio del pellet (sacchi da 10 kg).";
+            const svcLink =
+              item.icon === "globe"
+                ? { to: href(lang, "tax-free"), label: lang === "de" ? "So funktioniert STAMP" : lang === "en" ? "How STAMP works" : lang === "fr" ? "Comment fonctionne STAMP" : "Come funziona con STAMP", external: false }
+                : item.icon === "flame"
+                  ? { to: href(lang, "installazioni"), label: lang === "de" ? "Unsere Installationen" : lang === "en" ? "Our installations" : lang === "fr" ? "Nos installations" : "Come lavoriamo e foto", external: false }
+                  : item.icon === "truck"
+                    ? { to: `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(pelletWaMsg)}`, label: lang === "de" ? "Per WhatsApp anfragen" : lang === "en" ? "Ask on WhatsApp" : lang === "fr" ? "Demander sur WhatsApp" : "Chiedi su WhatsApp", external: true }
+                    : null;
+            const slideNum = `${String(idx + 1).padStart(2, "0")} / ${String(s.services.items.length).padStart(2, "0")}`;
+            return (
+              <article class="svc-slide" data-carousel-slide>
+                <img class="svc-bg" src={`${item.img}?v=3`} alt={item.title} loading="lazy" />
+                <div class="svc-scrim" aria-hidden="true"></div>
+                <div class="svc-overlay">
+                  <div class="svc-counter">
+                    <Icon name={item.icon} size={15} />
+                    <span>{slideNum}</span>
+                  </div>
+                  <div class="svc-box">
+                    <h3>{item.title}</h3>
+                    <p>{item.desc}</p>
+                    {svcLink && (
+                      <a
+                        class="svc-more"
+                        href={svcLink.to}
+                        target={svcLink.external ? "_blank" : undefined}
+                        rel={svcLink.external ? "noopener" : undefined}
+                      >
+                        {svcLink.label}
+                        <Icon name="arrow" size={16} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
-        <button class="carousel-btn" type="button" data-carousel-next aria-label={s.services.next}>
-          <Icon name="chevronR" size={18} />
+        <button class="svc-arrow svc-arrow-next" type="button" data-carousel-next aria-label={s.services.next}>
+          <Icon name="chevronR" size={22} />
         </button>
+      </div>
+      <div class="carousel-dots svc-dots" data-carousel-dots aria-hidden="true">
+        {s.services.items.map((_, i) => (
+          <button type="button" class={`carousel-dot${i === 0 ? " is-active" : ""}`} data-dot={i} tabindex="-1"></button>
+        ))}
       </div>
     </div>
   </div>
