@@ -26,9 +26,8 @@
   --radius-sm: 10px;
   --shadow: 0 8px 24px rgba(15, 35, 48, 0.06);
   --shadow-lg: 0 20px 50px rgba(15, 35, 48, 0.13);
-  --font-display: "Special Elite", Georgia, serif;
-  --font-body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
   --container: 1180px;
 }
 
@@ -60,7 +59,7 @@ ul { list-style: none; }
 }
 
 /* ---------- Typography ---------- */
-h1, h2, h3 { font-family: var(--font-display); line-height: 1.18; font-weight: 400; letter-spacing: 0; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; font-weight: 600; letter-spacing: -0.01em; }
 h1 { font-size: clamp(2.4rem, 5.4vw, 4rem); }
 h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); }
 h3 { font-size: 1.25rem; }
@@ -172,7 +171,7 @@ h3 { font-size: 1.25rem; }
 }
 /* ~8% più piccolo del clamp globale: evita overflow di parole lunghe (es. "Eisenwarenhandlung") su mobile */
 .hero h1 { margin-bottom: 1.2rem; font-size: clamp(2.15rem, 4.7vw, 3.65rem); overflow-wrap: break-word; }
-.hero h1 em { font-style: normal; color: #9cccec; }
+.hero h1 em { font-style: italic; color: #9cccec; }
 .hero p { font-size: 1.15rem; color: rgba(255,255,255,0.82); max-width: 56ch; margin-bottom: 2rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2.6rem; }
 /* Targhette hero: sempre pallini tondi con sola icona, centrati in basso nella
@@ -221,7 +220,17 @@ h3 { font-size: 1.25rem; }
 .section-head { max-width: 680px; margin-bottom: 3rem; }
 .section-head h2 { margin: 0 0 0.85rem; }
 .section-head .eyebrow + h2 { margin-top: 0.6rem; }
+.section-head:not(:has(.eyebrow)) h2::before,
+.split-body:not(:has(.eyebrow)) h2::before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 2.5px;
+  background: var(--brand);
+  margin-bottom: 0.75rem;
+}
 .section-head.center { margin-inline: auto; text-align: center; }
+.section-head.center:not(:has(.eyebrow)) h2::before { margin-inline: auto; }
 .section-head.center .eyebrow::before { display: none; }
 
 /* ---------- Cards / grids ---------- */
@@ -1545,7 +1554,6 @@ figure.brand-hero-media { margin: 0; position: relative; }
 .lang-flags img { width: 19px; height: 13px; object-fit: cover; display: block; border: 1px solid rgba(20,36,46,0.12); }
 .lang-flags img.flag-ch { width: 13px; height: 13px; }
 .lang-code {
-  font-family: var(--font-mono);
   font-size: 0.76rem; font-weight: 600; letter-spacing: 0.05em;
 }
 .lang-caret {
@@ -2276,26 +2284,6 @@ textarea,
 select {
   border-radius: 3px !important;
 }
-
-/* Etichette, orari, codici, date e timbri: IBM Plex Mono */
-.eyebrow,
-.status-pill,
-.visit-strip-hours,
-.hours-table td:last-child,
-.badge,
-.stock-pill,
-.cat-pill span,
-.cg-has-page,
-.tl-year,
-.pol-card figcaption,
-.ba-tag,
-.tm-step-tag,
-.footer-bottom {
-  font-family: var(--font-mono);
-}
-.eyebrow { letter-spacing: 0.1em; font-size: 0.76rem; }
-.visit-strip-hours { font-size: 0.94rem; letter-spacing: -0.01em; }
-.pol-card figcaption { font-style: normal; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; }
 
 
 
