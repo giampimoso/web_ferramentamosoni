@@ -2,6 +2,7 @@
 import { getUi, languages, langFlags, langNames, type Lang } from "../i18n/ui";
 import { href, type Route } from "../i18n/utils";
 import { CONTACT } from "../data/site";
+import Icon from "./Icon.astro";
 
 interface Props { lang: Lang; route: Route; altUrls?: Record<Lang, string> }
 const { lang, route, altUrls } = Astro.props;
@@ -15,6 +16,10 @@ const links: { route: Route; label: string }[] = [
   { route: "chi-siamo", label: s.nav.storia },
   { route: "contatti", label: s.nav.contatti },
 ];
+
+// Italiano, tedesco e francese includono anche la bandiera svizzera (CH)
+const swissLangs = new Set<Lang>(["it", "de", "fr"]);
+const langCodes = Object.keys(languages) as Lang[];
 ---
 <header class="site-header">
   <div class="container header-inner">
@@ -26,23 +31,58 @@ const links: { route: Route; label: string }[] = [
         <a href={href(lang, l.route)} class={route === l.route ? "active" : ""}>{l.label}</a>
       ))}
       <a class="btn btn-whatsapp nav-whatsapp" href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>
+        <Icon name="whatsapp" size={18} />
         {s.nav.whatsapp}
       </a>
     </nav>
     <div class="header-right">
-      <div class="lang-switch">
-        {Object.keys(languages).map((code) => (
-          <a href={altUrls ? altUrls[code as Lang] : href(code as Lang, route)} class={code === lang ? "current" : ""} hreflang={code} title={langNames[code as Lang]} aria-label={langNames[code as Lang]}>
-            <img src={`/images/flags/${langFlags[code as Lang]}.svg`} alt="" width="20" height="15" loading="eager" />
-          </a>
-        ))}
-      </div>
+      <details class="lang-dropdown" id="lang-dropdown">
+        <summary class="lang-trigger" aria-label={langNames[lang]}>
+          <span class="lang-flags">
+            <img src={`/images/flags/${langFlags[lang]}.svg`} alt="" width="20" height="14" loading="eager" />
+            {swissLangs.has(lang) && (
+              <img class="flag-ch" src="/images/flags/ch.svg" alt="" width="14" height="14" loading="eager" />
+            )}
+          </span>
+          <span class="lang-code">{lang.toUpperCase()}</span>
+          <span class="lang-caret" aria-hidden="true">▾</span>
+        </summary>
+        <div class="lang-menu" role="menu">
+          {langCodes.map((code) => (
+            <a
+              href={altUrls ? altUrls[code] : href(code, route)}
+              class={`lang-option${code === lang ? " current" : ""}`}
+              hreflang={code}
+              role="menuitem"
+            >
+              <span class="lang-flags">
+                <img src={`/images/flags/${langFlags[code]}.svg`} alt="" width="20" height="14" loading="eager" />
+                {swissLangs.has(code) && (
+                  <img class="flag-ch" src="/images/flags/ch.svg" alt="" width="14" height="14" loading="eager" />
+                )}
+              </span>
+              <span class="lang-label">{langNames[code]}</span>
+            </a>
+          ))}
+        </div>
+      </details>
       <a class="btn btn-whatsapp header-cta" href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>
+        <Icon name="whatsapp" size={18} />
         {s.nav.whatsapp}
       </a>
       <button class="nav-toggle" aria-label={s.nav.menu}><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
+<script is:inline>
+  (function () {
+    var dd = document.getElementById("lang-dropdown");
+    if (!dd) return;
+    document.addEventListener("click", function (e) {
+      if (dd.open && !dd.contains(e.target)) dd.open = false;
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && dd.open) dd.open = false;
+    });
+  })();
+</script>

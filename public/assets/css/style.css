@@ -26,8 +26,9 @@
   --radius-sm: 10px;
   --shadow: 0 8px 24px rgba(15, 35, 48, 0.06);
   --shadow-lg: 0 20px 50px rgba(15, 35, 48, 0.13);
-  --font-display: "Fraunces", Georgia, serif;
-  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Zilla Slab", Georgia, serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --container: 1180px;
 }
 
@@ -821,8 +822,22 @@ a.product-media { display: block; }
   flex: 1; min-width: 0; margin: 0;
   font-family: var(--font-body); font-weight: 700; font-size: 1.04rem; line-height: 1.25;
 }
-.cat-group summary > svg { color: var(--muted); transform: rotate(-90deg); transition: transform 0.25s; flex-shrink: 0; }
-.cat-group[open] summary > svg { transform: rotate(90deg); }
+.cat-group summary::after {
+  content: "+";
+  font-family: var(--font-body);
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1;
+  width: 24px;
+  text-align: center;
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: color 0.2s;
+}
+.cat-group[open] summary::after {
+  content: "\2212";
+  color: var(--brand-2);
+}
 .cg-body { border-top: 1px solid var(--line); padding: 1.5rem; }
 
 /* marchio con un solo link: riga-pulsante invece di menu a tendina */
@@ -1135,8 +1150,20 @@ a.product-media { display: block; }
   cursor: pointer; list-style: none; user-select: none;
 }
 .faq-item summary::-webkit-details-marker { display: none; }
-.faq-item summary svg { color: var(--brand-2); transform: rotate(-90deg); transition: transform 0.25s; flex-shrink: 0; }
-.faq-item[open] summary svg { transform: rotate(90deg); }
+.faq-item summary::after {
+  content: "+";
+  font-family: var(--font-body);
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1;
+  width: 24px;
+  text-align: center;
+  color: var(--brand-2);
+  flex-shrink: 0;
+}
+.faq-item[open] summary::after {
+  content: "\2212";
+}
 .faq-item p { padding: 0 1.4rem 1.25rem; color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
 
 /* ---------- Pagina dedicata Top Brand (/marchi/[slug]) ---------- */
@@ -1498,18 +1525,54 @@ figure.brand-hero-media { margin: 0; position: relative; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
 
-/* ---------- Language switcher ---------- */
-.header-right { display: flex; align-items: center; gap: 0.9rem; }
-.lang-switch { display: flex; gap: 0.15rem; border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem; }
-.lang-switch a {
-  padding: 0.35rem 0.55rem; border-radius: 999px; color: var(--muted);
-  display: flex; align-items: center;
+/* ---------- Language switcher (menu a tendina con bandierina CH) ---------- */
+.header-right { display: flex; align-items: center; gap: 0.75rem; }
+.lang-dropdown { position: relative; }
+.lang-trigger {
+  list-style: none;
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.44rem 0.68rem;
+  border: 1.5px solid var(--border-ed);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer; user-select: none;
+  transition: border-color 0.2s, background 0.2s;
 }
-.lang-switch a img { width: 19px; height: auto; border-radius: 3px; display: block; }
-.lang-switch a:hover { color: var(--brand-2); }
-.lang-switch a.current { background: var(--ink); color: #fff; }
+.lang-trigger::-webkit-details-marker { display: none; }
+.lang-trigger:hover,
+.lang-dropdown[open] .lang-trigger { border-color: var(--brand); }
+.lang-flags { display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; }
+.lang-flags img { width: 19px; height: 13px; object-fit: cover; display: block; border: 1px solid rgba(20,36,46,0.12); }
+.lang-flags img.flag-ch { width: 13px; height: 13px; }
+.lang-code {
+  font-family: var(--font-mono);
+  font-size: 0.76rem; font-weight: 600; letter-spacing: 0.05em;
+}
+.lang-caret {
+  font-size: 0.7rem; color: var(--muted); line-height: 1;
+  transition: transform 0.2s;
+}
+.lang-dropdown[open] .lang-caret { transform: rotate(180deg); color: var(--brand-2); }
+.lang-menu {
+  position: absolute; top: calc(100% + 6px); right: 0; z-index: 150;
+  min-width: 178px;
+  background: var(--surface);
+  border: 1.5px solid var(--border-ed);
+  box-shadow: 0 14px 32px rgba(15, 35, 48, 0.16);
+  padding: 0.35rem;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.lang-option {
+  display: flex; align-items: center; gap: 0.65rem;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.88rem; font-weight: 500; color: var(--ink-2);
+  transition: background 0.15s, color 0.15s;
+}
+.lang-option:hover { background: var(--bg); color: var(--ink); }
+.lang-option.current { background: var(--ink); color: #fff; font-weight: 600; }
+.lang-option .lang-flags { min-width: 36px; }
 .nav-whatsapp { display: none; }
-@media (max-width: 1100px) { .lang-switch { display: flex; } .nav-whatsapp svg { width: 18px; height: 18px; } }
+@media (max-width: 1100px) { .nav-whatsapp svg { width: 18px; height: 18px; } }
 
 /* hours note inside dark card */
 .hours-note { margin-top: 1.2rem; font-size: 0.82rem; color: rgba(255,255,255,0.5); }
@@ -2165,6 +2228,7 @@ figure.brand-hero-media { margin: 0; position: relative; }
 .cta-banner,
 .review-card,
 .cg-card,
+.lang-menu,
 .tm-visit-card {
   border-radius: 0 !important;
 }
@@ -2174,6 +2238,8 @@ figure.brand-hero-media { margin: 0; position: relative; }
 .pd-actions .btn,
 .main-nav a,
 .nav-toggle,
+.lang-trigger,
+.lang-option,
 .cat-search-toggle,
 .cat-search-bar,
 .cat-pill,
@@ -2210,6 +2276,27 @@ textarea,
 select {
   border-radius: 3px !important;
 }
+
+/* Etichette, orari, codici, date e timbri: IBM Plex Mono */
+.eyebrow,
+.status-pill,
+.visit-strip-hours,
+.hours-table td:last-child,
+.badge,
+.stock-pill,
+.cat-pill span,
+.cg-has-page,
+.tl-year,
+.pol-card figcaption,
+.ba-tag,
+.tm-step-tag,
+.footer-bottom {
+  font-family: var(--font-mono);
+}
+.eyebrow { letter-spacing: 0.1em; font-size: 0.76rem; }
+.visit-strip-hours { font-size: 0.94rem; letter-spacing: -0.01em; }
+.pol-card figcaption { font-style: normal; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; }
+
 
 
 

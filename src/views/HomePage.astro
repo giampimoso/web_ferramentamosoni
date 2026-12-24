@@ -145,7 +145,6 @@ const deckImgs = GALLERY_PHOTOS.map((p) => p.img);
             <article class="svc-card svc-slide" data-carousel-slide>
               <div class="svc-media">
                 <img class={`svc-img${isContain ? " svc-img-contain" : ""}`} src={`${item.img}?v=3`} alt={item.title} loading="lazy" />
-                <div class="svc-icon-badge" aria-hidden="true"><Icon name={item.icon} size={20} /></div>
               </div>
               <div class="svc-body">
                 <h3>{item.title}</h3>
