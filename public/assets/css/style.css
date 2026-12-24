@@ -26,7 +26,7 @@
   --radius-sm: 10px;
   --shadow: 0 8px 24px rgba(15, 35, 48, 0.06);
   --shadow-lg: 0 20px 50px rgba(15, 35, 48, 0.13);
-  --font-display: "Zilla Slab", Georgia, serif;
+  --font-display: "Special Elite", Georgia, serif;
   --font-body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --container: 1180px;
@@ -60,7 +60,7 @@ ul { list-style: none; }
 }
 
 /* ---------- Typography ---------- */
-h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; font-weight: 600; letter-spacing: -0.01em; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.18; font-weight: 400; letter-spacing: 0; }
 h1 { font-size: clamp(2.4rem, 5.4vw, 4rem); }
 h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); }
 h3 { font-size: 1.25rem; }
@@ -172,7 +172,7 @@ h3 { font-size: 1.25rem; }
 }
 /* ~8% più piccolo del clamp globale: evita overflow di parole lunghe (es. "Eisenwarenhandlung") su mobile */
 .hero h1 { margin-bottom: 1.2rem; font-size: clamp(2.15rem, 4.7vw, 3.65rem); overflow-wrap: break-word; }
-.hero h1 em { font-style: italic; color: #9cccec; }
+.hero h1 em { font-style: normal; color: #9cccec; }
 .hero p { font-size: 1.15rem; color: rgba(255,255,255,0.82); max-width: 56ch; margin-bottom: 2rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2.6rem; }
 /* Targhette hero: sempre pallini tondi con sola icona, centrati in basso nella
