@@ -2210,3 +2210,51 @@ figure.brand-hero-media { margin: 0; position: relative; }
 .tm-visit-copy p { color: rgba(255, 255, 255, 0.82); max-width: 58ch; font-size: 0.98rem; }
 .tm-visit-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; }
 
+/* ============================================================
+   TEMA 100% SQUADRATO (test — un blocco unico, facile da togliere)
+   ============================================================ */
+:root {
+  --radius: 0px;
+  --radius-sm: 0px;
+}
+.btn,
+.main-nav a,
+.nav-toggle,
+.card,
+.card-icon,
+.pol-card,
+.svc-stage,
+.svc-counter,
+.svc-box,
+.svc-box .svc-more,
+.svc-arrow,
+.carousel-btn,
+.carousel-dot,
+.cat-card,
+.deck-card,
+.year-badge,
+.status-pill,
+.badge,
+.filter-btn,
+.pd-actions .btn,
+.cta-banner,
+.google-rating-badge,
+.review-card,
+.lang-switch,
+.lang-switch a,
+.lang-banner,
+.lang-banner-btn,
+.cg-card,
+.cg-chip,
+.cg-tag,
+.cg-pill,
+.cg-search input,
+.tm-zones li,
+.tm-visit-card,
+input,
+textarea,
+select {
+  border-radius: 0 !important;
+}
+
+
