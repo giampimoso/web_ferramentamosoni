@@ -4,7 +4,7 @@ import { getUi, type Lang } from "../i18n/ui";
 import { href } from "../i18n/utils";
 import { BRAND_STRIP } from "../data/catalogs";
 import { GALLERY_PHOTOS } from "../data/installations";
-import { CONTACT } from "../data/site";
+import { CONTACT, HOURS } from "../data/site";
 import Icon from "../components/Icon.astro";
 import ProductCard from "../components/ProductCard.astro";
 import CtaBanner from "../components/CtaBanner.astro";
@@ -17,6 +17,54 @@ const s = getUi(lang);
 const products = await getCollection("products");
 const featured = products.filter((p) => p.data.featured);
 
+const primaryCtaHref = products.length > 0 ? href(lang, "prodotti") : href(lang, "cataloghi");
+const primaryCtaLabel =
+  products.length > 0
+    ? s.hero.ctaOffers
+    : lang === "de"
+      ? "Kataloge entdecken"
+      : lang === "en"
+        ? "Explore catalogues"
+        : lang === "fr"
+          ? "Voir les catalogues"
+          : "Scopri i cataloghi";
+
+const visitCopy = {
+  it: {
+    title: "Passa in Via Romita 20, Domodossola",
+    hours: "Lun–Ven 8:00–12:00 / 14:30–19:00 · Sab 8:30–12:30",
+    parking: "Largo posteggio disponibile",
+    cta: "Orari e indicazioni",
+  },
+  de: {
+    title: "Besuchen Sie uns in der Via Romita 20, Domodossola",
+    hours: "Mo–Fr 8:00–12:00 / 14:30–19:00 · Sa 8:30–12:30",
+    parking: "Großer Parkplatz verfügbar",
+    cta: "Öffnungszeiten & Anfahrt",
+  },
+  en: {
+    title: "Visit us at Via Romita 20, Domodossola",
+    hours: "Mon–Fri 8:00–12:00 / 14:30–19:00 · Sat 8:30–12:30",
+    parking: "Ample parking available",
+    cta: "Hours & directions",
+  },
+  fr: {
+    title: "Passez Via Romita 20, Domodossola",
+    hours: "Lun–Ven 8h00–12h00 / 14h30–19h00 · Sam 8h30–12h30",
+    parking: "Grand parking disponible",
+    cta: "Horaires et accès",
+  },
+}[lang];
+
+const polaroids = [
+  { src: "/images/documento-1917.jpg", cap: "16 ott. 1917", top: true },
+  { src: "/images/brands/ViaBriona.jpg", cap: "Via Briona" },
+  { src: "/images/story-1950.jpg", cap: "Anni '50" },
+  { src: "/images/story-1990.jpg", cap: "Anni '90" },
+];
+
+const intervalsJson = JSON.stringify(HOURS.map(({ jsDay, intervals }) => ({ jsDay, intervals })));
+
 const catImgs = [
   "/images/elettroutensili.jpg?v=2",
   "/images/stufa-rizzoli.jpg?v=2",
@@ -25,7 +73,6 @@ const catImgs = [
 ];
 /* Deck installazioni: legge tutte le foto dalla galleria di /installazioni/ */
 const deckImgs = GALLERY_PHOTOS.map((p) => p.img);
-const chipIcons = ["flame", "wrench", "key", "check"];
 ---
 
 <!-- ============ HERO ============ -->
@@ -33,20 +80,12 @@ const chipIcons = ["flame", "wrench", "key", "check"];
   <div class="hero-bg"></div>
   <div class="container hero-content">
     <h1 set:html={s.hero.titleHtml}></h1>
-    <p><br></p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href={href(lang, "prodotti")}>
-        {s.hero.ctaOffers}
+      <a class="btn btn-primary" href={primaryCtaHref}>
+        {primaryCtaLabel}
         <Icon name="arrow" size={18} />
       </a>
       <a class="btn btn-ghost" href={href(lang, "contatti")}>{s.hero.ctaContact}</a>
-    </div>
-    <div class="hero-chips">
-      {s.hero.chips.map((c, i) => (
-        <button class="chip" type="button" aria-expanded="false">
-          <Icon name={chipIcons[i]} size={15} /><span class="chip-label">{c}</span>
-        </button>
-      ))}
     </div>
   </div>
 </section>
@@ -79,7 +118,6 @@ const chipIcons = ["flame", "wrench", "key", "check"];
 <section class="section">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">{s.services.eyebrow}</span>
       <h2>{s.services.title}</h2>
       <p class="lead">{s.services.lead}</p>
     </div>
@@ -98,13 +136,9 @@ const chipIcons = ["flame", "wrench", "key", "check"];
             item.icon === "globe"
               ? { to: href(lang, "tax-free"), label: lang === "de" ? "So funktioniert STAMP" : lang === "en" ? "How STAMP works" : lang === "fr" ? "Comment fonctionne STAMP" : "Come funziona con STAMP", external: false }
               : item.icon === "flame"
-                ? { to: href(lang, "installazioni"), label: s.gallery.cta, external: false }
+                ? { to: href(lang, "installazioni"), label: lang === "de" ? "Unsere Installationen" : lang === "en" ? "Our installations" : lang === "fr" ? "Nos installations" : "Come lavoriamo e foto", external: false }
                 : item.icon === "truck"
-                  ? {
-                      to: `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(pelletWaMsg)}`,
-                      label: lang === "de" ? "Per WhatsApp anfragen" : lang === "en" ? "Ask on WhatsApp" : lang === "fr" ? "Demander sur WhatsApp" : "Chiedi su WhatsApp",
-                      external: true,
-                    }
+                  ? { to: `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(pelletWaMsg)}`, label: lang === "de" ? "Per WhatsApp anfragen" : lang === "en" ? "Ask on WhatsApp" : lang === "fr" ? "Demander sur WhatsApp" : "Chiedi su WhatsApp", external: true }
                   : null;
           const isContain = item.img.endsWith(".webp");
           return (
@@ -153,7 +187,6 @@ const chipIcons = ["flame", "wrench", "key", "check"];
 <section class="section section-alt">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">{s.categories.eyebrow}</span>
       <h2>{s.categories.title}</h2>
       <p class="lead">{s.categories.lead}</p>
     </div>
@@ -171,7 +204,6 @@ const chipIcons = ["flame", "wrench", "key", "check"];
 <section class="section">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">{s.gallery.eyebrow}</span>
       <h2>{s.gallery.title}</h2>
       <p class="lead">{s.gallery.lead}</p>
     </div>
@@ -206,7 +238,6 @@ const chipIcons = ["flame", "wrench", "key", "check"];
 <section class="section">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">{s.featured.eyebrow}</span>
       <h2>{s.featured.title}</h2>
       <p class="lead">{s.featured.lead}</p>
     </div>
@@ -223,33 +254,63 @@ const chipIcons = ["flame", "wrench", "key", "check"];
 </section>
 )}
 
-<!-- ============ STORIA ============ -->
+<!-- ============ STORIA (Polaroid storiche a ventaglio) ============ -->
 <section class="section section-alt">
   <div class="container split">
-    <div class="split-media reveal" style="--img:url('/images/story-1950.jpg')">
-      <div class="year-badge"><b>{s.story.badgeTop}</b><small>{s.story.badgeSub}</small></div>
+    <div
+      class="story-polaroids reveal"
+      onclick="this.classList.toggle('is-open')"
+      role="button"
+      tabindex="0"
+      aria-label={s.story.title}
+    >
+      {polaroids.map((p) => (
+        <figure class="pol-card">
+          <img src={p.src} alt={p.cap} style={p.top ? "object-position:top" : undefined} loading="lazy" />
+          <figcaption>{p.cap}</figcaption>
+        </figure>
+      ))}
     </div>
     <div class="split-body reveal">
-      <span class="eyebrow">{s.story.eyebrow}</span>
       <h2>{s.story.title}</h2>
       <p>{s.story.p1}</p>
       <p>{s.story.p2}</p>
-      <ul class="check-list">
-        {s.story.checks.map((c) => (
-          <li><Icon name="check" size={20} />{c}</li>
-        ))}
-      </ul>
-      <a class="btn btn-primary" href={href(lang, "chi-siamo")}>{s.story.cta}</a>
+      <a class="btn btn-primary" href={href(lang, "chi-siamo")}>
+        {s.story.cta}
+        <Icon name="arrow" size={18} />
+      </a>
     </div>
   </div>
 </section>
 
-<!-- ============ STATS ============ -->
+<!-- ============ PASSA IN NEGOZIO (stato live + orari + posteggio) ============ -->
 <section class="section section-dark">
-  <div class="container stats">
-    {s.stats.map((st) => (
-      <div class="stat reveal"><b data-stat-value={st.value}>{st.value}</b><span>{st.label}</span></div>
-    ))}
+  <div class="container visit-strip reveal">
+    <div class="visit-strip-main">
+      <span
+        id="status-pill"
+        class="status-pill"
+        data-intervals={intervalsJson}
+        data-open={s.hours.open}
+        data-closed={s.hours.closed}
+      ></span>
+      <h2>{visitCopy.title}</h2>
+      <p class="visit-strip-hours">{visitCopy.hours}</p>
+      <p class="visit-strip-note">
+        <Icon name="pin" size={16} />
+        {visitCopy.parking}
+      </p>
+    </div>
+    <div class="visit-strip-actions">
+      <a class="btn btn-primary" href={`tel:${CONTACT.phone}`}>
+        <Icon name="phone" size={18} />
+        {CONTACT.phoneDisplay}
+      </a>
+      <a class="btn btn-ghost" href={href(lang, "contatti")}>
+        {visitCopy.cta}
+        <Icon name="arrow" size={18} />
+      </a>
+    </div>
   </div>
 </section>
 

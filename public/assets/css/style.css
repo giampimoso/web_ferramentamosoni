@@ -4,12 +4,14 @@
    ============================================================ */
 
 :root {
-  --bg: #f5f9f6;
+  --bg: #f3efe6;
+  --bg-alt: #ebe5d8;
   --surface: #ffffff;
   --ink: #14242e;
   --ink-2: #28383f;
-  --muted: #5c6b72;
-  --line: #dde8e1;
+  --muted: #55646b;
+  --line: #ddd6c7;
+  --border-ed: rgba(20, 36, 46, 0.16);
   --brand: #4e9e3a;
   --brand-2: #3b7d2c;
   --brand-soft: #e7f3df;
@@ -20,10 +22,10 @@
   --dark-2: #173244;
   --green: #1e9e6a;
   --red: #d64545;
-  --radius: 18px;
-  --radius-sm: 12px;
-  --shadow: 0 10px 30px rgba(15, 35, 48, 0.08);
-  --shadow-lg: 0 24px 60px rgba(15, 35, 48, 0.14);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 8px 24px rgba(15, 35, 48, 0.06);
+  --shadow-lg: 0 20px 50px rgba(15, 35, 48, 0.13);
   --font-display: "Fraunces", Georgia, serif;
   --font-body: "Inter", system-ui, -apple-system, sans-serif;
   --container: 1180px;
@@ -105,7 +107,7 @@ h3 { font-size: 1.25rem; }
 /* ---------- Header ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 100;
-  background: rgba(245, 249, 246, 0.88);
+  background: rgba(243, 239, 230, 0.9);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid transparent;
   transition: border-color 0.3s, box-shadow 0.3s;
@@ -213,10 +215,11 @@ h3 { font-size: 1.25rem; }
 /* ---------- Sections ---------- */
 .section { padding: 5.5rem 0; }
 @media (max-width: 640px) { .section { padding: 4rem 0; } }
-.section-alt { background: var(--surface); }
+.section-alt { background: var(--bg-alt); }
 .section-dark { background: var(--dark); color: #fff; }
 .section-head { max-width: 680px; margin-bottom: 3rem; }
-.section-head h2 { margin: 0.6rem 0 0.9rem; }
+.section-head h2 { margin: 0 0 0.85rem; }
+.section-head .eyebrow + h2 { margin-top: 0.6rem; }
 .section-head.center { margin-inline: auto; text-align: center; }
 .section-head.center .eyebrow::before { display: none; }
 
@@ -244,11 +247,90 @@ h3 { font-size: 1.25rem; }
 }
 
 .card {
-  background: var(--surface); border: 1px solid var(--line);
+  background: var(--surface); border: 1.5px solid var(--border-ed);
   border-radius: var(--radius); padding: 1.8rem;
   transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
 }
-.card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: rgba(78,158,58,0.4); }
+.card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: rgba(78,158,58,0.45); }
+
+/* ---------- Home: Polaroid storiche a ventaglio ---------- */
+.story-polaroids {
+  position: relative;
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+}
+.pol-card {
+  position: absolute;
+  width: clamp(165px, 22vw, 220px);
+  background: #fff;
+  padding: 9px 9px 30px;
+  border-radius: 3px;
+  border: 1px solid rgba(15, 35, 48, 0.14);
+  box-shadow: 0 16px 36px rgba(15, 35, 48, 0.22);
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.4s;
+}
+.pol-card img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  display: block;
+  background: #e9e4d8;
+}
+.pol-card figcaption {
+  text-align: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--ink-2);
+  margin-top: 8px;
+}
+.pol-card:nth-child(1) { transform: translate(-36px, -6px) rotate(-8deg); z-index: 4; }
+.pol-card:nth-child(2) { transform: translate(-10px, 4px) rotate(-2deg); z-index: 3; }
+.pol-card:nth-child(3) { transform: translate(16px, -2px) rotate(4deg); z-index: 2; }
+.pol-card:nth-child(4) { transform: translate(38px, 6px) rotate(10deg); z-index: 1; }
+@media (hover: hover) {
+  .story-polaroids:hover .pol-card:nth-child(1) { transform: translate(-130px, -8px) rotate(-14deg); }
+  .story-polaroids:hover .pol-card:nth-child(2) { transform: translate(-44px, 4px) rotate(-5deg); }
+  .story-polaroids:hover .pol-card:nth-child(3) { transform: translate(46px, -4px) rotate(5deg); }
+  .story-polaroids:hover .pol-card:nth-child(4) { transform: translate(132px, 8px) rotate(13deg); }
+}
+.story-polaroids.is-open .pol-card:nth-child(1) { transform: translate(-130px, -8px) rotate(-14deg); }
+.story-polaroids.is-open .pol-card:nth-child(2) { transform: translate(-44px, 4px) rotate(-5deg); }
+.story-polaroids.is-open .pol-card:nth-child(3) { transform: translate(46px, -4px) rotate(5deg); }
+.story-polaroids.is-open .pol-card:nth-child(4) { transform: translate(132px, 8px) rotate(13deg); }
+@media (max-width: 640px) {
+  .story-polaroids { min-height: 270px; }
+  .pol-card { width: 150px; padding: 7px 7px 24px; }
+  .story-polaroids.is-open .pol-card:nth-child(1) { transform: translate(-76px, -6px) rotate(-12deg); }
+  .story-polaroids.is-open .pol-card:nth-child(2) { transform: translate(-26px, 4px) rotate(-4deg); }
+  .story-polaroids.is-open .pol-card:nth-child(3) { transform: translate(26px, -4px) rotate(4deg); }
+  .story-polaroids.is-open .pol-card:nth-child(4) { transform: translate(76px, 6px) rotate(12deg); }
+}
+
+/* ---------- Home: fascia scura "Passa in Via Romita 20" ---------- */
+.visit-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.visit-strip-main h2 { color: #fff; margin: 0.7rem 0 0.5rem; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.visit-strip-hours { color: rgba(255, 255, 255, 0.88); font-size: 1.02rem; margin: 0 0 0.45rem; }
+.visit-strip-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #9cccec;
+  font-size: 0.94rem;
+  font-weight: 500;
+  margin: 0;
+}
+.visit-strip-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; }
 .card-icon {
   width: 52px; height: 52px; border-radius: 14px;
   background: var(--brand-soft); color: var(--brand-2);

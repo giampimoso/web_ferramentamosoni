@@ -88,7 +88,7 @@ function initReveal() {
 function initHours() {
   const pill = document.getElementById("status-pill");
   const rows = document.querySelectorAll(".hours-table tr[data-jsday]");
-  if (!pill || !rows.length) return;
+  if (!pill) return;
 
   const intervals = JSON.parse(pill.dataset.intervals || "[]");
   const now = new Date();

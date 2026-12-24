@@ -67,8 +67,8 @@ export const ui = {
     story: {
       eyebrow: "La nostra storia",
       title: "Oltre un secolo di storia",
-      p1: "L'azienda Mosoni nasce nel 1917, quando Remigio Mosoni aprì un'attività di commercio al dettaglio e ingrosso nel centro di Domodossola.",
-      p2: "Oggi la Ferramenta Mosoni è un'attività storica a Domodossola, specializzata in ferramenta e utensileria, stufe e termostufe a legna e a pellet delle migliori marche.",
+      p1: "Il 16 ottobre 1917 Remigio Mosoni aprì la sua bottega di ferramenta, coltelleria e cordami in Via Briona a Domodossola.",
+      p2: "Quattro generazioni dopo siamo in Via Romita 20: ferramenta, utensili, stufe e cucine a legna o pellet, elettrodomestici e ricambi con consulenza diretta al banco.",
       checks: [
         "Quattro generazioni di esperienza nel settore",
         "Installazione e collaudo certificato delle stufe",
@@ -197,10 +197,10 @@ export const ui = {
     contact: {
       eyebrow: "Siamo qui per te",
       title: "Contatti & orari",
-      lead: "Non esitare a raggiungerci tramite le informazioni di contatto qui sotto, oppure inviaci un messaggio direttamente dal modulo.",
+      lead: "Passa in negozio in Via Romita 20 (largo posteggio disponibile), chiamaci o scrivici su WhatsApp.",
       cards: {
         phone: { title: "Telefono & WhatsApp", sub: "Anche su WhatsApp allo stesso numero." },
-        email: { title: "Email", sub: "Rispondiamo in genere entro un giorno lavorativo." },
+        email: { title: "Email", sub: "Per richieste non urgenti; per risposte rapide meglio telefono o WhatsApp." },
         address: { title: "Dove siamo", sub: "Nel centro di Domodossola, Ossola. Largo posteggio disponibile." },
         social: { title: "Social", sub: "Seguici per offerte e novità dal negozio." },
       },
@@ -249,7 +249,7 @@ export const ui = {
       cta: "Torna alla home",
     },
     footer: {
-      tagline: "Ferramenta, utensileria, stufe e articoli per la casa a Domodossola, nel cuore dell'Ossola.",
+      tagline: "Via Romita 20, Domodossola · Ferramenta, stufe ed elettrodomestici dal 1917.",
       navTitle: "Navigazione",
       contactTitle: "Contatti",
       servicesTitle: "Servizi",
@@ -339,8 +339,8 @@ export const ui = {
     story: {
       eyebrow: "Unsere Geschichte",
       title: "Über ein Jahrhundert Geschichte",
-      p1: "Das Unternehmen Mosoni wurde 1917 gegründet, als Remigio Mosoni ein Einzel- und Großhandelsgeschäft im Zentrum von Domodossola eröffnete.",
-      p2: "Heute ist die Ferramenta Mosoni ein traditionsreiches Geschäft in Domodossola, spezialisiert auf Eisenwaren und Werkzeuge sowie Holz- und Pelletöfen der besten Marken.",
+      p1: "Am 16. Oktober 1917 eröffnete Remigio Mosoni sein Geschäft für Eisenwaren, Schneidwaren und Seile in der Via Briona in Domodossola.",
+      p2: "Vier Generationen später finden Sie uns in der Via Romita 20: Eisenwaren, Werkzeuge, Holz- und Pelletöfen, Haushaltsgeräte und Ersatzteile mit persönlicher Beratung.",
       checks: [
         "Vier Generationen Erfahrung in der Branche",
         "Zertifizierte Installation und Abnahme der Öfen",
@@ -466,10 +466,10 @@ export const ui = {
     contact: {
       eyebrow: "Wir sind für Sie da",
       title: "Kontakt & Öffnungszeiten",
-      lead: "Erreichen Sie uns über die untenstehenden Kontaktdaten oder senden Sie uns direkt eine Nachricht über das Formular.",
+      lead: "Besuchen Sie uns in der Via Romita 20 (großer Parkplatz verfügbar), rufen Sie uns an oder schreiben Sie per WhatsApp.",
       cards: {
         phone: { title: "Telefon & WhatsApp", sub: "Auch auf WhatsApp unter derselben Nummer." },
-        email: { title: "E-Mail", sub: "Wir antworten in der Regel innerhalb eines Werktags." },
+        email: { title: "E-Mail", sub: "Für nicht dringende Anfragen; schneller geht es telefonisch oder per WhatsApp." },
         address: { title: "Wo wir sind", sub: "Im Zentrum von Domodossola, Ossola. Großer Parkplatz vorhanden." },
         social: { title: "Social", sub: "Folgen Sie uns für Angebote und Neuigkeiten." },
       },
@@ -518,7 +518,7 @@ export const ui = {
       cta: "Zur Startseite",
     },
     footer: {
-      tagline: "Eisenwaren, Werkzeuge, Öfen und Haushaltsartikel in Domodossola, im Herzen der Ossola.",
+      tagline: "Via Romita 20, Domodossola · Eisenwaren, Öfen und Haushaltsgeräte seit 1917.",
       navTitle: "Navigation",
       contactTitle: "Kontakt",
       servicesTitle: "Dienstleistungen",
@@ -608,8 +608,8 @@ export const ui = {
     story: {
       eyebrow: "Our story",
       title: "Over a century of history",
-      p1: "The Mosoni company was founded in 1917, when Remigio Mosoni opened a retail and wholesale business in the centre of Domodossola.",
-      p2: "Today Ferramenta Mosoni is a long-established shop in Domodossola, specialised in hardware and tools and in wood and pellet stoves from top brands.",
+      p1: "On 16 October 1917 Remigio Mosoni opened his hardware, cutlery and rope shop on Via Briona in Domodossola.",
+      p2: "Four generations later we are at Via Romita 20: hardware, tools, wood and pellet stoves, appliances and spare parts with direct counter advice.",
       checks: [
         "Four generations of industry experience",
         "Certified stove installation and commissioning",
@@ -735,10 +735,10 @@ export const ui = {
     contact: {
       eyebrow: "We're here for you",
       title: "Contact & opening hours",
-      lead: "Reach us using the contact details below, or send us a message directly from the form.",
+      lead: "Drop by our shop at Via Romita 20 (ample parking available), call us or message us on WhatsApp.",
       cards: {
         phone: { title: "Phone & WhatsApp", sub: "Also on WhatsApp at the same number." },
-        email: { title: "Email", sub: "We usually reply within one business day." },
+        email: { title: "Email", sub: "For non-urgent enquiries; call or WhatsApp us for a quicker answer." },
         address: { title: "Where we are", sub: "In the centre of Domodossola, Ossola. Spacious parking available." },
         social: { title: "Social", sub: "Follow us for offers and news from the store." },
       },
@@ -787,7 +787,7 @@ export const ui = {
       cta: "Back to home",
     },
     footer: {
-      tagline: "Hardware, tools, stoves and household goods in Domodossola, in the heart of Ossola.",
+      tagline: "Via Romita 20, Domodossola · Hardware, stoves and appliances since 1917.",
       navTitle: "Navigation",
       contactTitle: "Contact",
       servicesTitle: "Services",
@@ -877,8 +877,8 @@ export const ui = {
     story: {
       eyebrow: "Notre histoire",
       title: "Plus d'un siècle d'histoire",
-      p1: "L'entreprise Mosoni est née en 1917, lorsque Remigio Mosoni a ouvert un commerce de détail et de gros au centre de Domodossola.",
-      p2: "Aujourd'hui, la Ferramenta Mosoni est un commerce historique à Domodossola, spécialisé dans la quincaillerie et l'outillage ainsi que dans les poêles et thermopoêles à bois et à granulés des meilleures marques.",
+      p1: "Le 16 octobre 1917, Remigio Mosoni a ouvert sa boutique de quincaillerie, coutellerie et cordages dans la Via Briona à Domodossola.",
+      p2: "Quatre générations plus tard, nous sommes Via Romita 20 : quincaillerie, outils, poêles à bois et granulés, électroménager et pièces détachées avec conseil au comptoir.",
       checks: [
         "Quatre générations d'expérience dans le secteur",
         "Installation et mise en service certifiées des poêles",
@@ -1004,10 +1004,10 @@ export const ui = {
     contact: {
       eyebrow: "Nous sommes là pour vous",
       title: "Contact & horaires",
-      lead: "Contactez-nous via les coordonnées ci-dessous, ou envoyez-nous un message directement depuis le formulaire.",
+      lead: "Passez au magasin Via Romita 20 (grand parking disponible), appelez-nous ou écrivez-nous sur WhatsApp.",
       cards: {
         phone: { title: "Téléphone & WhatsApp", sub: "Aussi sur WhatsApp au même numéro." },
-        email: { title: "E-mail", sub: "Nous répondons en général sous un jour ouvrable." },
+        email: { title: "E-mail", sub: "Pour les demandes non urgentes ; privilégiez le téléphone ou WhatsApp pour une réponse rapide." },
         address: { title: "Où nous trouver", sub: "Au centre de Domodossola, Ossola. Grand parking disponible." },
         social: { title: "Réseaux sociaux", sub: "Suivez-nous pour les offres et les nouveautés du magasin." },
       },
@@ -1056,7 +1056,7 @@ export const ui = {
       cta: "Retour à l'accueil",
     },
     footer: {
-      tagline: "Quincaillerie, outillage, poêles et articles pour la maison à Domodossola, au cœur de l'Ossola.",
+      tagline: "Via Romita 20, Domodossola · Quincaillerie, poêles et électroménager depuis 1917.",
       navTitle: "Navigation",
       contactTitle: "Contact",
       servicesTitle: "Services",

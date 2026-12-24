@@ -137,24 +137,6 @@ const shopPhotos = [
 </section>
 )}
 
-<!-- ============ VALORI ============ -->
-<section class="section section-alt">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">{sp.valuesEyebrow}</span>
-    </div>
-    <div class="grid grid-3">
-      {sp.values.map((v) => (
-        <div class="card reveal">
-          <div class="card-icon"><Icon name={v.icon} /></div>
-          <h3>{v.title}</h3>
-          <p>{v.text}</p>
-        </div>
-      ))}
-    </div>
-  </div>
-</section>
-
 <!-- ============ RECENSIONI GOOGLE ============ -->
 <GoogleReviews lang={lang} />
 
