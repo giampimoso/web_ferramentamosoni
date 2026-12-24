@@ -64,11 +64,11 @@ h1 { font-size: clamp(2.4rem, 5.4vw, 4rem); }
 h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); }
 h3 { font-size: 1.25rem; }
 .eyebrow {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em;
-  text-transform: uppercase; color: var(--brand-2);
+  display: block;
+  font-size: 0; line-height: 0;
+  margin-bottom: 0.75rem;
 }
-.eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--brand); border-radius: 2px; }
+.eyebrow::before { content: ""; display: block; width: 32px; height: 2.5px; background: var(--brand); }
 .lead { color: var(--muted); font-size: 1.08rem; max-width: 62ch; }
 
 /* ---------- Buttons ---------- */
@@ -219,7 +219,6 @@ h3 { font-size: 1.25rem; }
 .section-dark { background: var(--dark); color: #fff; }
 .section-head { max-width: 680px; margin-bottom: 3rem; }
 .section-head h2 { margin: 0 0 0.85rem; }
-.section-head .eyebrow + h2 { margin-top: 0.6rem; }
 .section-head:not(:has(.eyebrow)) h2::before,
 .split-body:not(:has(.eyebrow)) h2::before {
   content: "";
@@ -230,8 +229,8 @@ h3 { font-size: 1.25rem; }
   margin-bottom: 0.75rem;
 }
 .section-head.center { margin-inline: auto; text-align: center; }
-.section-head.center:not(:has(.eyebrow)) h2::before { margin-inline: auto; }
-.section-head.center .eyebrow::before { display: none; }
+.section-head.center:not(:has(.eyebrow)) h2::before,
+.section-head.center .eyebrow::before { margin-inline: auto; }
 
 /* ---------- Cards / grids ---------- */
 .grid { display: grid; gap: 1.4rem; }
@@ -555,12 +554,12 @@ h3 { font-size: 1.25rem; }
 /* ---------- Product cards ---------- */
 .filters { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2.4rem; }
 .filter-btn {
-  padding: 0.55rem 1.15rem; border-radius: 999px;
-  border: 1.5px solid var(--line); background: var(--surface);
-  font-size: 0.88rem; font-weight: 600; color: var(--muted);
-  cursor: pointer; transition: 0.2s;
+  padding: 0.55rem 1.15rem; border-radius: 3px;
+  border: 2px solid var(--border-ed); background: var(--surface);
+  font-size: 0.88rem; font-weight: 600; color: var(--ink);
+  cursor: pointer; transition: all 0.2s ease;
 }
-.filter-btn:hover { border-color: var(--brand); color: var(--brand-2); }
+.filter-btn:hover { border-color: var(--ink); background: var(--bg-alt); color: var(--ink); }
 .filter-btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
 @media (max-width: 880px) {
   /* mobile: filtri in una riga scorrevole a filo schermo, con snap */
@@ -957,18 +956,18 @@ a.product-media { display: block; }
 }
 .cg-action-primary {
   display: inline-flex; align-items: center; gap: 0.45rem;
-  padding: 0.5rem 0.95rem; border-radius: 999px;
-  background: var(--brand-soft); color: var(--brand-2);
-  font-size: 0.86rem; font-weight: 700; transition: background 0.2s, transform 0.2s;
+  padding: 0.55rem 1.05rem; border-radius: 3px;
+  background: var(--brand); color: #fff; border: 2px solid var(--brand);
+  font-size: 0.88rem; font-weight: 600; transition: all 0.25s ease;
 }
-.cg-action-primary:hover { background: #d6ecc9; transform: translateY(-1px); }
+.cg-action-primary:hover { background: var(--brand-2); border-color: var(--brand-2); transform: translateY(-2px); }
 .cg-action-secondary {
   display: inline-flex; align-items: center; gap: 0.4rem;
-  padding: 0.48rem 0.9rem; border-radius: 999px;
-  background: var(--azure-soft); color: var(--azure-2);
-  font-size: 0.85rem; font-weight: 600; transition: background 0.2s;
+  padding: 0.55rem 1.05rem; border-radius: 3px;
+  background: transparent; color: var(--ink); border: 2px solid var(--ink);
+  font-size: 0.88rem; font-weight: 600; transition: all 0.25s ease;
 }
-.cg-action-secondary:hover { background: #cfe4f4; }
+.cg-action-secondary:hover { background: var(--ink); color: #fff; transform: translateY(-2px); }
 
 /* Le Creuset: opacità ridotta + simbolo informativo per fine vita */
 .cat-single-eol {
@@ -1193,30 +1192,30 @@ a.product-media { display: block; }
 .brand-hero-copy p { margin: 0 0 1.1rem; max-width: 64ch; font-size: 0.98rem; }
 .brand-hero-links { display: flex; flex-wrap: wrap; gap: 0.55rem; }
 .brand-mini-link {
-  display: inline-flex; align-items: center; gap: 0.4rem;
-  padding: 0.42rem 0.85rem; border-radius: 999px;
-  font-size: 0.83rem; font-weight: 600;
-  color: rgba(255, 255, 255, 0.9);
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  transition: background 0.2s, border-color 0.2s;
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.58rem 1.1rem; border-radius: 3px;
+  font-size: 0.88rem; font-weight: 600;
+  color: #fff;
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  transition: all 0.25s ease;
 }
-.brand-mini-link:hover { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.45); }
-.brand-mini-wa { background: rgba(37, 211, 102, 0.16); border-color: rgba(37, 211, 102, 0.45); color: #bdf6d2; }
-.brand-mini-wa:hover { background: rgba(37, 211, 102, 0.28); color: #fff; }
-.brand-mini-light { background: var(--surface); border-color: var(--line); color: var(--ink); }
-.brand-mini-light:hover { border-color: var(--brand); color: var(--brand-2); }
+.brand-mini-link:hover { background: rgba(255, 255, 255, 0.12); border-color: #fff; transform: translateY(-2px); }
+.brand-mini-wa { background: #25d366; border-color: #25d366; color: #fff; }
+.brand-mini-wa:hover { background: #1eb856; border-color: #1eb856; color: #fff; }
+.brand-mini-light { background: transparent; border-color: var(--ink); color: var(--ink); }
+.brand-mini-light:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
 .brand-footer-cta {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem;
-  background: var(--surface); border: 1px solid var(--line);
+  background: var(--surface); border: 1.5px solid var(--border-ed);
   border-radius: var(--radius); padding: 1.6rem 1.8rem;
 }
 .brand-footer-cta h2 { font-size: clamp(1.3rem, 2.4vw, 1.65rem); margin-bottom: 0.3rem; }
 .brand-footer-cta p { color: var(--muted); font-size: 0.93rem; max-width: 56ch; }
 .brand-footer-cta .brand-mini-wa {
-  background: #e9f9ef; border-color: #b7ebc9; color: #167a3a;
+  background: #25d366; border-color: #25d366; color: #fff;
 }
-.brand-footer-cta .brand-mini-wa:hover { background: #d5f4e1; }
+.brand-footer-cta .brand-mini-wa:hover { background: #1eb856; border-color: #1eb856; color: #fff; }
 @media (max-width: 640px) {
   .brand-hero { padding-top: 5.5rem; padding-bottom: 1.8rem; }
   .brand-hero-copy p { font-size: 0.92rem; }
@@ -2260,6 +2259,9 @@ figure.brand-hero-media { margin: 0; position: relative; }
 .cg-pill,
 .cg-search input,
 .brand-mini-link,
+.eol-pill,
+.other-brand-pill,
+.tbb-chip,
 .filter-btn,
 .products-search,
 .map-revoke,
