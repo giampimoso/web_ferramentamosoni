@@ -74,7 +74,7 @@ h3 { font-size: 1.25rem; }
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex; align-items: center; gap: 0.55rem;
-  padding: 0.85rem 1.55rem; border-radius: 5px;
+  padding: 0.85rem 1.55rem; border-radius: 12px;
   font-weight: 600; font-size: 0.95rem; cursor: pointer;
   border: 2px solid transparent; transition: all 0.25s ease;
 }
@@ -119,7 +119,7 @@ h3 { font-size: 1.25rem; }
 
 .main-nav { display: flex; align-items: center; gap: 0.35rem; }
 .main-nav a {
-  padding: 0.55rem 0.95rem; border-radius: 5px;
+  padding: 0.55rem 0.95rem; border-radius: 10px;
   font-size: 0.92rem; font-weight: 500; color: var(--ink-2);
   transition: background 0.2s, color 0.2s;
 }
@@ -174,44 +174,6 @@ h3 { font-size: 1.25rem; }
 .hero h1 em { font-style: italic; color: #9cccec; }
 .hero p { font-size: 1.15rem; color: rgba(255,255,255,0.82); max-width: 56ch; margin-bottom: 2rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
-.hero-layout {
-  display: flex; align-items: flex-end; justify-content: space-between;
-  gap: 2.2rem; width: 100%; padding: 6rem 0 5.5rem;
-}
-.hero-layout .hero-content { padding: 0; }
-.hero-info-box {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem;
-  background: rgba(15, 35, 48, 0.84);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  border: 1.5px solid rgba(156, 204, 236, 0.38);
-  border-radius: 6px;
-  padding: 1.15rem 1.35rem;
-  min-width: 265px; max-width: 320px;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
-}
-.hero-info-addr {
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 0.94rem; font-weight: 500;
-  transition: color 0.2s;
-}
-.hero-info-addr:hover { color: #9cccec; }
-.hero-info-phone {
-  display: inline-flex; align-items: center; gap: 0.45rem;
-  color: #fff; font-size: 1.25rem; font-weight: 700; letter-spacing: 0.01em;
-  transition: color 0.2s;
-}
-.hero-info-phone:hover { color: #9cccec; }
-.hero-info-note {
-  display: inline-flex; align-items: center; gap: 0.4rem;
-  color: #9cccec; font-size: 0.84rem; font-weight: 500;
-}
-@media (max-width: 900px) {
-  .hero-layout {
-    flex-direction: column; align-items: flex-start;
-    gap: 1.75rem; padding: 4.5rem 0 3.5rem;
-  }
-  .hero-info-box { width: 100%; max-width: 380px; }
-}
 /* Targhette hero: sempre pallini tondi con sola icona, centrati in basso nella
    schermata (posizionati rispetto a .hero). Al tap si apre la pill completa —
    una alla volta, vedi initHeroChips in main.js */
@@ -735,7 +697,7 @@ a.product-media { display: block; }
 @media (max-width: 880px) {
   /* mobile: CTA a tutta larghezza impilate, stile pill come le app shop */
   .pd-actions { flex-direction: column; gap: 0.7rem; }
-  .pd-actions .btn { width: 100%; justify-content: center; border-radius: 5px; }
+  .pd-actions .btn { width: 100%; justify-content: center; border-radius: 12px; }
 }
 
 /* ---------- 404 ---------- */
