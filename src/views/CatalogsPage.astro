@@ -8,7 +8,6 @@ import {
   CAT_GROUPS,
   CATALOG_FAQS,
   CATALOG_UI,
-  FEATURED_BRANDS,
   type Brand,
 } from "../data/catalogs";
 import {
@@ -174,55 +173,36 @@ const brandWaUrl = (brandName: string) => {
   </div>
 </section>
 
-<!-- ============ STRIP COMPATTA TOP BRAND + LENTE RICERCA ============ -->
-<section class="top-brands-bar" id="brand-hub">
-  <div class="container">
-    <div class="tbb-row">
-      <div class="tbb-head">
-        <Icon name="award" size={16} />
-        <span>{ui.spotlightTitle[lang]}</span>
-      </div>
-      <button
-        type="button"
-        class="cat-search-toggle"
-        id="brand-search-toggle"
-        aria-expanded="false"
-        aria-controls="brand-search-wrap"
-        aria-label={ui.searchPlaceholder[lang]}
-        title={ui.searchPlaceholder[lang]}
-      >
-        <Icon name="search" size={18} />
-      </button>
-    </div>
-
-    <div class="cat-search-wrap" id="brand-search-wrap" hidden>
-      <label class="cat-search">
-        <Icon name="search" size={18} />
-        <input
-          type="search"
-          id="brand-search"
-          placeholder={ui.searchPlaceholder[lang]}
-          autocomplete="off"
-        />
-      </label>
-    </div>
-
-    <div class="tbb-strip">
-      {FEATURED_BRANDS.map((b) => (
-        <a class="tbb-chip" href={brandHref(lang, b.slug)} title={b.name}>
-          {b.logo ? <img src={b.logo} alt={b.name} loading="eager" /> : <span>{b.name}</span>}
-          <Icon name="arrow" size={14} />
-        </a>
-      ))}
-    </div>
-  </div>
-</section>
-
-<!-- ============ INDICE PER CATEGORIA (6 BLOCCHI STUDIO -> SOTTOCATEGORIE CON MINIATURA) ============ -->
-<section class="cat-index-sec" aria-label={INDEX_UI.title[lang]}>
+<!-- ============ INDICE PER CATEGORIA (6 TESSERINE STUDIO SU SFONDO BIANCO + RICERCA) ============ -->
+<section class="cat-index-sec" id="brand-hub" aria-label={INDEX_UI.title[lang]}>
   <div class="container">
     <div class="cat-index-head">
-      <h2>{INDEX_UI.title[lang]}</h2>
+      <div class="cat-index-head-row">
+        <h2>{INDEX_UI.title[lang]}</h2>
+        <button
+          type="button"
+          class="cat-search-toggle"
+          id="brand-search-toggle"
+          aria-expanded="false"
+          aria-controls="brand-search-wrap"
+          aria-label={ui.searchPlaceholder[lang]}
+          title={ui.searchPlaceholder[lang]}
+        >
+          <Icon name="search" size={18} />
+        </button>
+      </div>
+
+      <div class="cat-search-wrap" id="brand-search-wrap" hidden>
+        <label class="cat-search">
+          <Icon name="search" size={18} />
+          <input
+            type="search"
+            id="brand-search"
+            placeholder={ui.searchPlaceholder[lang]}
+            autocomplete="off"
+          />
+        </label>
+      </div>
     </div>
 
     <div class="cat-index-grid" role="tablist" aria-label={INDEX_UI.title[lang]}>

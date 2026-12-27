@@ -41,7 +41,7 @@ export const BRAND_SHOWCASE: Record<string, ShowcaseAsset> = {
   mcz: { img: "/images/brands/prod-mcz.png" },
   nobis: { img: "/images/brands/prod-nobis.jpg", isPhoto: true },
   lacunza: { img: "/images/brands/prod-lacunza.jpg", isPhoto: true },
-  "salzburg-pellets": { img: "/images/brands/salzburg-pellet.png" },
+  "salzburg-pellets": { img: "/images/brands/salzburg_pellets.webp" },
   "de-marinis": { img: "/images/brands/demarinis-tubo.png" },
 
   // Elettrodomestici & Clima
@@ -103,8 +103,7 @@ export const BRAND_SHOWCASE: Record<string, ShowcaseAsset> = {
 export const CATALOG_CATEGORIES: MacroCategory[] = [
   {
     id: "stufe",
-    coverImg: "/images/brands/cat-stufe-fuoco.jpg",
-    coverIsPhoto: true,
+    coverImg: "/images/brands/subcat-stufe-calore.png",
     shortTitle: L("Stufe & Calore", "Öfen & Wärme", "Stoves & Heating", "Poêles & Chaleur"),
     title: L("Stufe, cucine a legna e calore", "Öfen, Holzherde & Wärme", "Stoves, wood cookers & heating", "Poêles, cuisinières & chauffage"),
     intro: L(
@@ -129,7 +128,7 @@ export const CATALOG_CATEGORIES: MacroCategory[] = [
       {
         id: "pellet",
         title: L("Pellet certificato", "Zertifizierte Pellets", "Certified wood pellets", "Granulés certifiés"),
-        img: "/images/brands/salzburg-pellet.png",
+        img: "/images/brands/salzburg_pellets.webp",
         brandSlugs: ["salzburg-pellets"],
       },
       {
@@ -357,7 +356,7 @@ export const CATALOG_CATEGORIES: MacroCategory[] = [
 
   {
     id: "grossisti",
-    coverImg: "/images/brands/prod-beta.png",
+    coverImg: "/images/brands/subcat-utensili-manuali.png",
     shortTitle: L("Grossisti & Fornitori", "Großhändler & Lieferanten", "Wholesalers & Suppliers", "Grossistes & Fournisseurs"),
     title: L("Grossisti e fornitori su ordinazione", "Großhändler & Bestellkataloge", "Wholesalers & special-order catalogues", "Grossistes et catalogues sur commande"),
     intro: L(
