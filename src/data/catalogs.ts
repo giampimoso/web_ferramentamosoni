@@ -235,7 +235,7 @@ export const CAT_GROUPS: CatGroup[] = [
         slug: "rizzoli",
         name: "Rizzoli Cucine",
         logo: "/images/brands/rizzoli.jpg",
-        badge: "official",
+        badge: "instore",
         desc: L(
           "Cucine a legna, termocucine e inserti di alta gamma costruiti in Alto Adige. Progettazione su misura e posa certificata a Domodossola.",
           "Hochwertige Holzherde, Zentralheizungsherde und Kamineinsätze aus Südtirol. Maßplanung und zertifizierte Montage in Domodossola.",
@@ -261,10 +261,10 @@ export const CAT_GROUPS: CatGroup[] = [
             "Cuisinière à bois Rizzoli installée | Ferramenta Mosoni Domodossola"
           ),
           seoTitle: L(
-            "Rizzoli Cucine a legna a Domodossola | Rivenditore ufficiale | Ferramenta Mosoni",
-            "Rizzoli Holzherde in Domodossola | Fachhändler | Ferramenta Mosoni",
-            "Rizzoli Wood Cookers in Domodossola | Official Dealer | Ferramenta Mosoni",
-            "Cuisinières à bois Rizzoli à Domodossola | Revendeur officiel | Ferramenta Mosoni"
+            "Rizzoli Cucine a legna a Domodossola | Ferramenta Mosoni",
+            "Rizzoli Holzherde in Domodossola | Ferramenta Mosoni",
+            "Rizzoli Wood Cookers in Domodossola | Ferramenta Mosoni",
+            "Cuisinières à bois Rizzoli à Domodossola | Ferramenta Mosoni"
           ),
           seoDesc: L(
             "Cucine economiche a legna, termocucine e inserti Rizzoli da Ferramenta Mosoni a Domodossola. Configurazione finiture, installazione canna fumaria certificata in Ossola e Conto Termico.",
@@ -370,7 +370,7 @@ export const CAT_GROUPS: CatGroup[] = [
         slug: "de-marinis",
         name: "De Marinis, Sistemi fumari",
         logo: "/images/brands/demarinis.png",
-        badge: "official",
+        badge: "instore",
         desc: L(
           "Canne fumarie in acciaio inox monoparete e doppia parete coibentata, tubi per stufe a pellet e legna certificati CE.",
           "Edelstahlschornsteine ein- und doppelwandig isoliert, CE-zertifizierte Ofenrohre für Pellet- und Holzöfen.",
@@ -443,7 +443,7 @@ export const CAT_GROUPS: CatGroup[] = [
         slug: "fontana-forni",
         name: "Fontana Forni",
         logo: "/images/brands/fontana.svg",
-        badge: "official",
+        badge: "instore",
         desc: L(
           "Forni a legna e a gas da esterno, forni pizza Maestro e cucine outdoor Made in Italy in acciaio inox ad alte prestazioni.",
           "Outdoor-Holz- und Gasöfen, Maestro-Pizzaöfen und Outdoor-Küchen Made in Italy aus hochwertigem Edelstahl.",
@@ -477,7 +477,7 @@ export const CAT_GROUPS: CatGroup[] = [
         slug: "electrolux",
         name: "Electrolux",
         logo: "/images/brands/electrolux.png",
-        badge: "official",
+        badge: "instore",
         desc: L(
           "Forni a vapore, piani a induzione, lavatrici, asciugatrici, lavastoviglie e frigoriferi da incasso e libera installazione (ex Rex).",
           "Dampfbacköfen, Induktionskochfelder, Waschmaschinen, Trockner, Geschirrspüler und Kühlschränke (ehem. Rex).",
@@ -494,7 +494,7 @@ export const CAT_GROUPS: CatGroup[] = [
         slug: "aeg",
         name: "AEG",
         logo: "/images/brands/aeg.png",
-        badge: "official",
+        badge: "instore",
         desc: L(
           "Linea Mastery per la cucina e la cura dei capi: tecnologia tedesca, forni multifunzione, piani induzione e lavatrici ad alta efficienza.",
           "Mastery-Linie für Küche und Wäschepflege: deutsche Technologie, Multifunktionsöfen, Induktion und effiziente Waschmaschinen.",
@@ -511,7 +511,7 @@ export const CAT_GROUPS: CatGroup[] = [
         slug: "la-germania",
         name: "La Germania",
         logo: "/images/brands/lagermania.svg",
-        badge: "official",
+        badge: "instore",
         desc: L(
           "Cucine a gas e a induzione a libera installazione, forni e piani cottura dal design italiano robusto e duraturo (gruppo Bertazzoni).",
           "Freistehende Gas- und Induktionsherde, Backöfen und Kochfelder in robuster italienischer Bauweise (Bertazzoni-Gruppe).",
@@ -781,7 +781,6 @@ export const CAT_GROUPS: CatGroup[] = [
       {
         slug: "le-creuset",
         name: "Le Creuset",
-        logo: "/images/brands/lecreuset-logo.png",
         badge: "order",
         discontinued: true,
         desc: L(
@@ -821,7 +820,7 @@ export const CAT_GROUPS: CatGroup[] = [
         slug: "makita",
         name: "Makita",
         logo: "/images/brands/makita.png",
-        badge: "official",
+        badge: "instore",
         desc: L(
           "Elettroutensili professionali a batteria LXT 18V e XGT 40V, giardinaggio a batteria, trapani, avvitatori e accessori originali.",
           "Professionelle Akku-Werkzeuge LXT 18V & XGT 40V, Akku-Gartengeräte, Bohrer, Schrauber und Originalzubehör.",
@@ -837,7 +836,7 @@ export const CAT_GROUPS: CatGroup[] = [
         slug: "bosch",
         name: "Bosch",
         logo: "/images/brands/bosch-diy.png",
-        badge: "official",
+        badge: "instore",
         desc: L(
           "Bosch Professional (linea blu) per artigiani e industria, e Bosch Fai-da-te (linea verde) per casa e giardino. Ampia disponibilità di accessori.",
           "Bosch Professional (blaue Linie) für Handwerk und Industrie sowie Bosch DIY (grüne Linie) für Haus und Garten.",
@@ -886,7 +885,7 @@ export const CAT_GROUPS: CatGroup[] = [
         slug: "ambrogio-robot",
         name: "Ambrogio Robot",
         logo: "/images/brands/ambrogio.png",
-        badge: "official",
+        badge: "instore",
         desc: L(
           "Robot tagliaerba Made in Italy anche senza filo perimetrale. Sopralluogo, installazione nel tuo giardino e assistenza in Ossola.",
           "Mähroboter Made in Italy, auch ohne Begrenzungsdraht. Gartenbesichtigung, Installation und Service im Ossolatal.",
@@ -1112,7 +1111,7 @@ export const CAT_GROUPS: CatGroup[] = [
         slug: "oleo-mac",
         name: "Oleo-Mac",
         logo: "/images/brands/oleomac.png",
-        badge: "official",
+        badge: "instore",
         desc: L(
           "Concessionario per la cura del verde e il forestale: motoseghe, decespugliatori, rasaerba, soffiatori e abbigliamento protettivo.",
           "Fachhändler für Garten- und Forsttechnik: Motorsägen, Freischneider, Rasenmäher, Laubbläser und Schutzkleidung.",
@@ -1126,7 +1125,7 @@ export const CAT_GROUPS: CatGroup[] = [
         slug: "makita-giardino",
         name: "Makita (Giardino & Bosco)",
         logo: "/images/brands/makita.png",
-        badge: "official",
+        badge: "instore",
         desc: L(
           "Motoseghe elettriche e a batteria LXT 18V / XGT 40V, potatori, tagliasiepi, decespugliatori e soffiatori silenziosi per giardino e legnaia.",
           "Elektro- und Akku-Kettensägen (LXT 18V / XGT 40V), Astsägen, Heckenscheren, Freischneider und Laubbläser für Garten und Holzplatz.",

@@ -45,7 +45,7 @@ export const BRAND_SHOWCASE: Record<string, ShowcaseAsset> = {
   "de-marinis": { img: "/images/brands/demarinis-tubo.png" },
 
   // Elettrodomestici & Clima (10)
-  electrolux: { img: "/images/brands/electrolux-forno.png", isPhoto: true },
+  electrolux: { img: "/images/brands/electrolux-forno.png" },
   aeg: { img: "/images/brands/aeg-forno.png" },
   "la-germania": { img: "/images/brands/lagermania-forno.png" },
   candy: { img: "/images/brands/candy-lavatrice.png" },
