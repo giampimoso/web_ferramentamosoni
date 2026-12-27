@@ -2,11 +2,17 @@ import type { LocalizedText } from "./catalogs";
 
 const L = (it: string, de: string, en: string, fr: string): LocalizedText => ({ it, de, en, fr });
 
+export interface RelatedSupplierLink {
+  slug: string;
+  label: LocalizedText;
+}
+
 export interface SubCategory {
   id: string;
   title: LocalizedText;
   img: string;
   brandSlugs: string[];
+  relatedSuppliers?: RelatedSupplierLink[];
 }
 
 export interface MacroCategory {
@@ -234,6 +240,26 @@ export const CATALOG_CATEGORIES: MacroCategory[] = [
         ),
         img: "/images/brands/subcat-pentole-cucina.png",
         brandSlugs: ["pentole-agnelli", "lagostina", "bialetti", "ilsa", "le-creuset", "la-cucinotta"],
+        relatedSuppliers: [
+          {
+            slug: "kaufgut",
+            label: L(
+              "Kaufgut (Casalinghi & Cucina)",
+              "Kaufgut (Haushalt & Küche)",
+              "Kaufgut (Houseware & Kitchen)",
+              "Kaufgut (Arts ménagers & Cuisine)"
+            ),
+          },
+          {
+            slug: "machieraldo",
+            label: L(
+              "Machieraldo (Casalinghi & Ferramenta)",
+              "Machieraldo (Haushalt & Eisenwaren)",
+              "Machieraldo (Homeware & Hardware)",
+              "Machieraldo (Maison & Quincaillerie)"
+            ),
+          },
+        ],
       },
       {
         id: "coltelleria",
@@ -404,7 +430,7 @@ export const CATALOG_CATEGORIES: MacroCategory[] = [
           "General hardware & home catalogues",
           "Catalogues généraux quincaillerie & maison"
         ),
-        img: "/images/brands/prod-beta.png",
+        img: "/images/brands/subcat-grossisti-generali.png",
         brandSlugs: ["machieraldo", "viglietta-guido", "vuemme", "fissore-domenico", "malfatti-tacchini", "vigor", "kaufgut", "maniver"],
       },
       {
@@ -415,7 +441,7 @@ export const CATALOG_CATEGORIES: MacroCategory[] = [
           "Technical & industrial tool suppliers",
           "Outillage technique professionnel"
         ),
-        img: "/images/brands/prod-knipex.png",
+        img: "/images/brands/subcat-grossisti-tecnici.png",
         brandSlugs: ["sicutool", "abc-tools"],
       },
     ],
@@ -428,4 +454,10 @@ export const INDEX_UI = {
   goToSection: L("Vai alla sezione", "Zum Bereich", "Jump to section", "Aller à la section"),
   openCatalog: L("Sfoglia catalogo", "Katalog öffnen", "Browse catalogue", "Voir le catalogue"),
   askWa: L("Chiedi su WhatsApp", "Per WhatsApp anfragen", "Ask on WhatsApp", "Demander sur WhatsApp"),
+  moreFromSuppliers: L(
+    "Altri articoli casa e cucina ordinabili dai nostri fornitori:",
+    "Weitere Haushalts- & Küchenartikel über unsere Großhändler bestellbar:",
+    "More kitchen & homeware available to order from our suppliers:",
+    "Plus d'articles cuisine et maison sur commande via nos fournisseurs :"
+  ),
 };

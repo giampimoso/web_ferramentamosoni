@@ -459,6 +459,20 @@ const brandWaUrl = (brandName: string) => {
                 );
               })}
             </div>
+
+            {sub.relatedSuppliers && sub.relatedSuppliers.length > 0 && (
+              <div class="cat-sub-crossref">
+                <span class="cat-sub-crossref-label">{INDEX_UI.moreFromSuppliers[lang]}</span>
+                <div class="cat-sub-crossref-links">
+                  {sub.relatedSuppliers.map((sup) => (
+                    <a class="cat-sub-crossref-link" href={`#${sup.slug}`} data-open-brand={sup.slug}>
+                      <span>{sup.label[lang]}</span>
+                      <Icon name="arrow" size={14} />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         ))}
       </div>
@@ -589,6 +603,18 @@ const brandWaUrl = (brandName: string) => {
     window.addEventListener("resize", function () {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(placeActivePanel, 120);
+    });
+
+    /* 1b. Rimandi diretti ai fornitori (es. Kaufgut / Machieraldo da Cucina): apre la scheda del fornitore */
+    document.querySelectorAll("[data-open-brand]").forEach(function (link) {
+      link.addEventListener("click", function () {
+        var slug = link.getAttribute("data-open-brand");
+        if (!slug) return;
+        var target = document.getElementById(slug);
+        if (target && target.tagName === "DETAILS") {
+          target.open = true;
+        }
+      });
     });
 
     /* 2. Ricerca live marchi (filtra marchi, sottocategorie e sezioni) */

@@ -2431,11 +2431,14 @@ figure.brand-hero-media { margin: 0; position: relative; }
   overflow: hidden;
 }
 .cat-sub-thumb img {
+  width: 100%;
+  height: 100%;
   max-width: 100%;
   max-height: 100%;
-  width: auto;
-  height: auto;
+  min-width: 0;
+  min-height: 0;
   object-fit: contain;
+  object-position: center;
   display: block;
   transition: transform 0.25s ease;
 }
@@ -2547,6 +2550,57 @@ figure.brand-hero-media { margin: 0; position: relative; }
   overflow: hidden;
 }
 
+/* Rimando ai fornitori/grossisti in fondo a una sottocategoria (es. Kaufgut e Machieraldo in Cucina) */
+.cat-sub-crossref {
+  margin-top: 0.9rem;
+  padding: 0.85rem 1.05rem;
+  background: var(--surface);
+  border: 1.5px solid var(--border-ed);
+  border-left: 3.5px solid var(--brand);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+.cat-sub-crossref-label {
+  font-size: 0.86rem;
+  color: var(--muted);
+  font-weight: 500;
+  line-height: 1.35;
+}
+.cat-sub-crossref-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+.cat-sub-crossref-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.78rem;
+  border: 1.5px solid var(--border-ed);
+  border-radius: 3px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.83rem;
+  font-weight: 700;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.cat-sub-crossref-link svg {
+  color: var(--brand);
+  transition: transform 0.16s ease, color 0.16s ease;
+}
+.cat-sub-crossref-link:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.cat-sub-crossref-link:hover svg {
+  color: #9cccec;
+  transform: translateX(3px);
+}
+
 /* Scheda prodotto/copertina dentro ogni marchio aperto */
 .cg-showcase {
   display: grid;
@@ -2558,7 +2612,8 @@ figure.brand-hero-media { margin: 0; position: relative; }
 .cg-showcase:last-child { margin-bottom: 0; }
 .cg-showcase-visual {
   position: relative;
-  aspect-ratio: 4 / 3;
+  width: 100%;
+  height: 176px;
   background: var(--bg);
   border: 1.5px solid var(--border-ed);
   padding: 0.85rem;
@@ -2568,11 +2623,14 @@ figure.brand-hero-media { margin: 0; position: relative; }
   overflow: hidden;
 }
 .cg-showcase-visual > img {
+  width: 100%;
+  height: 100%;
   max-width: 100%;
   max-height: 100%;
-  width: auto;
-  height: auto;
+  min-width: 0;
+  min-height: 0;
   object-fit: contain;
+  object-position: center;
   display: block;
 }
 .cg-showcase-visual.is-photo {
@@ -2585,6 +2643,7 @@ figure.brand-hero-media { margin: 0; position: relative; }
   max-width: none;
   max-height: none;
   object-fit: cover;
+  object-position: center;
 }
 .cg-showcase-info .cg-desc {
   margin: 0 0 1rem;
@@ -2654,7 +2713,9 @@ figure.brand-hero-media { margin: 0; position: relative; }
   .cat-sub-foot { padding: 0.5rem 0.55rem; }
   .cat-sub-label { font-size: 0.79rem; }
   .cg-showcase { grid-template-columns: 1fr; gap: 1rem; }
-  .cg-showcase-visual { max-width: 280px; }
+  .cg-showcase-visual { width: 100%; max-width: 100%; height: 200px; padding: 0.9rem; }
+  .cg-showcase-visual.is-photo { height: 210px; padding: 0; }
+  .cat-sub-crossref { padding: 0.75rem 0.85rem; }
   .cg-micro { -webkit-line-clamp: 2; font-size: 0.8rem; }
 }
 
