@@ -607,7 +607,7 @@ export const CAT_GROUPS: CatGroup[] = [
       {
         slug: "birra-ferrari",
         name: "Ferrari Group, Enologia & Birra",
-        logo: "/images/brands/birra-ferrari.png",
+        logo: "/images/brands/ferrari-group.png",
         badge: "instore",
         desc: L(
           "Attrezzature per imbottigliamento, tappatrici, damigiane, kit per birra artigianale fatta in casa, vino e conserve.",
@@ -852,7 +852,7 @@ export const CAT_GROUPS: CatGroup[] = [
       {
         slug: "ryobi",
         name: "Ryobi",
-        logo: "/images/brands/ryobi.jpg",
+        logo: "/images/brands/ryobi.svg",
         badge: "instore",
         desc: L(
           "Sistema ONE+ 18V: oltre 200 utensili per fai-da-te e giardino compatibili con la stessa batteria. Ottimo rapporto qualità/prezzo.",
@@ -862,7 +862,7 @@ export const CAT_GROUPS: CatGroup[] = [
         ),
         keywords: "ryobi one+ 18v batteria fai da te giardino trapano decespugliatore soffiatore",
         links: [
-          { label: L("Gamma ONE+ e volantini", "ONE+ Sortiment & Prospekte", "ONE+ range & flyers", "Gamme ONE+ & brochures"), url: "https://it.ryobitools.eu/header/cataloghi-e-volantini/", img: "/images/brands/ryobi-tools.png" },
+          { label: L("Gamma ONE+ e volantini", "ONE+ Sortiment & Prospekte", "ONE+ range & flyers", "Gamme ONE+ & brochures"), url: "https://it.ryobitools.eu/header/cataloghi-e-volantini/", img: "/images/brands/prod-ryobi.png" },
         ],
       },
       {
@@ -1056,7 +1056,7 @@ export const CAT_GROUPS: CatGroup[] = [
         ),
         keywords: "linea cali calì maniglie porte finestre ottone design pomoli",
         links: [
-          { label: L("Maniglie di design", "Design-Türgriffe entdecken", "Discover designer handles", "Découvrir les poignées design"), url: "https://www.lineacali.it/", img: "/images/brands/lineacali-maniglia.png" },
+          { label: L("Maniglie di design", "Design-Türgriffe entdecken", "Discover designer handles", "Découvrir les poignées design"), url: "https://www.lineacali.it/", img: "/images/brands/prod-lineacali-design.png" },
           { label: L("Catalogo collezioni", "Kollektionskatalog", "Collections catalogue", "Catalogue collections"), url: "https://www.lineacali.it/maniglie/", img: "/images/brands/lineacali-maniglie.jpg" },
         ],
       },
@@ -1252,6 +1252,7 @@ export const CAT_GROUPS: CatGroup[] = [
       {
         slug: "silca",
         name: "Silca",
+        logo: "/images/brands/silca.svg",
         badge: "instore",
         desc: L(
           "Leader mondiale nelle chiavi grezze, duplicazione chiavi casa, auto e moto, transponder e radiocomandi.",
@@ -1573,6 +1574,7 @@ export const CAT_GROUPS: CatGroup[] = [
       {
         slug: "maniver",
         name: "Maniver",
+        logo: "/images/brands/maniver.png",
         badge: "order",
         desc: L(
           "Distributore di articoli per giardinaggio, ferramenta, cordami, reti, teli e fai-da-te (Comignago, NO).",

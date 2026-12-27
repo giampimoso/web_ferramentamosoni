@@ -35,7 +35,7 @@ export interface ShowcaseAsset {
  * per non ripetere le miniature dei cataloghi già visibili sotto.
  */
 export const BRAND_SHOWCASE: Record<string, ShowcaseAsset> = {
-  // Stufe & Calore
+  // Stufe & Calore (7)
   "la-nordica-extraflame": { img: "/images/brands/cat-stufe-fuoco.jpg", isPhoto: true },
   rizzoli: { img: "/images/brands/cat-cucina-legna-uso.jpg", isPhoto: true },
   mcz: { img: "/images/brands/prod-mcz.png" },
@@ -44,56 +44,85 @@ export const BRAND_SHOWCASE: Record<string, ShowcaseAsset> = {
   "salzburg-pellets": { img: "/images/brands/salzburg_pellets.webp" },
   "de-marinis": { img: "/images/brands/demarinis-tubo.png" },
 
-  // Elettrodomestici & Clima
+  // Elettrodomestici & Clima (10)
   electrolux: { img: "/images/brands/electrolux-forno.png" },
   aeg: { img: "/images/brands/aeg-forno.png" },
   "la-germania": { img: "/images/brands/lagermania-forno.png" },
   candy: { img: "/images/brands/candy-lavatrice.png" },
   smeg: { img: "/images/brands/prod-smeg.jpg", isPhoto: true },
+  beko: { img: "/images/brands/prod-beko.png" },
   delonghi: { img: "/images/brands/prod-delonghi.png" },
+  argo: { img: "/images/brands/prod-argo.png" },
+  ardes: { img: "/images/brands/prod-ardes.png" },
   reber: { img: "/images/brands/prod-reber.jpg", isPhoto: true },
 
-  // Cucina, Tavola & Enologia
+  // Cucina, Tavola & Enologia (12 active + Le Creuset EOL)
   "pentole-agnelli": { img: "/images/brands/prod-pentole-agnelli.png" },
   lagostina: { img: "/images/brands/lagostina-pentola.png" },
   bialetti: { img: "/images/brands/moka_express.webp" },
   ballarini: { img: "/images/brands/ballarini-padella.png" },
+  ilsa: { img: "/images/brands/prod-ilsa.png" },
   victorinox: { img: "/images/brands/victorinox-coltelli.png" },
+  sanelli: { img: "/images/brands/prod-sanelli.png" },
   opinel: { img: "/images/brands/prod-opinel.png" },
   "fontana-forni": { img: "/images/brands/fontana-forno.png" },
-  ooni: { img: "/images/brands/ooni-forno.png" },
+  ooni: { img: "/images/brands/prod-ooni.png" },
   campingaz: { img: "/images/brands/prod-campingaz.png" },
   "birra-ferrari": { img: "/images/brands/birra-ferrari.png" },
 
-  // Utensileria & Ferramenta
+  // Utensileria & Ferramenta (30)
   makita: { img: "/images/brands/makita-dtd173.png" },
   bosch: { img: "/images/brands/prod-bosch.png" },
-  ryobi: { img: "/images/brands/ryobi-tools.png" },
+  ryobi: { img: "/images/brands/prod-ryobi.png" },
   telwin: { img: "/images/brands/prod-telwin.png" },
+  krino: { img: "/images/brands/prod-krino.png" },
+  usag: { img: "/images/brands/prod-usag.png" },
   beta: { img: "/images/brands/prod-beta.png" },
+  stanley: { img: "/images/brands/prod-stanley.png" },
   knipex: { img: "/images/brands/prod-knipex.png" },
+  stabila: { img: "/images/brands/prod-stabila.png" },
+  "facal-scale": { img: "/images/brands/prod-facal-scale.png" },
+  mass: { img: "/images/brands/prod-mass.png" },
+  cisa: { img: "/images/brands/prod-cisa.png" },
   silca: { img: "/images/brands/prod-silca.jpg", isPhoto: true },
+  viro: { img: "/images/brands/prod-viro.png" },
+  mottura: { img: "/images/brands/prod-mottura.png" },
   "linea-cali": { img: "/images/brands/lineacali-maniglia.png" },
+  cottali: { img: "/images/brands/prod-cottali.png" },
   galbusera: { img: "/images/brands/prod-galbusera.jpg", isPhoto: true },
   fischer: { img: "/images/brands/prod-fischer.png" },
   friulsider: { img: "/images/brands/friulsider-viti.png" },
+  bostik: { img: "/images/brands/prod-bostik.png" },
+  uhu: { img: "/images/brands/prod-uhu.png" },
+  vinavil: { img: "/images/brands/prod-vinavil.png" },
   "cera-novecento": { img: "/images/brands/cera-legno.png" },
   "eco-service": { img: "/images/brands/ecoservice-prodotti.png" },
+  "x-lira": { img: "/images/brands/prod-x-lira.png" },
   duracell: { img: "/images/brands/prod-duracell.png" },
   "delta-plus": { img: "/images/giacca-delta-catarifrangente.jpeg", isPhoto: true },
+  camp: { img: "/images/brands/prod-camp.png" },
 
-  // Giardino, Bosco & Pulizia
+  // Giardino, Bosco & Pulizia (8)
   "oleo-mac": { img: "/images/brands/prod-oleo-mac.png" },
   "ambrogio-robot": { img: "/images/brands/ambrogio-l60.webp" },
   falci: { img: "/images/brands/prod-falci.jpg", isPhoto: true },
   rinaldi: { img: "/images/brands/prod-rinaldi.jpg", isPhoto: true },
   claber: { img: "/images/brands/prod-claber.jpg", isPhoto: true },
+  ipierre: { img: "/images/brands/prod-ipierre.png" },
   felco: { img: "/images/brands/prod-felco.png" },
   karcher: { img: "/images/brands/subcat-pulizia.png" },
 
-  // Grossisti & Fornitori
+  // Grossisti & Fornitori (10)
   machieraldo: { img: "/images/brands/machieraldo-ferramenta.jpg", isPhoto: true },
   "viglietta-guido": { img: "/images/brands/viglietta-catalogo.jpg", isPhoto: true },
+  vuemme: { img: "/images/brands/prod-vuemme.jpg" },
+  "fissore-domenico": { img: "/images/brands/prod-fissore-domenico.jpg" },
+  "malfatti-tacchini": { img: "/images/brands/prod-malfatti-tacchini.jpg", isPhoto: true },
+  vigor: { img: "/images/brands/prod-vigor.png" },
+  kaufgut: { img: "/images/brands/prod-kaufgut.jpg", isPhoto: true },
+  maniver: { img: "/images/brands/prod-maniver.png" },
+  sicutool: { img: "/images/brands/prod-sicutool.jpg", isPhoto: true },
+  "abc-tools": { img: "/images/brands/prod-abc-tools.png" },
 };
 
 /**
@@ -230,7 +259,7 @@ export const CATALOG_CATEGORIES: MacroCategory[] = [
           "Winemaking & homebrewing",
           "Œnologie & brassage maison"
         ),
-        img: "/images/brands/birra-ferrari.png",
+        img: "/images/brands/subcat-enologia.png",
         brandSlugs: ["birra-ferrari"],
       },
     ],
