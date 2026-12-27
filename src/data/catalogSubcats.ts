@@ -238,7 +238,7 @@ export const CATALOG_CATEGORIES: MacroCategory[] = [
       {
         id: "coltelleria",
         title: L("Coltelleria e taglio", "Messer & Schneidwaren", "Cutlery & knives", "Coutellerie"),
-        img: "/images/brands/victorinox-coltelli.png",
+        img: "/images/brands/prod-victorinox-sak.png",
         brandSlugs: ["victorinox", "sanelli", "opinel"],
       },
       {
@@ -249,7 +249,7 @@ export const CATALOG_CATEGORIES: MacroCategory[] = [
           "Pizza ovens, BBQ & camping",
           "Fours à pizza, BBQ & camping"
         ),
-        img: "/images/brands/fontana-forno.png",
+        img: "/images/brands/prod-ooni.png",
         brandSlugs: ["fontana-forni", "ooni", "campingaz"],
       },
       {

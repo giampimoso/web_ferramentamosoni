@@ -205,7 +205,7 @@ const brandWaUrl = (brandName: string) => {
       </div>
     </div>
 
-    <div class="cat-index-grid" role="tablist" aria-label={INDEX_UI.title[lang]}>
+    <div class="cat-index-grid" id="cat-index-grid" role="tablist" aria-label={INDEX_UI.title[lang]}>
       {resolvedGroups.map((g, idx) => (
         <button
           type="button"
@@ -227,36 +227,49 @@ const brandWaUrl = (brandName: string) => {
           </span>
         </button>
       ))}
-    </div>
 
-    {resolvedGroups.map((g, idx) => (
-      <div
-        class="cat-sub-drawer"
-        id={`idx-panel-${g.id}`}
-        role="tabpanel"
-        data-idx-panel={g.id}
-        hidden={idx !== 0}
-      >
-        <div class="cat-sub-drawer-head">
-          <span>{g.title[lang]} · {INDEX_UI.subPrompt[lang]}</span>
-          <a class="cat-sub-all" href={`#cat-${g.id}`}>
-            {INDEX_UI.goToSection[lang]}
-            <Icon name="arrow" size={14} />
-          </a>
+      {resolvedGroups.map((g, idx) => (
+        <div
+          class="cat-sub-drawer"
+          id={`idx-panel-${g.id}`}
+          role="tabpanel"
+          data-idx-panel={g.id}
+          hidden={idx !== 0}
+        >
+          <div class="cat-sub-drawer-head">
+            <span class="cat-sub-drawer-title">{g.shortTitle[lang]}</span>
+            <div class="cat-sub-drawer-actions">
+              <a class="cat-sub-all" href={`#cat-${g.id}`}>
+                {INDEX_UI.goToSection[lang]}
+                <Icon name="arrow" size={14} />
+              </a>
+              <button
+                type="button"
+                class="cat-sub-close"
+                data-idx-close
+                aria-label={lang === "de" ? "Schließen" : lang === "en" ? "Close" : lang === "fr" ? "Fermer" : "Chiudi"}
+                title={lang === "de" ? "Schließen" : lang === "en" ? "Close" : lang === "fr" ? "Fermer" : "Chiudi"}
+              >
+                &times;
+              </button>
+            </div>
+          </div>
+          <div class="cat-sub-links">
+            {g.subcats.map((sub) => (
+              <a class="cat-sub-link" href={`#sub-${sub.id}`}>
+                <span class="cat-sub-thumb" aria-hidden="true">
+                  <img src={sub.img} alt="" loading="lazy" />
+                </span>
+                <span class="cat-sub-foot">
+                  <span class="cat-sub-label">{sub.title[lang]}</span>
+                  <Icon name="arrow" size={14} />
+                </span>
+              </a>
+            ))}
+          </div>
         </div>
-        <div class="cat-sub-links">
-          {g.subcats.map((sub) => (
-            <a class="cat-sub-link" href={`#sub-${sub.id}`}>
-              <span class="cat-sub-thumb" aria-hidden="true">
-                <img src={sub.img} alt="" loading="lazy" />
-              </span>
-              <span class="cat-sub-label">{sub.title[lang]}</span>
-              <Icon name="arrow" size={14} />
-            </a>
-          ))}
-        </div>
-      </div>
-    ))}
+      ))}
+    </div>
   </div>
 </section>
 
@@ -511,21 +524,71 @@ const brandWaUrl = (brandName: string) => {
 
 <script is:inline>
   (function () {
-    /* 1. Indice per categoria: cliccando un macro-blocco apre le sue sottocategorie */
-    var idxTabs = document.querySelectorAll("[data-idx-tab]");
-    var idxPanels = document.querySelectorAll("[data-idx-panel]");
+    /* 1. Indice per categoria (Proposta 1): apre le sottocategorie a scheda subito sotto la riga cliccata (PC 3 col / Mobile 2 col) */
+    var idxGrid = document.getElementById("cat-index-grid");
+    var idxTabs = Array.prototype.slice.call(document.querySelectorAll("[data-idx-tab]"));
+    var idxPanels = Array.prototype.slice.call(document.querySelectorAll("[data-idx-panel]"));
+    var activeId = idxTabs[0] ? idxTabs[0].getAttribute("data-idx-tab") : null;
+
+    function getGridCols() {
+      if (!idxGrid) return 3;
+      var tpl = window.getComputedStyle(idxGrid).gridTemplateColumns || "";
+      var count = tpl.trim().split(/\s+/).filter(Boolean).length;
+      return count > 0 ? count : 3;
+    }
+
+    function placeActivePanel() {
+      if (!idxGrid || !activeId) return;
+      var activeIdx = idxTabs.findIndex(function (t) {
+        return t.getAttribute("data-idx-tab") === activeId;
+      });
+      if (activeIdx < 0) return;
+      var activePanel = idxPanels.find(function (p) {
+        return p.getAttribute("data-idx-panel") === activeId;
+      });
+      if (!activePanel) return;
+
+      var cols = getGridCols();
+      var anchorIdx = Math.min(idxTabs.length - 1, Math.floor(activeIdx / cols) * cols + (cols - 1));
+      var anchorTile = idxTabs[anchorIdx];
+      if (anchorTile) {
+        anchorTile.insertAdjacentElement("afterend", activePanel);
+      }
+    }
+
+    function setActiveCategory(id) {
+      activeId = id;
+      idxTabs.forEach(function (t) {
+        var active = Boolean(id) && t.getAttribute("data-idx-tab") === id;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      idxPanels.forEach(function (p) {
+        p.hidden = !id || p.getAttribute("data-idx-panel") !== id;
+      });
+      if (id) placeActivePanel();
+    }
+
     idxTabs.forEach(function (tab) {
       tab.addEventListener("click", function () {
         var id = tab.getAttribute("data-idx-tab");
-        idxTabs.forEach(function (t) {
-          var active = t === tab;
-          t.classList.toggle("is-active", active);
-          t.setAttribute("aria-selected", active ? "true" : "false");
-        });
-        idxPanels.forEach(function (p) {
-          p.hidden = p.getAttribute("data-idx-panel") !== id;
-        });
+        setActiveCategory(activeId === id ? null : id);
       });
+    });
+
+    document.querySelectorAll("[data-idx-close]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setActiveCategory(null);
+      });
+    });
+
+    /* Posiziona subito il pannello aperto all'avvio sotto la prima riga */
+    if (activeId) placeActivePanel();
+
+    var resizeTimer;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(placeActivePanel, 120);
     });
 
     /* 2. Ricerca live marchi (filtra marchi, sottocategorie e sezioni) */
