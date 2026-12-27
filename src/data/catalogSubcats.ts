@@ -9,47 +9,111 @@ export interface SubCategory {
   brandSlugs: string[];
 }
 
-export interface MacroMeta {
+export interface MacroCategory {
+  id: string;
   coverImg: string;
+  /** true per foto ambientate a pieno formato (object-fit: cover), false per scontorni studio */
+  coverIsPhoto?: boolean;
   shortTitle: LocalizedText;
+  title: LocalizedText;
+  intro: LocalizedText;
+  /** Eventuale ID di CAT_GROUPS da cui ereditare il banner promozionale (es. Conto Termico) */
+  bannerFromGroup?: string;
   subcats: SubCategory[];
 }
 
-/** Immagini specifiche per singolo marchio (quando disponibile oltre a b.products) */
-export const BRAND_SHOWCASE_IMG: Record<string, string> = {
-  "la-nordica-extraflame": "/images/brands/nordica-stufe-legna.webp",
-  rizzoli: "/images/brands/rizzoli-cucina.png",
-  "salzburg-pellets": "/images/brands/salzburg-pellet.png",
-  "de-marinis": "/images/brands/demarinis-tubo.png",
-  "fontana-forni": "/images/brands/fontana-forno.png",
-  ooni: "/images/brands/ooni-forno.png",
-  electrolux: "/images/brands/electrolux-forno.png",
-  aeg: "/images/brands/aeg-forno.png",
-  "la-germania": "/images/brands/lagermania-forno.png",
-  candy: "/images/brands/candy-lavatrice.png",
-  lagostina: "/images/brands/lagostina-pentola.png",
-  bialetti: "/images/brands/moka_express.webp",
-  ballarini: "/images/brands/ballarini-padella.png",
-  victorinox: "/images/brands/victorinox-coltelli.png",
-  "birra-ferrari": "/images/brands/birra-ferrari.png",
-  makita: "/images/brands/makita-dtd173.png",
-  ryobi: "/images/brands/ryobi-tools.png",
-  karcher: "/images/karcher-k3.jpg",
-  "ambrogio-robot": "/images/brands/ambrogio-l60.webp",
-  "delta-plus": "/images/giacca-delta-catarifrangente.jpeg",
-  "cera-novecento": "/images/brands/cera-legno.png",
-  "eco-service": "/images/brands/ecoservice-prodotti.png",
-  friulsider: "/images/brands/friulsider-viti.png",
-  "linea-cali": "/images/brands/lineacali-maniglia.png",
-  machieraldo: "/images/brands/machieraldo-ferramenta.jpg",
-  "viglietta-guido": "/images/brands/viglietta-catalogo.jpg",
+export interface ShowcaseAsset {
+  img: string;
+  /** true = foto ambientata full-bleed (cover, senza padding); false = scontorno trasparente su fondo studio */
+  isPhoto?: boolean;
+}
+
+/**
+ * Immagini dedicate per la scheda apribile di ciascun marchio:
+ * foto ufficiali prodotto / ambientazioni dal produttore o scatti dedicati.
+ * Per La Nordica-Extraflame e Rizzoli usiamo fuoco vivo e cucina a legna in uso
+ * per non ripetere le miniature dei cataloghi già visibili sotto.
+ */
+export const BRAND_SHOWCASE: Record<string, ShowcaseAsset> = {
+  // Stufe & Calore
+  "la-nordica-extraflame": { img: "/images/brands/cat-stufe-fuoco.jpg", isPhoto: true },
+  rizzoli: { img: "/images/brands/cat-cucina-legna-uso.jpg", isPhoto: true },
+  mcz: { img: "/images/brands/prod-mcz.png" },
+  nobis: { img: "/images/brands/prod-nobis.jpg", isPhoto: true },
+  lacunza: { img: "/images/brands/prod-lacunza.jpg", isPhoto: true },
+  "salzburg-pellets": { img: "/images/brands/salzburg-pellet.png" },
+  "de-marinis": { img: "/images/brands/demarinis-tubo.png" },
+
+  // Elettrodomestici & Clima
+  electrolux: { img: "/images/brands/electrolux-forno.png" },
+  aeg: { img: "/images/brands/aeg-forno.png" },
+  "la-germania": { img: "/images/brands/lagermania-forno.png" },
+  candy: { img: "/images/brands/candy-lavatrice.png" },
+  smeg: { img: "/images/brands/prod-smeg.jpg", isPhoto: true },
+  delonghi: { img: "/images/brands/prod-delonghi.png" },
+  reber: { img: "/images/brands/prod-reber.jpg", isPhoto: true },
+
+  // Cucina, Tavola & Enologia
+  "pentole-agnelli": { img: "/images/brands/prod-pentole-agnelli.png" },
+  lagostina: { img: "/images/brands/lagostina-pentola.png" },
+  bialetti: { img: "/images/brands/moka_express.webp" },
+  ballarini: { img: "/images/brands/ballarini-padella.png" },
+  victorinox: { img: "/images/brands/victorinox-coltelli.png" },
+  opinel: { img: "/images/brands/prod-opinel.png" },
+  "fontana-forni": { img: "/images/brands/fontana-forno.png" },
+  ooni: { img: "/images/brands/ooni-forno.png" },
+  campingaz: { img: "/images/brands/prod-campingaz.png" },
+  "birra-ferrari": { img: "/images/brands/birra-ferrari.png" },
+
+  // Utensileria & Ferramenta
+  makita: { img: "/images/brands/makita-dtd173.png" },
+  bosch: { img: "/images/brands/prod-bosch.png" },
+  ryobi: { img: "/images/brands/ryobi-tools.png" },
+  telwin: { img: "/images/brands/prod-telwin.png" },
+  beta: { img: "/images/brands/prod-beta.png" },
+  knipex: { img: "/images/brands/prod-knipex.png" },
+  silca: { img: "/images/brands/prod-silca.jpg", isPhoto: true },
+  "linea-cali": { img: "/images/brands/lineacali-maniglia.png" },
+  galbusera: { img: "/images/brands/prod-galbusera.jpg", isPhoto: true },
+  fischer: { img: "/images/brands/prod-fischer.png" },
+  friulsider: { img: "/images/brands/friulsider-viti.png" },
+  "cera-novecento": { img: "/images/brands/cera-legno.png" },
+  "eco-service": { img: "/images/brands/ecoservice-prodotti.png" },
+  duracell: { img: "/images/brands/prod-duracell.png" },
+  "delta-plus": { img: "/images/giacca-delta-catarifrangente.jpeg", isPhoto: true },
+
+  // Giardino, Bosco & Pulizia
+  "oleo-mac": { img: "/images/brands/prod-oleo-mac.png" },
+  "ambrogio-robot": { img: "/images/brands/ambrogio-l60.webp" },
+  falci: { img: "/images/brands/prod-falci.jpg", isPhoto: true },
+  rinaldi: { img: "/images/brands/prod-rinaldi.jpg", isPhoto: true },
+  claber: { img: "/images/brands/prod-claber.jpg", isPhoto: true },
+  felco: { img: "/images/brands/prod-felco.png" },
+  karcher: { img: "/images/brands/subcat-pulizia.png" },
+
+  // Grossisti & Fornitori
+  machieraldo: { img: "/images/brands/machieraldo-ferramenta.jpg", isPhoto: true },
+  "viglietta-guido": { img: "/images/brands/viglietta-catalogo.jpg", isPhoto: true },
 };
 
-/** Struttura dell'Indice (Proposta 1): 4 macro-blocchi -> sottocategorie con rimando diretto */
-export const CATALOG_INDEX: Record<string, MacroMeta> = {
-  stufe: {
-    coverImg: "/images/stufa-rizzoli.jpg",
+/**
+ * Struttura dell'Indice per categoria: 6 macro-categorie chiare -> 19 sottocategorie
+ * con miniature scontornate coerenti e rimando diretto alla sezione sotto.
+ */
+export const CATALOG_CATEGORIES: MacroCategory[] = [
+  {
+    id: "stufe",
+    coverImg: "/images/brands/cat-stufe-fuoco.jpg",
+    coverIsPhoto: true,
     shortTitle: L("Stufe & Calore", "Öfen & Wärme", "Stoves & Heating", "Poêles & Chaleur"),
+    title: L("Stufe, cucine a legna e calore", "Öfen, Holzherde & Wärme", "Stoves, wood cookers & heating", "Poêles, cuisinières & chauffage"),
+    intro: L(
+      "Stufe a legna e pellet, cucine economiche, pellet certificato e sistemi fumari con consulenza, installazione e pratiche Conto Termico.",
+      "Holz- und Pelletöfen, Küchenherde, zertifizierte Pellets und Schornsteinsysteme mit Beratung und Montage.",
+      "Wood and pellet stoves, wood cookstoves, certified pellets and chimney flues with advice and installation.",
+      "Poêles à bois et granulés, cuisinières, granulés certifiés et conduits de fumée avec conseil et installation."
+    ),
+    bannerFromGroup: "stufe",
     subcats: [
       {
         id: "stufe-cucine",
@@ -59,7 +123,7 @@ export const CATALOG_INDEX: Record<string, MacroMeta> = {
           "Wood & pellet stoves & cookers",
           "Poêles et cuisinières bois / granulés"
         ),
-        img: "/images/brands/nordica-stufe-legna.webp",
+        img: "/images/brands/prod-mcz.png",
         brandSlugs: ["la-nordica-extraflame", "rizzoli", "mcz", "nobis", "lacunza"],
       },
       {
@@ -82,9 +146,17 @@ export const CATALOG_INDEX: Record<string, MacroMeta> = {
     ],
   },
 
-  casalinghi: {
-    coverImg: "/images/negozio-casalinghi.jpg",
-    shortTitle: L("Casalinghi & Cucina", "Haushalt & Küche", "Home & Kitchen", "Maison & Cuisine"),
+  {
+    id: "elettrodomestici",
+    coverImg: "/images/brands/subcat-piccoli-elettro.png",
+    shortTitle: L("Elettrodomestici & Clima", "Elektrogeräte & Klima", "Appliances & Climate", "Électroménager & Climat"),
+    title: L("Elettrodomestici e climatizzazione", "Elektrogeräte & Klimatisierung", "Home appliances & climate", "Électroménager et climatisation"),
+    intro: L(
+      "Grandi elettrodomestici da incasso e libera installazione, macchine da caffè, climatizzazione domestica e trasformazione alimentare.",
+      "Einbau- und Standgeräte, Kaffeemaschinen, Raumklima und Lebensmittelverarbeitung.",
+      "Built-in and freestanding appliances, coffee machines, home climate control and food processing.",
+      "Gros électroménager encastrable et pose libre, machines à café, climatisation et préparation culinaire."
+    ),
     subcats: [
       {
         id: "grandi-elettrodomestici",
@@ -108,6 +180,21 @@ export const CATALOG_INDEX: Record<string, MacroMeta> = {
         img: "/images/brands/subcat-piccoli-elettro.png",
         brandSlugs: ["delonghi", "argo", "ardes", "reber"],
       },
+    ],
+  },
+
+  {
+    id: "cucina",
+    coverImg: "/images/brands/subcat-pentole-cucina.png",
+    shortTitle: L("Cucina, Tavola & Enologia", "Küche, Tisch & Weinbau", "Kitchen, Table & Wine", "Cuisine, Table & Œnologie"),
+    title: L("Cucina, coltelleria, forni ed enologia", "Küche, Messer, Öfen & Weinbau", "Cookware, cutlery, ovens & winemaking", "Cuisine, coutellerie, fours & œnologie"),
+    intro: L(
+      "Pentolame italiano e professionale, caffettiere, coltelli da cucina e da tasca, forni per pizza, barbecue e tutto per vino e birra fatti in casa.",
+      "Italienisches Kochgeschirr, Espressokocher, Küchen- und Taschenmesser, Pizzaöfen, Grills und Weinbau-Bedarf.",
+      "Italian and professional cookware, moka pots, kitchen and pocket knives, pizza ovens, BBQ and winemaking supplies.",
+      "Batteries de cuisine, cafetières, couteaux de cuisine et de poche, fours à pizza, BBQ et matériel d'œnologie."
+    ),
+    subcats: [
       {
         id: "pentole-cucina",
         title: L(
@@ -116,7 +203,7 @@ export const CATALOG_INDEX: Record<string, MacroMeta> = {
           "Cookware, coffee makers & kitchen",
           "Batterie de cuisine & cafetières"
         ),
-        img: "/images/brands/lagostina-pentola.png",
+        img: "/images/brands/subcat-pentole-cucina.png",
         brandSlugs: ["pentole-agnelli", "lagostina", "bialetti", "ballarini", "ilsa", "le-creuset"],
       },
       {
@@ -150,9 +237,17 @@ export const CATALOG_INDEX: Record<string, MacroMeta> = {
     ],
   },
 
-  ferramenta: {
-    coverImg: "/images/elettroutensili.jpg",
-    shortTitle: L("Ferramenta & Giardino", "Eisenwaren & Garten", "Hardware & Garden", "Quincaillerie & Jardin"),
+  {
+    id: "ferramenta",
+    coverImg: "/images/brands/subcat-elettroutensili.png",
+    shortTitle: L("Utensileria & Ferramenta", "Werkzeug & Eisenwaren", "Tools & Hardware", "Outillage & Quincaillerie"),
+    title: L("Utensileria, ferramenta e sicurezza", "Werkzeug, Eisenwaren & Arbeitsschutz", "Power tools, hardware & safety", "Outillage, quincaillerie & sécurité"),
+    intro: L(
+      "Elettroutensili professionali, chiavi e pinze, serrature e duplicazione chiavi, fissaggi, colle, vernici e abbigliamento da lavoro.",
+      "Profi-Elektrowerkzeuge, Handwerkzeuge, Schlösser & Schlüssel, Befestigung, Kleber, Pflege und Arbeitsschutz.",
+      "Professional power tools, hand tools, locks and key cutting, fixings, adhesives, finishes and safety gear.",
+      "Outillage électroportatif, outils à main, serrures et clés, fixations, colles, finitions et équipements de sécurité."
+    ),
     subcats: [
       {
         id: "elettroutensili",
@@ -162,19 +257,19 @@ export const CATALOG_INDEX: Record<string, MacroMeta> = {
           "Power tools & welding",
           "Outillage électrique & soudure"
         ),
-        img: "/images/brands/makita-dtd173.png",
+        img: "/images/brands/subcat-elettroutensili.png",
         brandSlugs: ["makita", "bosch", "ryobi", "telwin", "krino"],
       },
       {
         id: "utensili-manuali",
         title: L(
-          "Utensili manuali, misura e scale",
-          "Handwerkzeuge, Messen & Leitern",
-          "Hand tools, measuring & ladders",
-          "Outillage à main, mesure & échelles"
+          "Utensili manuali, cantiere e scale",
+          "Handwerkzeuge, Baustelle & Leitern",
+          "Hand tools, job-site & ladders",
+          "Outillage à main, chantier & échelles"
         ),
         img: "/images/brands/subcat-utensili-manuali.png",
-        brandSlugs: ["usag", "beta", "stanley", "knipex", "stabila", "facal-scale"],
+        brandSlugs: ["usag", "beta", "stanley", "knipex", "stabila", "facal-scale", "mass"],
       },
       {
         id: "serrature-maniglie",
@@ -185,7 +280,7 @@ export const CATALOG_INDEX: Record<string, MacroMeta> = {
           "Serrures, clés & poignées"
         ),
         img: "/images/brands/subcat-serrature-chiavi.png",
-        brandSlugs: ["cisa", "silca", "viro", "mottura", "linea-cali", "cottali", "galbusera", "vuemme"],
+        brandSlugs: ["cisa", "silca", "viro", "mottura", "linea-cali", "cottali", "galbusera"],
       },
       {
         id: "fissaggi-vernici",
@@ -195,19 +290,8 @@ export const CATALOG_INDEX: Record<string, MacroMeta> = {
           "Fixings, adhesives, paints & wood care",
           "Fixations, colles, peintures & bois"
         ),
-        img: "/images/brands/friulsider-viti.png",
+        img: "/images/brands/subcat-fissaggi-vernici.png",
         brandSlugs: ["fischer", "friulsider", "bostik", "uhu", "vinavil", "cera-novecento", "eco-service", "x-lira", "duracell"],
-      },
-      {
-        id: "giardino-pulizia",
-        title: L(
-          "Giardino, bosco, irrigazione e pulizia",
-          "Garten, Forst, Bewässerung & Reinigung",
-          "Garden, forestry, watering & cleaning",
-          "Jardin, forêt, arrosage & nettoyage"
-        ),
-        img: "/images/brands/subcat-giardino-bosco.png",
-        brandSlugs: ["oleo-mac", "ambrogio-robot", "karcher", "claber", "ipierre", "felco", "falci", "rinaldi", "mass"],
       },
       {
         id: "antinfortunistica",
@@ -217,15 +301,71 @@ export const CATALOG_INDEX: Record<string, MacroMeta> = {
           "Workwear, safety & height gear",
           "Sécurité, EPI & travail en hauteur"
         ),
-        img: "/images/giacca-delta-catarifrangente.jpeg",
+        img: "/images/brands/subcat-antinfortunistica.png",
         brandSlugs: ["delta-plus", "camp"],
       },
     ],
   },
 
-  grossisti: {
-    coverImg: "/images/negozio-ferramenta.jpg",
+  {
+    id: "giardino",
+    coverImg: "/images/brands/subcat-giardino-bosco.png",
+    shortTitle: L("Giardino, Bosco & Pulizia", "Garten, Forst & Reinigung", "Garden, Forestry & Cleaning", "Jardin, Forêt & Nettoyage"),
+    title: L("Giardino, bosco, irrigazione e pulizia", "Garten, Forst, Bewässerung & Reinigung", "Garden, forestry, watering & cleaning", "Jardin, forêt, arrosage & nettoyage"),
+    intro: L(
+      "Macchine da bosco e giardino con assistenza interna, robot tagliaerba, irrigazione, forbici da potatura forgiate e idropulitrici.",
+      "Forst- und Gartengeräte mit eigener Werkstatt, Mähroboter, Bewässerung, geschmiedete Scheren und Hochdruckreiniger.",
+      "Forestry and garden machines with in-house workshop, robotic mowers, irrigation, forged pruners and pressure washers.",
+      "Machines de forêt et jardin avec atelier interne, robots tondeuses, arrosage, sécateurs forgés et nettoyeurs haute pression."
+    ),
+    subcats: [
+      {
+        id: "giardino-bosco",
+        title: L(
+          "Motoseghe, bosco e robot tagliaerba",
+          "Motorsägen, Forst & Mähroboter",
+          "Chainsaws, forestry & robot mowers",
+          "Tronçonneuses, forêt & robots tondeuses"
+        ),
+        img: "/images/brands/subcat-giardino-bosco.png",
+        brandSlugs: ["oleo-mac", "ambrogio-robot", "falci", "rinaldi"],
+      },
+      {
+        id: "irrigazione-potatura",
+        title: L(
+          "Irrigazione e potatura",
+          "Bewässerung & Schnittwerkzeuge",
+          "Irrigation & pruning",
+          "Arrosage & taille"
+        ),
+        img: "/images/brands/prod-felco.png",
+        brandSlugs: ["claber", "ipierre", "felco"],
+      },
+      {
+        id: "pulizia",
+        title: L(
+          "Idropulitrici e pulizia",
+          "Hochdruckreiniger & Reinigung",
+          "Pressure washers & cleaning",
+          "Nettoyeurs haute pression & nettoyage"
+        ),
+        img: "/images/brands/subcat-pulizia.png",
+        brandSlugs: ["karcher"],
+      },
+    ],
+  },
+
+  {
+    id: "grossisti",
+    coverImg: "/images/brands/prod-beta.png",
     shortTitle: L("Grossisti & Fornitori", "Großhändler & Lieferanten", "Wholesalers & Suppliers", "Grossistes & Fournisseurs"),
+    title: L("Grossisti e fornitori su ordinazione", "Großhändler & Bestellkataloge", "Wholesalers & special-order catalogues", "Grossistes et catalogues sur commande"),
+    intro: L(
+      "Migliaia di referenze extra ordinabili rapidamente tramite i nostri distributori storici di ferramenta, casa e utensileria industriale.",
+      "Tausende Zusatzartikel schnell bestellbar über unsere langjährigen Fachgroßhändler für Eisenwaren, Haushalt und Industrie.",
+      "Thousands of extra items quickly available to order through our trusted hardware, homeware and industrial tool distributors.",
+      "Des milliers de références supplémentaires commandables rapidement via nos grossistes partenaires."
+    ),
     subcats: [
       {
         id: "grossisti-generali",
@@ -235,8 +375,8 @@ export const CATALOG_INDEX: Record<string, MacroMeta> = {
           "General hardware & home catalogues",
           "Catalogues généraux quincaillerie & maison"
         ),
-        img: "/images/brands/machieraldo-ferramenta.jpg",
-        brandSlugs: ["machieraldo", "viglietta-guido", "fissore-domenico", "malfatti-tacchini", "vigor", "kaufgut", "maniver"],
+        img: "/images/brands/prod-beta.png",
+        brandSlugs: ["machieraldo", "viglietta-guido", "vuemme", "fissore-domenico", "malfatti-tacchini", "vigor", "kaufgut", "maniver"],
       },
       {
         id: "grossisti-tecnici",
@@ -246,19 +386,17 @@ export const CATALOG_INDEX: Record<string, MacroMeta> = {
           "Technical & industrial tool suppliers",
           "Outillage technique professionnel"
         ),
-        img: "/images/brands/viglietta-utensili.png",
+        img: "/images/brands/prod-knipex.png",
         brandSlugs: ["sicutool", "abc-tools"],
       },
     ],
   },
-};
+];
 
 export const INDEX_UI = {
   title: L("Indice per categoria", "Kategorien-Übersicht", "Browse by category", "Index par catégorie"),
-  subPrompt: L("Scegli una sottocategoria:", "Unterkategorie wählen:", "Choose a subcategory:", "Choisissez une sous-catégorie :"),
-  subCount: L("sottocategorie", "Unterkategorien", "subcategories", "sous-catégories"),
-  brandsCount: L("marchi", "Marken", "brands", "marques"),
-  brandSingular: L("marchio", "Marke", "brand", "marque"),
+  subPrompt: L("Scegli una sottocategoria", "Unterkategorie wählen", "Choose a subcategory", "Choisissez une sous-catégorie"),
+  goToSection: L("Vai alla sezione", "Zum Bereich", "Jump to section", "Aller à la section"),
   openCatalog: L("Sfoglia catalogo", "Katalog öffnen", "Browse catalogue", "Voir le catalogue"),
   askWa: L("Chiedi su WhatsApp", "Per WhatsApp anfragen", "Ask on WhatsApp", "Demander sur WhatsApp"),
 };

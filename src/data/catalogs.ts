@@ -800,10 +800,10 @@ export const CAT_GROUPS: CatGroup[] = [
         badge: "order",
         discontinued: true,
         desc: L(
-          "Non siamo più rivenditori Le Creuset: scopri perché il marchio non fornisce più molti negozi locali e le alternative in negozio.",
-          "Wir sind kein Le-Creuset-Händler mehr: Erfahren Sie warum und entdecken Sie unsere Alternativen im Laden.",
-          "We are no longer a Le Creuset dealer: read why the brand stopped supplying many local shops and see our in-store alternatives.",
-          "Nous ne sommes plus revendeur Le Creuset : découvrez pourquoi et nos alternatives en magasin."
+          "Non siamo più rivenditori Le Creuset: scopri perché il marchio ha scelto di chiudere le forniture a molti negozi locali indipendenti.",
+          "Wir sind kein Le-Creuset-Händler mehr: Erfahren Sie, warum die Marke die Belieferung vieler lokaler Fachgeschäfte eingestellt hat.",
+          "We are no longer a Le Creuset dealer: read why the brand chose to stop supplying many independent local shops.",
+          "Nous ne sommes plus revendeur Le Creuset : découvrez pourquoi la marque a cessé de fournir de nombreux commerces locaux."
         ),
         keywords: "le creuset cocotte ghisa pentola pentole smaltata rivenditore",
         links: [],
@@ -1099,12 +1099,12 @@ export const CAT_GROUPS: CatGroup[] = [
         badge: "order",
         secondary: true,
         desc: L(
-          "Articoli tecnici e ferramenta specializzata ordinabili tramite il nostro canale fornitori: chiedi disponibilità in negozio.",
-          "Technische Artikel und Spezial-Eisenwaren über unsere Lieferanten bestellbar, Verfügbarkeit im Geschäft erfragen.",
-          "Technical items and specialist hardware available to order through our supplier channel: ask in store.",
-          "Articles techniques et quincaillerie spécialisée sur commande via nos fournisseurs : demandez en magasin."
+          "Grossista del Gruppo Viglietta: distribuzione all'ingrosso di ferramenta, utensileria, giardinaggio e idraulica ordinabile in negozio.",
+          "Großhändler der Viglietta-Gruppe: Eisenwaren, Werkzeuge, Garten- und Sanitärbedarf über uns im Geschäft bestellbar.",
+          "Viglietta Group wholesaler: wholesale hardware, tools, gardening and plumbing supplies available to order in store.",
+          "Grossiste du groupe Viglietta : quincaillerie, outillage, jardinage et plomberie disponibles sur commande en magasin."
         ),
-        keywords: "vuemme ferramenta articoli tecnici ordinazione",
+        keywords: "vuemme viglietta grossista ferramenta utensileria idraulica giardinaggio ordinazione",
         links: [],
       },
       {
@@ -1428,12 +1428,12 @@ export const CAT_GROUPS: CatGroup[] = [
         logo: "/images/brands/mass.svg",
         badge: "instore",
         desc: L(
-          "Utensili da cantiere, attrezzature per muratori, tirafili, cazzuole, squadre e ferramenta professionale italiana.",
-          "Baustellenwerkzeuge, Maurerbedarf, Drahtspanner, Kellen, Winkel und italienische Eisenwaren.",
-          "Construction tools, masonry gear, wire tensioners, trowels, squares and Italian hardware.",
-          "Outils de chantier, outillage de maçonnerie, tendeurs, truelles, équerres et quincaillerie."
+          "Azienda italiana di attrezzatura da cantiere: badili superleggeri in lega d'alluminio, frattoni professionali, martelli da carpentiere, cutter e spazzoloni.",
+          "Italienischer Hersteller von Baustellenbedarf: ultraleichte Aluschaufeln, Profi-Reibebretter, Zimmermannshämmer, Cutter und Besen.",
+          "Italian job-site tool maker: ultralight aluminum-alloy shovels, professional plastering floats, framing hammers, utility knives and brooms.",
+          "Fabricant italien d'outils de chantier : pelles ultralégères en alliage d'aluminium, taloches pro, marteaux de charpentier, cutters et balais."
         ),
-        keywords: "mass cantiere edilizia muratori cazzuole tirafili spatole ferramenta",
+        keywords: "mass badili alluminio cantiere edilizia muratori frattoni martelli cutter spazzoloni",
         links: [
           { label: L("Catalogo utensili da cantiere", "Baustellenwerkzeug-Katalog", "Construction tools catalogue", "Catalogue outils de chantier"), url: "https://masssrl.it/" },
         ],

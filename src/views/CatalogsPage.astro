@@ -12,9 +12,10 @@ import {
   type Brand,
 } from "../data/catalogs";
 import {
-  BRAND_SHOWCASE_IMG,
-  CATALOG_INDEX,
+  BRAND_SHOWCASE,
+  CATALOG_CATEGORIES,
   INDEX_UI,
+  type ShowcaseAsset,
   type SubCategory,
 } from "../data/catalogSubcats";
 import { CONTACT } from "../data/site";
@@ -44,7 +45,7 @@ const pagePillLabel = {
   fr: "Fiche",
 }[lang];
 
-/* Raggruppa i marchi di ciascun macro-gruppo nelle rispettive sottocategorie */
+/* Raggruppa tutti i marchi nelle 6 macro-categorie e 19 sottocategorie */
 interface ResolvedSubcat extends SubCategory {
   brands: Brand[];
 }
@@ -54,42 +55,49 @@ interface ResolvedGroup {
   intro: (typeof CAT_GROUPS)[number]["intro"];
   banner?: (typeof CAT_GROUPS)[number]["banner"];
   coverImg: string;
+  coverIsPhoto?: boolean;
   shortTitle: (typeof INDEX_UI)["title"];
   subcats: ResolvedSubcat[];
 }
 
-const resolvedGroups: ResolvedGroup[] = CAT_GROUPS.map((g) => {
-  const meta = CATALOG_INDEX[g.id];
-  const bySlug = new Map(g.brands.map((b) => [b.slug, b]));
-  const used = new Set<string>();
+const brandBySlug = new Map(ALL_BRANDS.map((b) => [b.slug, b]));
+const bannerByGroupId = new Map(CAT_GROUPS.filter((g) => g.banner).map((g) => [g.id, g.banner]));
+const usedSlugs = new Set<string>();
 
-  const subcats: ResolvedSubcat[] = (meta?.subcats ?? []).map((sc) => {
-    const brands = sc.brandSlugs
-      .map((sl) => {
-        const found = bySlug.get(sl);
-        if (found) used.add(sl);
-        return found;
-      })
-      .filter((x): x is Brand => Boolean(x));
-    return { ...sc, brands };
-  }).filter((sc) => sc.brands.length > 0);
-
-  // Rete di sicurezza: eventuali marchi non elencati finiscono nell'ultima sottocategoria
-  const leftovers = g.brands.filter((b) => !used.has(b.slug));
-  if (leftovers.length > 0 && subcats.length > 0) {
-    subcats[subcats.length - 1].brands.push(...leftovers);
-  }
+const resolvedGroups: ResolvedGroup[] = CATALOG_CATEGORIES.map((cat) => {
+  const subcats: ResolvedSubcat[] = cat.subcats
+    .map((sc) => {
+      const brands = sc.brandSlugs
+        .map((sl) => {
+          const found = brandBySlug.get(sl);
+          if (found) usedSlugs.add(sl);
+          return found;
+        })
+        .filter((x): x is Brand => Boolean(x));
+      return { ...sc, brands };
+    })
+    .filter((sc) => sc.brands.length > 0);
 
   return {
-    id: g.id,
-    title: g.title,
-    intro: g.intro,
-    banner: g.banner,
-    coverImg: meta?.coverImg ?? "/images/negozio.jpg",
-    shortTitle: meta?.shortTitle ?? g.title,
+    id: cat.id,
+    title: cat.title,
+    intro: cat.intro,
+    banner: cat.bannerFromGroup ? bannerByGroupId.get(cat.bannerFromGroup) : undefined,
+    coverImg: cat.coverImg,
+    coverIsPhoto: cat.coverIsPhoto,
+    shortTitle: cat.shortTitle,
     subcats,
   };
 });
+
+// Rete di sicurezza: eventuali nuovi marchi non ancora categorizzati finiscono nell'ultima sottocategoria
+const unplaced = ALL_BRANDS.filter((b) => !usedSlugs.has(b.slug));
+if (unplaced.length > 0 && resolvedGroups.length > 0) {
+  const lastGroup = resolvedGroups[resolvedGroups.length - 1];
+  if (lastGroup.subcats.length > 0) {
+    lastGroup.subcats[lastGroup.subcats.length - 1].brands.push(...unplaced);
+  }
+}
 
 /* ---------- SEO: JSON-LD CollectionPage + ItemList (Brand) + Breadcrumb + FAQ ---------- */
 const collectionSchema = {
@@ -210,7 +218,7 @@ const brandWaUrl = (brandName: string) => {
   </div>
 </section>
 
-<!-- ============ INDICE PER CATEGORIA (PROPOSTA 1: 4 BLOCCHI -> SOTTOCATEGORIE) ============ -->
+<!-- ============ INDICE PER CATEGORIA (6 BLOCCHI STUDIO -> SOTTOCATEGORIE CON MINIATURA) ============ -->
 <section class="cat-index-sec" aria-label={INDEX_UI.title[lang]}>
   <div class="container">
     <div class="cat-index-head">
@@ -226,14 +234,16 @@ const brandWaUrl = (brandName: string) => {
           aria-selected={idx === 0 ? "true" : "false"}
           aria-controls={`idx-panel-${g.id}`}
           data-idx-tab={g.id}
-          style={`--tile-img:url('${g.coverImg}')`}
         >
-          <span class="cg-mosoni-stamp cg-mosoni-stamp-tile" aria-hidden="true">
-            <img src="/images/smalllogo.png" alt="" width="18" height="18" loading="eager" />
+          <span class={`cat-index-visual${g.coverIsPhoto ? " is-photo" : ""}`}>
+            <img src={g.coverImg} alt="" loading="eager" />
+            <span class="cg-mosoni-stamp cg-mosoni-stamp-tile" aria-hidden="true">
+              <img src="/images/smalllogo.png" alt="" width="16" height="16" loading="eager" />
+            </span>
           </span>
           <span class="cat-index-meta">
-            <small>{g.subcats.length} {INDEX_UI.subCount[lang]}</small>
             <strong>{g.shortTitle[lang]}</strong>
+            <Icon name="arrow" size={14} />
           </span>
         </button>
       ))}
@@ -250,17 +260,18 @@ const brandWaUrl = (brandName: string) => {
         <div class="cat-sub-drawer-head">
           <span>{g.title[lang]} · {INDEX_UI.subPrompt[lang]}</span>
           <a class="cat-sub-all" href={`#cat-${g.id}`}>
-            {g.shortTitle[lang]}
+            {INDEX_UI.goToSection[lang]}
             <Icon name="arrow" size={14} />
           </a>
         </div>
         <div class="cat-sub-links">
           {g.subcats.map((sub) => (
             <a class="cat-sub-link" href={`#sub-${sub.id}`}>
-              <span>{sub.title[lang]}</span>
-              <small>
-                {sub.brands.length} {sub.brands.length === 1 ? INDEX_UI.brandSingular[lang] : INDEX_UI.brandsCount[lang]}
-              </small>
+              <span class="cat-sub-thumb" aria-hidden="true">
+                <img src={sub.img} alt="" loading="lazy" />
+              </span>
+              <span class="cat-sub-label">{sub.title[lang]}</span>
+              <Icon name="arrow" size={14} />
             </a>
           ))}
         </div>
@@ -299,8 +310,10 @@ const brandWaUrl = (brandName: string) => {
         {g.subcats.map((sub, si) => (
           <div class="cat-subsec" id={`sub-${sub.id}`} data-subcat-section>
             <div class="cat-subsec-head">
+              <span class="cat-subsec-thumb" aria-hidden="true">
+                <img src={sub.img} alt="" loading="lazy" />
+              </span>
               <h3>{sub.title[lang]}</h3>
-              <span>{sub.brands.length}</span>
             </div>
 
             <div class="cat-groups">
@@ -314,7 +327,8 @@ const brandWaUrl = (brandName: string) => {
                 const visibleBrandProducts = (b.products || []).filter(
                   (p) => !p.productId || visibleProductIds.has(p.productId)
                 );
-                const showcaseImg = BRAND_SHOWCASE_IMG[b.slug] || visibleBrandProducts[0]?.img || sub.img;
+                const showcase: ShowcaseAsset = BRAND_SHOWCASE[b.slug]
+                  ?? (visibleBrandProducts[0]?.img ? { img: visibleBrandProducts[0].img } : { img: sub.img });
 
                 /* Marchio a fine vita (Le Creuset): riga informativa → articolo dedicato */
                 if (b.discontinued) {
@@ -372,8 +386,8 @@ const brandWaUrl = (brandName: string) => {
                     <div class="cg-body">
                       {/* Scheda principale con foto prodotto/copertina + timbro chiave e dado Mosoni */}
                       <div class="cg-showcase">
-                        <div class="cg-showcase-visual">
-                          <img src={showcaseImg} alt={`${b.name} — ${sub.title[lang]}`} loading="lazy" />
+                        <div class={`cg-showcase-visual${showcase.isPhoto ? " is-photo" : ""}`}>
+                          <img src={showcase.img} alt={`${b.name}: ${sub.title[lang]}`} loading="lazy" />
                           <span class="cg-mosoni-stamp" aria-hidden="true">
                             <img src="/images/smalllogo.png" alt="" width="16" height="16" loading="lazy" />
                             <span>Mosoni</span>
