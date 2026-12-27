@@ -60,7 +60,6 @@ export const BRAND_SHOWCASE: Record<string, ShowcaseAsset> = {
   "pentole-agnelli": { img: "/images/brands/prod-pentole-agnelli.png" },
   lagostina: { img: "/images/brands/lagostina-pentola.png" },
   bialetti: { img: "/images/brands/moka_express.webp" },
-  ballarini: { img: "/images/brands/ballarini-padella.png" },
   ilsa: { img: "/images/brands/prod-ilsa.png" },
   victorinox: { img: "/images/brands/victorinox-coltelli.png" },
   sanelli: { img: "/images/brands/prod-sanelli.png" },
@@ -232,7 +231,7 @@ export const CATALOG_CATEGORIES: MacroCategory[] = [
           "Batterie de cuisine & cafetières"
         ),
         img: "/images/brands/subcat-pentole-cucina.png",
-        brandSlugs: ["pentole-agnelli", "lagostina", "bialetti", "ballarini", "ilsa", "le-creuset"],
+        brandSlugs: ["pentole-agnelli", "lagostina", "bialetti", "ilsa", "le-creuset"],
       },
       {
         id: "coltelleria",

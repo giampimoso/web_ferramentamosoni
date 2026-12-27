@@ -621,23 +621,6 @@ export const CAT_GROUPS: CatGroup[] = [
         ],
       },
       {
-        slug: "ballarini",
-        name: "Ballarini",
-        logo: "/images/brands/ballarini.png",
-        badge: "instore",
-        secondary: true,
-        desc: L(
-          "Padelle antiaderenti Made in Italy adatte anche a piani a induzione, wok, bistecchiere e teglie resistenti ai graffi.",
-          "Antihaft-Pfannen Made in Italy, auch für Induktion geeignet, Woks, Grillpfannen und kratzfeste Backformen.",
-          "Made-in-Italy non-stick frying pans (including induction), woks, grill pans and scratch-resistant bakeware.",
-          "Poêles antiadhésives Made in Italy compatibles induction, woks, grils et plats résistants aux rayures."
-        ),
-        keywords: "ballarini padella padelle antiaderenti induzione wok cucina",
-        links: [
-          { label: L("Padelle antiaderenti Made in Italy", "Antihaft-Pfannen Made in Italy", "Made-in-Italy non-stick pans", "Poêles antiadhésives Made in Italy"), url: "https://www.zwilling.com/it/ballarini/", img: "/images/brands/ballarini-padella.png" },
-        ],
-      },
-      {
         slug: "ilsa",
         name: "Ilsa",
         logo: "/images/brands/ilsa.png",
