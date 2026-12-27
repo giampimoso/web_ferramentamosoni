@@ -2506,7 +2506,7 @@ figure.brand-hero-media { margin: 0; position: relative; }
 .cg-showcase-visual {
   position: relative;
   aspect-ratio: 4 / 3;
-  background: #ffffff;
+  background: var(--bg);
   border: 1.5px solid var(--border-ed);
   padding: 0.85rem;
   display: flex;

@@ -45,7 +45,7 @@ export const BRAND_SHOWCASE: Record<string, ShowcaseAsset> = {
   "de-marinis": { img: "/images/brands/demarinis-tubo.png" },
 
   // Elettrodomestici & Clima (10)
-  electrolux: { img: "/images/brands/electrolux-forno.png" },
+  electrolux: { img: "/images/brands/electrolux-forno.png", isPhoto: true },
   aeg: { img: "/images/brands/aeg-forno.png" },
   "la-germania": { img: "/images/brands/lagermania-forno.png" },
   candy: { img: "/images/brands/candy-lavatrice.png" },
@@ -56,15 +56,16 @@ export const BRAND_SHOWCASE: Record<string, ShowcaseAsset> = {
   ardes: { img: "/images/brands/prod-ardes.png" },
   reber: { img: "/images/brands/prod-reber.jpg", isPhoto: true },
 
-  // Cucina, Tavola & Enologia (12 active + Le Creuset EOL)
+  // Cucina, Tavola & Enologia (13 active + Le Creuset EOL)
   "pentole-agnelli": { img: "/images/brands/prod-pentole-agnelli.png" },
-  lagostina: { img: "/images/brands/lagostina-pentola.png" },
+  lagostina: { img: "/images/brands/lagostina-pentola.png", isPhoto: true },
   bialetti: { img: "/images/brands/moka_express.webp" },
   ilsa: { img: "/images/brands/prod-ilsa.png" },
-  victorinox: { img: "/images/brands/victorinox-coltelli.png" },
+  "la-cucinotta": { img: "/images/brands/prod-la-cucinotta.png" },
+  victorinox: { img: "/images/brands/prod-victorinox-sak.png" },
   sanelli: { img: "/images/brands/prod-sanelli.png" },
   opinel: { img: "/images/brands/prod-opinel.png" },
-  "fontana-forni": { img: "/images/brands/fontana-forno.png" },
+  "fontana-forni": { img: "/images/brands/fontana-forno.png", isPhoto: true },
   ooni: { img: "/images/brands/prod-ooni.png" },
   campingaz: { img: "/images/brands/prod-campingaz.png" },
   "birra-ferrari": { img: "/images/brands/birra-ferrari.png" },
@@ -86,7 +87,7 @@ export const BRAND_SHOWCASE: Record<string, ShowcaseAsset> = {
   silca: { img: "/images/brands/prod-silca.jpg", isPhoto: true },
   viro: { img: "/images/brands/prod-viro.png" },
   mottura: { img: "/images/brands/prod-mottura.png" },
-  "linea-cali": { img: "/images/brands/lineacali-maniglia.png" },
+  "linea-cali": { img: "/images/brands/lineacali-maniglia.png", isPhoto: true },
   cottali: { img: "/images/brands/prod-cottali.png" },
   galbusera: { img: "/images/brands/prod-galbusera.jpg", isPhoto: true },
   fischer: { img: "/images/brands/prod-fischer.png" },
@@ -101,11 +102,12 @@ export const BRAND_SHOWCASE: Record<string, ShowcaseAsset> = {
   "delta-plus": { img: "/images/brands/prod-delta-plus.png" },
   camp: { img: "/images/brands/prod-camp.png" },
 
-  // Giardino, Bosco & Pulizia (8)
+  // Giardino, Bosco & Pulizia (9)
   "oleo-mac": { img: "/images/brands/prod-oleo-mac.png" },
+  "makita-giardino": { img: "/images/brands/prod-makita-chainsaw.png" },
   "ambrogio-robot": { img: "/images/brands/ambrogio-l60.webp" },
-  falci: { img: "/images/brands/prod-falci.jpg", isPhoto: true },
-  rinaldi: { img: "/images/brands/prod-rinaldi.jpg", isPhoto: true },
+  falci: { img: "/images/brands/prod-falci.png" },
+  rinaldi: { img: "/images/brands/prod-rinaldi.png" },
   claber: { img: "/images/brands/prod-claber.jpg", isPhoto: true },
   ipierre: { img: "/images/brands/prod-ipierre.png" },
   felco: { img: "/images/brands/prod-felco.png" },
@@ -114,7 +116,7 @@ export const BRAND_SHOWCASE: Record<string, ShowcaseAsset> = {
   // Grossisti & Fornitori (10)
   machieraldo: { img: "/images/brands/machieraldo-ferramenta.jpg", isPhoto: true },
   "viglietta-guido": { img: "/images/brands/viglietta-catalogo.jpg", isPhoto: true },
-  vuemme: { img: "/images/brands/prod-vuemme.jpg" },
+  vuemme: { img: "/images/brands/prod-vuemme.png" },
   "fissore-domenico": { img: "/images/brands/prod-fissore-domenico.jpg" },
   "malfatti-tacchini": { img: "/images/brands/prod-malfatti-tacchini.jpg", isPhoto: true },
   vigor: { img: "/images/brands/prod-vigor.png" },
@@ -231,7 +233,7 @@ export const CATALOG_CATEGORIES: MacroCategory[] = [
           "Batterie de cuisine & cafetières"
         ),
         img: "/images/brands/subcat-pentole-cucina.png",
-        brandSlugs: ["pentole-agnelli", "lagostina", "bialetti", "ilsa", "le-creuset"],
+        brandSlugs: ["pentole-agnelli", "lagostina", "bialetti", "ilsa", "le-creuset", "la-cucinotta"],
       },
       {
         id: "coltelleria",
@@ -355,7 +357,7 @@ export const CATALOG_CATEGORIES: MacroCategory[] = [
           "Tronçonneuses, forêt & robots tondeuses"
         ),
         img: "/images/brands/subcat-giardino-bosco.png",
-        brandSlugs: ["oleo-mac", "ambrogio-robot", "falci", "rinaldi"],
+        brandSlugs: ["oleo-mac", "makita-giardino", "ambrogio-robot", "falci", "rinaldi"],
       },
       {
         id: "irrigazione-potatura",

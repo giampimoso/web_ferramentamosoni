@@ -601,7 +601,7 @@ export const CAT_GROUPS: CatGroup[] = [
         ),
         keywords: "victorinox coltellino svizzero coltelli cucina affilatura multiuso outdoor",
         links: [
-          { label: L("Coltellini svizzeri e coltelli", "Schweizer Messer & Küchenmesser", "Swiss Army Knives & cutlery", "Couteaux suisses & coutellerie"), url: "https://www.victorinox.com/it/Prodotti/Swiss-Army-Knife%E2%84%A2-and-Tools/c/SAK_AllProducts/", img: "/images/brands/victorinox-sak.png" },
+          { label: L("Coltellini svizzeri e coltelli", "Schweizer Messer & Küchenmesser", "Swiss Army Knives & cutlery", "Couteaux suisses & coutellerie"), url: "https://www.victorinox.com/it/Prodotti/Swiss-Army-Knife%E2%84%A2-and-Tools/c/SAK_AllProducts/", img: "/images/brands/prod-victorinox-sak.png" },
         ],
       },
       {
@@ -701,6 +701,7 @@ export const CAT_GROUPS: CatGroup[] = [
       {
         slug: "ardes",
         name: "Ardes",
+        logo: "/images/brands/ardes.png",
         badge: "instore",
         desc: L(
           "Piccoli elettrodomestici italiani: stufette, ventilatori, piastre, fornetti, bilance e articoli per la casa.",
@@ -716,6 +717,7 @@ export const CAT_GROUPS: CatGroup[] = [
       {
         slug: "reber",
         name: "Reber",
+        logo: "/images/brands/reber.png",
         badge: "instore",
         desc: L(
           "Macchine italiane per la trasformazione alimentare: spremipomodoro, tritacarne, insaccatrici, affettatrici e sottovuoto.",
@@ -790,6 +792,22 @@ export const CAT_GROUPS: CatGroup[] = [
         ),
         keywords: "le creuset cocotte ghisa pentola pentole smaltata rivenditore",
         links: [],
+      },
+      {
+        slug: "la-cucinotta",
+        name: "La Cucinotta (La Nordica)",
+        logo: "/images/brands/nordica.png",
+        badge: "instore",
+        desc: L(
+          "Pentole, casseruole e cocotte in ghisa smaltata firmate La Nordica: cottura uniforme a fiamma lenta su induzione, gas, forno e stufa a legna.",
+          "Emaillierte Gusseisentöpfe und Bräter von La Nordica: gleichmäßiges Garen auf Induktion, Gas, im Backofen und auf dem Holzherd.",
+          "Enameled cast-iron pots and cocottes by La Nordica: even slow cooking on induction, gas, oven and wood cookstoves.",
+          "Cocottes et faitouts en fonte émaillée signés La Nordica : cuisson homogène sur induction, gaz, four et cuisinière à bois."
+        ),
+        keywords: "la cucinotta nordica pentole ghisa smaltata cocotte casseruola induzione forno stufa legna",
+        links: [
+          { label: L("Linea La Cucinotta La Nordica", "La Cucinotta von La Nordica", "La Cucinotta by La Nordica", "Gamme La Cucinotta La Nordica"), url: "https://www.lanordica-extraflame.com/" },
+        ],
       },
     ],
   },
@@ -1105,6 +1123,22 @@ export const CAT_GROUPS: CatGroup[] = [
         links: [],
       },
       {
+        slug: "makita-giardino",
+        name: "Makita (Giardino & Bosco)",
+        logo: "/images/brands/makita.png",
+        badge: "official",
+        desc: L(
+          "Motoseghe elettriche e a batteria LXT 18V / XGT 40V, potatori, tagliasiepi, decespugliatori e soffiatori silenziosi per giardino e legnaia.",
+          "Elektro- und Akku-Kettensägen (LXT 18V / XGT 40V), Astsägen, Heckenscheren, Freischneider und Laubbläser für Garten und Holzplatz.",
+          "Electric and cordless LXT 18V / XGT 40V chainsaws, pruners, hedge trimmers, brushcutters and blowers for garden and firewood.",
+          "Tronçonneuses électriques et sans fil LXT 18V / XGT 40V, élagueuses, taille-haies, débroussailleuses et souffleurs pour le jardin."
+        ),
+        keywords: "makita motosega elettrica elettrosega batteria 18v 40v potatore tagliasiepi giardino legna bosco",
+        links: [
+          { label: L("Catalogo giardinaggio Makita", "Makita Garten-Katalog", "Makita garden catalogue", "Catalogue jardinage Makita"), url: "https://www.makita.it/products/giardinaggio.html" },
+        ],
+      },
+      {
         slug: "fischer",
         name: "Fischer",
         logo: "/images/brands/fischer.svg",
@@ -1362,6 +1396,7 @@ export const CAT_GROUPS: CatGroup[] = [
       {
         slug: "felco",
         name: "Felco",
+        logo: "/images/brands/felco.svg",
         badge: "instore",
         desc: L(
           "Forbici da potatura svizzere, troncarami, segacci e ricambi originali per viticoltura, frutteto e giardino.",
@@ -1425,6 +1460,7 @@ export const CAT_GROUPS: CatGroup[] = [
       {
         slug: "camp",
         name: "C.A.M.P. (Premana)",
+        logo: "/images/brands/camp.png",
         badge: "order",
         desc: L(
           "Dispositivi anticaduta e sicurezza per lavoro in quota (C.A.M.P. Safety) e attrezzatura tecnica da montagna da Premana.",
