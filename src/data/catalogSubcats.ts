@@ -98,7 +98,7 @@ export const BRAND_SHOWCASE: Record<string, ShowcaseAsset> = {
   "eco-service": { img: "/images/brands/ecoservice-prodotti.png" },
   "x-lira": { img: "/images/brands/prod-x-lira.png" },
   duracell: { img: "/images/brands/prod-duracell.png" },
-  "delta-plus": { img: "/images/giacca-delta-catarifrangente.jpeg", isPhoto: true },
+  "delta-plus": { img: "/images/brands/prod-delta-plus.png" },
   camp: { img: "/images/brands/prod-camp.png" },
 
   // Giardino, Bosco & Pulizia (8)

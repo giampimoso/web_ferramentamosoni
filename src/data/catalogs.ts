@@ -940,7 +940,7 @@ export const CAT_GROUPS: CatGroup[] = [
           label: L("Giacche Delta Plus in offerta", "Delta Plus Jacken im Angebot", "Delta Plus jackets on offer", "Vestes Delta Plus en promo"),
         },
         links: [
-          { label: L("Catalogo DPI e abbigliamento lavoro", "PSA- & Arbeitskleidungskatalog", "PPE & workwear catalogue", "Catalogue EPI & vêtements de travail"), url: "https://www.deltaplus.eu/it_IT/", img: "/images/giacca-delta-nera.jpeg" },
+          { label: L("Catalogo DPI e abbigliamento lavoro", "PSA- & Arbeitskleidungskatalog", "PPE & workwear catalogue", "Catalogue EPI & vêtements de travail"), url: "https://www.deltaplus.eu/it_IT/", img: "/images/brands/prod-delta-plus.png" },
         ],
       },
       {
